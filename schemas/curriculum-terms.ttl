@@ -1,0 +1,42 @@
+@prefix cw:   <https://creek.example/watershed/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+# Curriculum extension to uconn-clear-totem-ontology.ttl.
+# The base ontology uses cw:areaAcre and cw:sharePercent and declares areaAcre as cd:areaAcre;
+# this file declares both under cw: and adds the classroom, flag, scenario and brief terms used in
+# sample-classroom-bundle.jsonld. Terms reuse established vocabulary and coin no new theory.
+
+cw:areaAcre a owl:DatatypeProperty ; rdfs:label "Area in acres" ; qudt:hasUnit unit:AC .
+cw:sharePercent a owl:DatatypeProperty ; rdfs:label "Land-cover share, percent" .
+cw:recoveryCategory a owl:ObjectProperty ; rdfs:label "Recovery Category" ; rdfs:range cw:RecoveryCategory .
+cw:specificConductance a sosa:ObservableProperty ; rdfs:label "Specific conductance" .
+cw:microSiemensPerCm a qudt:Unit ; rdfs:label "microsiemens per centimetre" .
+cw:unit a owl:ObjectProperty ; rdfs:label "Unit of a classroom result" .
+cw:method a owl:DatatypeProperty ; rdfs:label "Measurement or computation method" .
+cw:synthetic a owl:DatatypeProperty ; rdfs:label "True when the record is synthetic classroom data" .
+cw:coordinatePrecision a owl:DatatypeProperty ; rdfs:label "Coordinate precision label, e.g. approximate" .
+cw:basinJoinMethod a owl:DatatypeProperty ; rdfs:label "Method used to join a station to a CLEAR basin" .
+cw:tnTons a owl:DatatypeProperty ; rdfs:label "CLEAR tn_tons nitrogen load estimate" .
+cw:reviewStatus a owl:DatatypeProperty ; rdfs:label "Review status: confirmed or rejected" .
+cw:claimStatus a owl:DatatypeProperty ; rdfs:label "Claim status: proposed, confirmed, held or rejected" .
+cw:readingsConfirmed a owl:DatatypeProperty .
+cw:readingsRejected a owl:DatatypeProperty .
+cw:confirmedReadingIds a owl:DatatypeProperty .
+cw:rejectedReadingIds a owl:DatatypeProperty .
+cw:confirms a owl:ObjectProperty ; rdfs:label "Confirmation assertion confirms a flag or claim" .
+cw:flagType a owl:DatatypeProperty .
+cw:evidence a owl:DatatypeProperty .
+cw:uplandImperviousChangeAcre a owl:DatatypeProperty ; rdfs:label "Scenario Builder input: Impervious Change within Upland" .
+cw:uplandAgLikeChangeAcre a owl:DatatypeProperty ; rdfs:label "Scenario Builder input: Ag-like Change within Upland" .
+cw:riparianImperviousChangeAcre a owl:DatatypeProperty ; rdfs:label "Scenario Builder input: Impervious Change within Riparian" .
+cw:riparianAgLikeChangeAcre a owl:DatatypeProperty ; rdfs:label "Scenario Builder input: Ag-like Change within Riparian" .
+cw:managedWCI a owl:DatatypeProperty .
+cw:managedBCI a owl:DatatypeProperty .
+cw:managedCCI a owl:DatatypeProperty .
+cw:managedEF a owl:DatatypeProperty .
+cw:strategyFocus a owl:DatatypeProperty ; rdfs:label "CLEAR strategy text for the Recovery Category" .
+cw:audience a owl:DatatypeProperty .

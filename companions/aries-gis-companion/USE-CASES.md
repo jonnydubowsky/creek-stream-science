@@ -2,7 +2,7 @@
 
 All examples use the synthetic Creek / Norwalk River riparian watershed scenario shipped in `data/`. Totem is the provenance and knowledge layer that records statements and confirmations inside a user's Dynamic Knowledge Repository. Perceptagon is the separate hardware framework for field sensors.
 
-## 1. Creek classroom watershed unit
+## 1. Watershed-monitoring stream unit
 
 A stream-science class compares tree cover along a creek between two summers and asks what canopy loss means for water clarity.
 

@@ -1,0 +1,43 @@
+title: "Watershed data and local replication"
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For replications of the Norwalk River Valley Trail database format. See DISCUSSIONS.md, Thread 1.
+  - type: input
+    id: watershed
+    attributes:
+      label: River or watershed
+      placeholder: River name, state or region
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Public sources used
+      description: For example UConn CLEAR, USGS, Water Quality Portal, OpenStreetMap.
+    validations:
+      required: true
+  - type: textarea
+    id: tables
+    attributes:
+      label: Tables and row counts
+      description: One line per table.
+  - type: input
+    id: link
+    attributes:
+      label: Link to the database or dbshare.town page
+  - type: textarea
+    id: questions
+    attributes:
+      label: Questions or blockers
+  - type: checkboxes
+    id: labels
+    attributes:
+      label: Data labels and privacy
+      options:
+        - label: Each number is labeled as real public data or synthetic example data.
+          required: true
+        - label: This post contains no student names, emails, photos or other personal information, and no secrets.
+          required: true

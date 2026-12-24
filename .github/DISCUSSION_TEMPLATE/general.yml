@@ -1,0 +1,37 @@
+title: "Cybernetic AI paper and closed-loop review"
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For critique, citations and open questions on paper/thesis.md and the interactive poster. See DISCUSSIONS.md, Thread 3.
+  - type: input
+    id: section
+    attributes:
+      label: Section of the paper
+      placeholder: "Section 3, Stage 4"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of comment
+      options:
+        - Critique of a claim
+        - Missing or stronger citation
+        - Question on the open research agenda
+        - Poster comment
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: comment
+    attributes:
+      label: Comment
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Links or full citations that support the comment.

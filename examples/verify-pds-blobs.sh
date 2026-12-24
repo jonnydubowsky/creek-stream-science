@@ -1,5 +1,5 @@
 #!/bin/sh
-# Verify the two live Creek classroom SQLite databases on the ATProto PDS.
+# Verify the two live Creek watershed SQLite databases on the ATProto PDS.
 #
 # Downloads each blob with curl (the blob endpoint answers with a 307 redirect,
 # so -L is required), checks its SHA-256, and checks table names and row counts

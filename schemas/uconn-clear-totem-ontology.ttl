@@ -1,0 +1,141 @@
+@prefix geo:   <http://www.opengis.net/ont/geosparql#> .
+@prefix sosa:  <http://www.w3.org/ns/sosa/> .
+@prefix ssn:   <http://www.w3.org/ns/ssn/> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix np:    <http://www.nanopub.org/nschema#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix qudt:  <http://qudt.org/schema/qudt/> .
+@prefix unit:  <http://qudt.org/vocab/unit/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix cw:    <https://creek.example/watershed/> .
+@prefix cd:    <https://creek.example/data/> .
+
+# UConn CLEAR Local Watershed Assessment Tool mapped to GeoSPARQL, SOSA/SSN, PROV-O and nanopublications.
+# cw: terms are application terms local to this mapping. They reuse established vocabulary and coin no new theory.
+# Values for Basin 4000-40 come from the public CLEAR MapServer, retrieved 2026-12-24.
+
+####################################################################
+# 1. Classes
+####################################################################
+cw:MajorBasin a owl:Class ; rdfs:subClassOf geo:Feature ; rdfs:label "Major basin (CLEAR field major)" .
+cw:RegionalBasin a owl:Class ; rdfs:subClassOf geo:Feature ; rdfs:label "Regional basin (CLEAR field regional)" .
+cw:SubregionalBasin a owl:Class ; rdfs:subClassOf geo:Feature ; rdfs:label "Sub-regional basin (CLEAR field subregion)" .
+cw:LocalBasin a owl:Class ; rdfs:subClassOf geo:Feature , sosa:FeatureOfInterest ; rdfs:label "Local basin (CLEAR field basin_uid)" .
+cw:UplandWatershed a owl:Class ; rdfs:subClassOf geo:Feature ; rdfs:label "Upland watershed, the local basin outside the 100-ft riparian buffer (CLEAR prefix a_wci, p_wci)" .
+cw:RiparianZone100ft a owl:Class ; rdfs:subClassOf geo:Feature ; rdfs:label "100-foot riparian and shoreline buffer (CLEAR prefix a_bci, p_bci)" .
+cw:Waterbody a owl:Class ; rdfs:subClassOf geo:Feature ; rdfs:label "Waterbody area inside the local basin (CLEAR field a_wbd)" .
+cw:Municipality a owl:Class ; rdfs:subClassOf geo:Feature ; rdfs:label "Connecticut town (CLEAR town layer)" .
+cw:LandCoverClass a owl:Class ; rdfs:label "Simplified land-cover class: Natural, Impervious, Ag-like" .
+cw:Natural a cw:LandCoverClass ; rdfs:label "Natural" ; cw:weight 1 .
+cw:Impervious a cw:LandCoverClass ; rdfs:label "Impervious" ; cw:weight 7 .
+cw:AgLike a cw:LandCoverClass ; rdfs:label "Ag-like (agriculture and agriculture-like)" ; cw:weight 2 .
+cw:weight a owl:DatatypeProperty ; rdfs:comment "Land-cover weighting from the CLEAR webinar slide: Natural 1, Ag 2, Impervious 7." .
+
+cw:LandCoverShareObservation a owl:Class ; rdfs:subClassOf sosa:Observation .
+cw:ConditionIndexObservation a owl:Class ; rdfs:subClassOf sosa:Observation .
+cw:ClassroomStreamObservation a owl:Class ; rdfs:subClassOf sosa:Observation .
+cw:MacroinvertebrateSample a owl:Class ; rdfs:subClassOf sosa:Observation .
+cw:BasinAssessment a owl:Class ; rdfs:subClassOf prov:Entity .
+cw:ScenarioRun a owl:Class ; rdfs:subClassOf prov:Activity .
+cw:RecoveryCategory a owl:Class .
+cw:Conservation a cw:RecoveryCategory ; rdfs:comment "CCI >= 0.75" .
+cw:Recovery a cw:RecoveryCategory ; rdfs:comment "0.43 <= CCI < 0.75" .
+cw:Mitigation a cw:RecoveryCategory ; rdfs:comment "CCI < 0.43" .
+cw:ConfirmationAssertion a owl:Class ; rdfs:comment "A signed Totem confirmation that a reviewer accepts a proposed claim." .
+
+# Observable properties
+cw:naturalShare a sosa:ObservableProperty ; rdfs:label "Natural land-cover share" .
+cw:imperviousShare a sosa:ObservableProperty ; rdfs:label "Impervious land-cover share" .
+cw:agLikeShare a sosa:ObservableProperty ; rdfs:label "Ag-like land-cover share" .
+cw:watershedConditionIndex a sosa:ObservableProperty ; rdfs:label "Watershed Condition Index (WCI)" .
+cw:bufferConditionIndex a sosa:ObservableProperty ; rdfs:label "Buffer Condition Index (BCI)" .
+cw:combinedConditionIndex a sosa:ObservableProperty ; rdfs:label "Combined Condition Index (CCI)" .
+cw:nitrogenEnrichmentFactor a sosa:ObservableProperty ; rdfs:label "Nitrogen Enrichment Factor (EF)" .
+cw:waterClarity a sosa:ObservableProperty ; rdfs:label "Water clarity (turbidity)" .
+cw:waterTemperature a sosa:ObservableProperty ; rdfs:label "Water temperature" .
+cw:dissolvedOxygen a sosa:ObservableProperty ; rdfs:label "Dissolved oxygen" .
+cw:canopyCover a sosa:ObservableProperty ; rdfs:label "Riparian canopy cover" .
+cw:macroinvertebrateMMI a sosa:ObservableProperty ; rdfs:label "CT DEEP Macroinvertebrate Multi-metric Index (MMI)" .
+
+# ARIES / k.LAB roles (Villa et al. 2014; Villa et al. 2009; Capriolo et al. 2020)
+cw:PressureSource a owl:Class ; rdfs:comment "ARIES source role: upland land-use pressure that generates runoff, sediment and nutrient load." .
+cw:BufferSink a owl:Class ; rdfs:comment "ARIES sink role: the 100-ft riparian buffer that intercepts and retains part of the upland load (buffer service)." .
+cw:EcosystemServiceFlow a owl:Class ; rdfs:comment "ARIES ecosystem-service flow between a source and a beneficiary, here summarized by CCI and Nitrogen EF." .
+cw:UplandWatershed rdfs:subClassOf cw:PressureSource .
+cw:RiparianZone100ft rdfs:subClassOf cw:BufferSink .
+
+####################################################################
+# 2. Example: Basin 4000-40 (verified FeatureServer values)
+####################################################################
+<https://creek.example/data/major/Connecticut> a cw:MajorBasin ; rdfs:label "Connecticut" .
+<https://creek.example/data/regional/ConnecticutMainStem> a cw:RegionalBasin ; rdfs:label "Connecticut Main Stem" ; geo:sfWithin <https://creek.example/data/major/Connecticut> .
+<https://creek.example/data/subregion/ConnecticutRiver> a cw:SubregionalBasin ; rdfs:label "Connecticut River" ; geo:sfWithin <https://creek.example/data/regional/ConnecticutMainStem> .
+
+<https://creek.example/data/basin/4000-40> a cw:LocalBasin ; rdfs:label "Basin 4000-40" ; dct:identifier "4000-40" ;
+  geo:sfWithin <https://creek.example/data/subregion/ConnecticutRiver> ;
+  cw:areaAcre 1187.18 .
+<https://creek.example/data/basin/4000-40/upland> a cw:UplandWatershed ; geo:sfWithin <https://creek.example/data/basin/4000-40> ; cw:areaAcre 1032.84 .
+<https://creek.example/data/basin/4000-40/riparian100ft> a cw:RiparianZone100ft ; geo:sfWithin <https://creek.example/data/basin/4000-40> ; cw:areaAcre 80.4 .
+<https://creek.example/data/areaAcre> a owl:DatatypeProperty ; qudt:hasUnit unit:AC .
+
+<https://creek.example/data/obs/4000-40/upland/natural> a cw:LandCoverShareObservation ; sosa:hasFeatureOfInterest <https://creek.example/data/basin/4000-40/upland> ;
+  sosa:observedProperty cw:naturalShare ; sosa:hasSimpleResult 863.88 ; cw:sharePercent 83.64 ;
+  prov:wasDerivedFrom <https://creek.example/data/dataset/CCAP2016_1m> .
+<https://creek.example/data/obs/4000-40/upland/impervious> a cw:LandCoverShareObservation ; sosa:hasFeatureOfInterest <https://creek.example/data/basin/4000-40/upland> ;
+  sosa:observedProperty cw:imperviousShare ; sosa:hasSimpleResult 55.48 ; cw:sharePercent 5.37 ;
+  prov:wasDerivedFrom <https://creek.example/data/dataset/CCAP2016_1m> .
+<https://creek.example/data/obs/4000-40/upland/aglike> a cw:LandCoverShareObservation ; sosa:hasFeatureOfInterest <https://creek.example/data/basin/4000-40/upland> ;
+  sosa:observedProperty cw:agLikeShare ; sosa:hasSimpleResult 113.48 ; cw:sharePercent 10.99 ;
+  prov:wasDerivedFrom <https://creek.example/data/dataset/CCAP2016_1m> .
+<https://creek.example/data/obs/4000-40/riparian/natural> a cw:LandCoverShareObservation ; sosa:hasFeatureOfInterest <https://creek.example/data/basin/4000-40/riparian100ft> ;
+  sosa:observedProperty cw:naturalShare ; sosa:hasSimpleResult 73.69 ; cw:sharePercent 91.64 ;
+  prov:wasDerivedFrom <https://creek.example/data/dataset/CCAP2016_1m> .
+<https://creek.example/data/obs/4000-40/riparian/impervious> a cw:LandCoverShareObservation ; sosa:hasFeatureOfInterest <https://creek.example/data/basin/4000-40/riparian100ft> ;
+  sosa:observedProperty cw:imperviousShare ; sosa:hasSimpleResult 3.90 ; cw:sharePercent 4.85 ;
+  prov:wasDerivedFrom <https://creek.example/data/dataset/CCAP2016_1m> .
+<https://creek.example/data/obs/4000-40/riparian/aglike> a cw:LandCoverShareObservation ; sosa:hasFeatureOfInterest <https://creek.example/data/basin/4000-40/riparian100ft> ;
+  sosa:observedProperty cw:agLikeShare ; sosa:hasSimpleResult 2.82 ; cw:sharePercent 3.51 ;
+  prov:wasDerivedFrom <https://creek.example/data/dataset/CCAP2016_1m> .
+
+<https://creek.example/data/obs/4000-40/wci> a cw:ConditionIndexObservation ; sosa:hasFeatureOfInterest <https://creek.example/data/basin/4000-40/upland> ;
+  sosa:observedProperty cw:watershedConditionIndex ; sosa:hasSimpleResult 0.58 .
+<https://creek.example/data/obs/4000-40/bci> a cw:ConditionIndexObservation ; sosa:hasFeatureOfInterest <https://creek.example/data/basin/4000-40/riparian100ft> ;
+  sosa:observedProperty cw:bufferConditionIndex ; sosa:hasSimpleResult 0.69 .
+
+<https://creek.example/data/assessment/4000-40> a cw:BasinAssessment ; prov:wasDerivedFrom <https://creek.example/data/obs/4000-40/wci> , <https://creek.example/data/obs/4000-40/bci> ;
+  prov:wasGeneratedBy <https://creek.example/data/activity/CLEAR_CCI_model> ; prov:wasAttributedTo <https://creek.example/data/agent/UConnCLEAR> .
+<https://creek.example/data/obs/4000-40/cci> a cw:ConditionIndexObservation ; sosa:hasFeatureOfInterest <https://creek.example/data/basin/4000-40> ;
+  sosa:observedProperty cw:combinedConditionIndex ; sosa:hasSimpleResult 0.64 ;
+  prov:wasDerivedFrom <https://creek.example/data/assessment/4000-40> .
+<https://creek.example/data/obs/4000-40/ef> a cw:ConditionIndexObservation ; sosa:hasFeatureOfInterest <https://creek.example/data/basin/4000-40> ;
+  sosa:observedProperty cw:nitrogenEnrichmentFactor ; sosa:hasSimpleResult 2.75 ;
+  prov:wasDerivedFrom <https://creek.example/data/obs/4000-40/cci> .
+<https://creek.example/data/assessment/4000-40> cw:recoveryCategory cw:Recovery .
+
+<https://creek.example/data/dataset/CCAP2016_1m> a prov:Entity ; rdfs:label "NOAA C-CAP 1 m land cover, 2016 imagery" .
+<https://creek.example/data/activity/CLEAR_CCI_model> a prov:Activity ; rdfs:label "CLEAR weighted land-cover CCI computation" .
+<https://creek.example/data/agent/UConnCLEAR> a prov:Agent ; rdfs:label "UConn Center for Land Use Education and Research (CLEAR)" .
+
+####################################################################
+# 3. Scenario Builder run and classroom ground truth (structure only, no invented readings)
+####################################################################
+<https://creek.example/data/scenario/example> a cw:ScenarioRun ; rdfs:label "Scenario Builder run: change impervious and ag-like acres in upland and riparian zones" ;
+  prov:used <https://creek.example/data/assessment/4000-40> ; prov:wasAssociatedWith <https://creek.example/data/agent/ScenarioAuthor> .
+<https://creek.example/data/agent/ScenarioAuthor> a prov:Agent .
+<https://creek.example/data/assessment/4000-40/scenario> a cw:BasinAssessment ; prov:wasGeneratedBy <https://creek.example/data/scenario/example> ; prov:wasDerivedFrom <https://creek.example/data/assessment/4000-40> .
+
+<https://creek.example/data/station/example> a sosa:FeatureOfInterest , sosa:Platform ; geo:sfWithin <https://creek.example/data/basin/4000-40> .
+<https://creek.example/data/obs/classroom/example> a cw:ClassroomStreamObservation ; sosa:hasFeatureOfInterest <https://creek.example/data/station/example> ;
+  sosa:observedProperty cw:waterClarity ; sosa:madeBySensor <https://creek.example/data/sensor/Perceptagon> ;
+  prov:wasAttributedTo <https://creek.example/data/agent/ClassroomTeam> .
+<https://creek.example/data/sensor/Perceptagon> a sosa:Sensor ; rdfs:label "Perceptagon sensor hardware" .
+
+####################################################################
+# 4. Nanopublication wrapper for a Totem DKR confirmation
+####################################################################
+<https://creek.example/data/np/example> a np:Nanopublication ; np:hasAssertion <https://creek.example/data/np/example/assertion> ;
+  np:hasProvenance <https://creek.example/data/np/example/provenance> ; np:hasPublicationInfo <https://creek.example/data/np/example/pubinfo> .
+<https://creek.example/data/np/example/assertion> a cw:ConfirmationAssertion .
+<https://creek.example/data/np/example/provenance> prov:wasDerivedFrom <https://creek.example/data/obs/classroom/example> .

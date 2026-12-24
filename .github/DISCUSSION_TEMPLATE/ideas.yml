@@ -1,0 +1,29 @@
+title: "ATProto and Nanopublications provenance"
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For the RFC 3986 citation bridge, signed claims and blob CID citations. See DISCUSSIONS.md, Thread 2, and RFC 002.
+  - type: input
+    id: rfc
+    attributes:
+      label: Related RFC and question number
+      placeholder: "RFC 002, question 1"
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal or question
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example record URI, blob CID or citation
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: This post contains no personal information and no secrets.
+          required: true

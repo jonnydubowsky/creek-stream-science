@@ -1,0 +1,1209 @@
+{
+  "@context": {
+    "geo": "http://www.opengis.net/ont/geosparql#",
+    "sosa": "http://www.w3.org/ns/sosa/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "np": "http://www.nanopub.org/nschema#",
+    "dct": "http://purl.org/dc/terms/",
+    "unit": "http://qudt.org/vocab/unit/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "cw": "https://creek.example/watershed/",
+    "cd": "https://creek.example/data/"
+  },
+  "@id": "https://creek.example/data/bundle/creek-clear-classroom-mc01",
+  "rdfs:label": "Creek watershed bundle: synthetic station MC-01 joined to UConn CLEAR basin 7300-00-3-R8",
+  "@graph": [
+    {
+      "@id": "https://creek.example/data/major/SouthwestCoast",
+      "@type": "cw:MajorBasin",
+      "rdfs:label": "Southwest Coast"
+    },
+    {
+      "@id": "https://creek.example/data/regional/Norwalk",
+      "@type": "cw:RegionalBasin",
+      "rdfs:label": "Norwalk",
+      "geo:sfWithin": {
+        "@id": "https://creek.example/data/major/SouthwestCoast"
+      }
+    },
+    {
+      "@id": "https://creek.example/data/subregion/NorwalkRiver",
+      "@type": "cw:SubregionalBasin",
+      "rdfs:label": "Norwalk River",
+      "geo:sfWithin": {
+        "@id": "https://creek.example/data/regional/Norwalk"
+      }
+    },
+    {
+      "@id": "https://creek.example/data/basin/7300-00-3-R8",
+      "@type": "cw:LocalBasin",
+      "rdfs:label": "Basin 7300-00-3-R8",
+      "dct:identifier": "7300-00-3-R8",
+      "geo:sfWithin": {
+        "@id": "https://creek.example/data/subregion/NorwalkRiver"
+      },
+      "cw:areaAcre": 1359.61
+    },
+    {
+      "@id": "https://creek.example/data/basin/7300-00-3-R8/upland",
+      "@type": [
+        "cw:UplandWatershed",
+        "cw:PressureSource"
+      ],
+      "geo:sfWithin": {
+        "@id": "https://creek.example/data/basin/7300-00-3-R8"
+      },
+      "cw:areaAcre": 1264.39
+    },
+    {
+      "@id": "https://creek.example/data/basin/7300-00-3-R8/riparian100ft",
+      "@type": [
+        "cw:RiparianZone100ft",
+        "cw:BufferSink"
+      ],
+      "geo:sfWithin": {
+        "@id": "https://creek.example/data/basin/7300-00-3-R8"
+      },
+      "cw:areaAcre": 57.1
+    },
+    {
+      "@id": "https://creek.example/data/obs/7300-00-3-R8/upland/natural",
+      "@type": "cw:LandCoverShareObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/basin/7300-00-3-R8/upland"
+      },
+      "sosa:observedProperty": {
+        "@id": "https://creek.example/watershed/naturalShare"
+      },
+      "sosa:hasSimpleResult": 249.98,
+      "cw:sharePercent": 19.77,
+      "prov:wasDerivedFrom": {
+        "@id": "https://creek.example/data/dataset/CCAP2016_1m"
+      }
+    },
+    {
+      "@id": "https://creek.example/data/obs/7300-00-3-R8/upland/impervious",
+      "@type": "cw:LandCoverShareObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/basin/7300-00-3-R8/upland"
+      },
+      "sosa:observedProperty": {
+        "@id": "https://creek.example/watershed/imperviousShare"
+      },
+      "sosa:hasSimpleResult": 775.56,
+      "cw:sharePercent": 61.34,
+      "prov:wasDerivedFrom": {
+        "@id": "https://creek.example/data/dataset/CCAP2016_1m"
+      }
+    },
+    {
+      "@id": "https://creek.example/data/obs/7300-00-3-R8/upland/aglike",
+      "@type": "cw:LandCoverShareObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/basin/7300-00-3-R8/upland"
+      },
+      "sosa:observedProperty": {
+        "@id": "https://creek.example/watershed/agLikeShare"
+      },
+      "sosa:hasSimpleResult": 238.87,
+      "cw:sharePercent": 18.89,
+      "prov:wasDerivedFrom": {
+        "@id": "https://creek.example/data/dataset/CCAP2016_1m"
+      }
+    },
+    {
+      "@id": "https://creek.example/data/obs/7300-00-3-R8/riparian/natural",
+      "@type": "cw:LandCoverShareObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/basin/7300-00-3-R8/riparian100ft"
+      },
+      "sosa:observedProperty": {
+        "@id": "https://creek.example/watershed/naturalShare"
+      },
+      "sosa:hasSimpleResult": 33.58,
+      "cw:sharePercent": 58.81,
+      "prov:wasDerivedFrom": {
+        "@id": "https://creek.example/data/dataset/CCAP2016_1m"
+      }
+    },
+    {
+      "@id": "https://creek.example/data/obs/7300-00-3-R8/riparian/impervious",
+      "@type": "cw:LandCoverShareObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/basin/7300-00-3-R8/riparian100ft"
+      },
+      "sosa:observedProperty": {
+        "@id": "https://creek.example/watershed/imperviousShare"
+      },
+      "sosa:hasSimpleResult": 19.4,
+      "cw:sharePercent": 33.98,
+      "prov:wasDerivedFrom": {
+        "@id": "https://creek.example/data/dataset/CCAP2016_1m"
+      }
+    },
+    {
+      "@id": "https://creek.example/data/obs/7300-00-3-R8/riparian/aglike",
+      "@type": "cw:LandCoverShareObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/basin/7300-00-3-R8/riparian100ft"
+      },
+      "sosa:observedProperty": {
+        "@id": "https://creek.example/watershed/agLikeShare"
+      },
+      "sosa:hasSimpleResult": 4.12,
+      "cw:sharePercent": 7.22,
+      "prov:wasDerivedFrom": {
+        "@id": "https://creek.example/data/dataset/CCAP2016_1m"
+      }
+    },
+    {
+      "@id": "https://creek.example/data/obs/7300-00-3-R8/wci",
+      "@type": "cw:ConditionIndexObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/basin/7300-00-3-R8/upland"
+      },
+      "sosa:observedProperty": {
+        "@id": "https://creek.example/watershed/watershedConditionIndex"
+      },
+      "sosa:hasSimpleResult": 0.04
+    },
+    {
+      "@id": "https://creek.example/data/obs/7300-00-3-R8/bci",
+      "@type": "cw:ConditionIndexObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/basin/7300-00-3-R8/riparian100ft"
+      },
+      "sosa:observedProperty": {
+        "@id": "https://creek.example/watershed/bufferConditionIndex"
+      },
+      "sosa:hasSimpleResult": 0.19
+    },
+    {
+      "@id": "https://creek.example/data/assessment/7300-00-3-R8",
+      "@type": "cw:BasinAssessment",
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://creek.example/data/obs/7300-00-3-R8/wci"
+        },
+        {
+          "@id": "https://creek.example/data/obs/7300-00-3-R8/bci"
+        }
+      ],
+      "prov:wasGeneratedBy": {
+        "@id": "https://creek.example/data/activity/CLEAR_CCI_model"
+      },
+      "prov:wasAttributedTo": {
+        "@id": "https://creek.example/data/agent/UConnCLEAR"
+      },
+      "cw:recoveryCategory": {
+        "@id": "https://creek.example/watershed/Mitigation"
+      }
+    },
+    {
+      "@id": "https://creek.example/data/obs/7300-00-3-R8/cci",
+      "@type": "cw:ConditionIndexObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/basin/7300-00-3-R8"
+      },
+      "sosa:observedProperty": {
+        "@id": "https://creek.example/watershed/combinedConditionIndex"
+      },
+      "sosa:hasSimpleResult": 0.05,
+      "prov:wasDerivedFrom": {
+        "@id": "https://creek.example/data/assessment/7300-00-3-R8"
+      }
+    },
+    {
+      "@id": "https://creek.example/data/obs/7300-00-3-R8/ef",
+      "@type": "cw:ConditionIndexObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/basin/7300-00-3-R8"
+      },
+      "sosa:observedProperty": {
+        "@id": "https://creek.example/watershed/nitrogenEnrichmentFactor"
+      },
+      "sosa:hasSimpleResult": 13.83,
+      "cw:tnTons": 9.14,
+      "prov:wasDerivedFrom": {
+        "@id": "https://creek.example/data/obs/7300-00-3-R8/cci"
+      }
+    },
+    {
+      "@id": "https://creek.example/data/dataset/CCAP2016_1m",
+      "@type": "prov:Entity",
+      "rdfs:label": "NOAA C-CAP 1 m land cover, 2016 imagery"
+    },
+    {
+      "@id": "https://creek.example/data/activity/CLEAR_CCI_model",
+      "@type": "prov:Activity",
+      "rdfs:label": "CLEAR weighted land-cover CCI computation"
+    },
+    {
+      "@id": "https://creek.example/data/agent/UConnCLEAR",
+      "@type": "prov:Agent",
+      "rdfs:label": "UConn Center for Land Use Education and Research (CLEAR)"
+    },
+    {
+      "@id": "https://creek.example/data/sensor/Perceptagon",
+      "@type": "sosa:Sensor",
+      "rdfs:label": "Perceptagon sensor hardware"
+    },
+    {
+      "@id": "https://creek.example/data/agent/ClassroomTeam",
+      "@type": "prov:Agent",
+      "rdfs:label": "Student field team (role only)"
+    },
+    {
+      "@id": "https://creek.example/data/agent/ReviewingScientist",
+      "@type": "prov:Agent",
+      "rdfs:label": "Reviewing scientist (role only)"
+    },
+    {
+      "@id": "https://creek.example/data/station/MC-01",
+      "@type": [
+        "sosa:Platform",
+        "sosa:FeatureOfInterest"
+      ],
+      "rdfs:label": "Main channel station MC-01",
+      "geo:sfWithin": {
+        "@id": "https://creek.example/data/basin/7300-00-3-R8"
+      },
+      "cw:basinJoinMethod": "point_in_polygon on CLEAR basin polygons (layer 2)",
+      "cw:coordinatePrecision": "approximate",
+      "cw:synthetic": true,
+      "rdfs:comment": "Synthetic station record. Coordinates are an approximate reach location (creek-reviewed stations table)."
+    },
+    {
+      "@id": "https://creek.example/data/obs/classroom/WS-001-waterClarity",
+      "@type": "cw:ClassroomStreamObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/station/MC-01"
+      },
+      "sosa:observedProperty": {
+        "@id": "cw:waterClarity"
+      },
+      "sosa:hasSimpleResult": 3.1,
+      "cw:unit": {
+        "@id": "unit:NTU"
+      },
+      "sosa:resultTime": {
+        "@value": "2026-10-06T09:15:00Z",
+        "@type": "xsd:dateTime"
+      },
+      "sosa:madeBySensor": {
+        "@id": "https://creek.example/data/sensor/Perceptagon"
+      },
+      "cw:method": "handheld multiparameter probe",
+      "prov:wasAttributedTo": {
+        "@id": "https://creek.example/data/agent/ClassroomTeam"
+      },
+      "cw:synthetic": true,
+      "cw:reviewStatus": "confirmed",
+      "dct:identifier": "WS-001"
+    },
+    {
+      "@id": "https://creek.example/data/obs/classroom/WS-001-waterTemperature",
+      "@type": "cw:ClassroomStreamObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/station/MC-01"
+      },
+      "sosa:observedProperty": {
+        "@id": "cw:waterTemperature"
+      },
+      "sosa:hasSimpleResult": 8.2,
+      "cw:unit": {
+        "@id": "unit:DEG_C"
+      },
+      "sosa:resultTime": {
+        "@value": "2026-10-06T09:15:00Z",
+        "@type": "xsd:dateTime"
+      },
+      "sosa:madeBySensor": {
+        "@id": "https://creek.example/data/sensor/Perceptagon"
+      },
+      "cw:method": "handheld multiparameter probe",
+      "prov:wasAttributedTo": {
+        "@id": "https://creek.example/data/agent/ClassroomTeam"
+      },
+      "cw:synthetic": true,
+      "cw:reviewStatus": "confirmed",
+      "dct:identifier": "WS-001"
+    },
+    {
+      "@id": "https://creek.example/data/obs/classroom/WS-001-specificConductance",
+      "@type": "cw:ClassroomStreamObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/station/MC-01"
+      },
+      "sosa:observedProperty": {
+        "@id": "cw:specificConductance"
+      },
+      "sosa:hasSimpleResult": 412.0,
+      "cw:unit": {
+        "@id": "cw:microSiemensPerCm"
+      },
+      "sosa:resultTime": {
+        "@value": "2026-10-06T09:15:00Z",
+        "@type": "xsd:dateTime"
+      },
+      "sosa:madeBySensor": {
+        "@id": "https://creek.example/data/sensor/Perceptagon"
+      },
+      "cw:method": "handheld multiparameter probe",
+      "prov:wasAttributedTo": {
+        "@id": "https://creek.example/data/agent/ClassroomTeam"
+      },
+      "cw:synthetic": true,
+      "cw:reviewStatus": "confirmed",
+      "dct:identifier": "WS-001"
+    },
+    {
+      "@id": "https://creek.example/data/obs/classroom/WS-002-waterClarity",
+      "@type": "cw:ClassroomStreamObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/station/MC-01"
+      },
+      "sosa:observedProperty": {
+        "@id": "cw:waterClarity"
+      },
+      "sosa:hasSimpleResult": 3.4,
+      "cw:unit": {
+        "@id": "unit:NTU"
+      },
+      "sosa:resultTime": {
+        "@value": "2026-10-09T10:15:00Z",
+        "@type": "xsd:dateTime"
+      },
+      "sosa:madeBySensor": {
+        "@id": "https://creek.example/data/sensor/Perceptagon"
+      },
+      "cw:method": "handheld multiparameter probe",
+      "prov:wasAttributedTo": {
+        "@id": "https://creek.example/data/agent/ClassroomTeam"
+      },
+      "cw:synthetic": true,
+      "cw:reviewStatus": "confirmed",
+      "dct:identifier": "WS-002"
+    },
+    {
+      "@id": "https://creek.example/data/obs/classroom/WS-002-waterTemperature",
+      "@type": "cw:ClassroomStreamObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/station/MC-01"
+      },
+      "sosa:observedProperty": {
+        "@id": "cw:waterTemperature"
+      },
+      "sosa:hasSimpleResult": 8.4,
+      "cw:unit": {
+        "@id": "unit:DEG_C"
+      },
+      "sosa:resultTime": {
+        "@value": "2026-10-09T10:15:00Z",
+        "@type": "xsd:dateTime"
+      },
+      "sosa:madeBySensor": {
+        "@id": "https://creek.example/data/sensor/Perceptagon"
+      },
+      "cw:method": "handheld multiparameter probe",
+      "prov:wasAttributedTo": {
+        "@id": "https://creek.example/data/agent/ClassroomTeam"
+      },
+      "cw:synthetic": true,
+      "cw:reviewStatus": "confirmed",
+      "dct:identifier": "WS-002"
+    },
+    {
+      "@id": "https://creek.example/data/obs/classroom/WS-002-specificConductance",
+      "@type": "cw:ClassroomStreamObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/station/MC-01"
+      },
+      "sosa:observedProperty": {
+        "@id": "cw:specificConductance"
+      },
+      "sosa:hasSimpleResult": 418.0,
+      "cw:unit": {
+        "@id": "cw:microSiemensPerCm"
+      },
+      "sosa:resultTime": {
+        "@value": "2026-10-09T10:15:00Z",
+        "@type": "xsd:dateTime"
+      },
+      "sosa:madeBySensor": {
+        "@id": "https://creek.example/data/sensor/Perceptagon"
+      },
+      "cw:method": "handheld multiparameter probe",
+      "prov:wasAttributedTo": {
+        "@id": "https://creek.example/data/agent/ClassroomTeam"
+      },
+      "cw:synthetic": true,
+      "cw:reviewStatus": "confirmed",
+      "dct:identifier": "WS-002"
+    },
+    {
+      "@id": "https://creek.example/data/obs/classroom/WS-003-waterClarity",
+      "@type": "cw:ClassroomStreamObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/station/MC-01"
+      },
+      "sosa:observedProperty": {
+        "@id": "cw:waterClarity"
+      },
+      "sosa:hasSimpleResult": 12.8,
+      "cw:unit": {
+        "@id": "unit:NTU"
+      },
+      "sosa:resultTime": {
+        "@value": "2026-10-12T11:15:00Z",
+        "@type": "xsd:dateTime"
+      },
+      "sosa:madeBySensor": {
+        "@id": "https://creek.example/data/sensor/Perceptagon"
+      },
+      "cw:method": "handheld multiparameter probe",
+      "prov:wasAttributedTo": {
+        "@id": "https://creek.example/data/agent/ClassroomTeam"
+      },
+      "cw:synthetic": true,
+      "cw:reviewStatus": "rejected",
+      "dct:identifier": "WS-003"
+    },
+    {
+      "@id": "https://creek.example/data/obs/classroom/WS-003-waterTemperature",
+      "@type": "cw:ClassroomStreamObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/station/MC-01"
+      },
+      "sosa:observedProperty": {
+        "@id": "cw:waterTemperature"
+      },
+      "sosa:hasSimpleResult": 8.9,
+      "cw:unit": {
+        "@id": "unit:DEG_C"
+      },
+      "sosa:resultTime": {
+        "@value": "2026-10-12T11:15:00Z",
+        "@type": "xsd:dateTime"
+      },
+      "sosa:madeBySensor": {
+        "@id": "https://creek.example/data/sensor/Perceptagon"
+      },
+      "cw:method": "handheld multiparameter probe",
+      "prov:wasAttributedTo": {
+        "@id": "https://creek.example/data/agent/ClassroomTeam"
+      },
+      "cw:synthetic": true,
+      "cw:reviewStatus": "rejected",
+      "dct:identifier": "WS-003"
+    },
+    {
+      "@id": "https://creek.example/data/obs/classroom/WS-003-specificConductance",
+      "@type": "cw:ClassroomStreamObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/station/MC-01"
+      },
+      "sosa:observedProperty": {
+        "@id": "cw:specificConductance"
+      },
+      "sosa:hasSimpleResult": 405.0,
+      "cw:unit": {
+        "@id": "cw:microSiemensPerCm"
+      },
+      "sosa:resultTime": {
+        "@value": "2026-10-12T11:15:00Z",
+        "@type": "xsd:dateTime"
+      },
+      "sosa:madeBySensor": {
+        "@id": "https://creek.example/data/sensor/Perceptagon"
+      },
+      "cw:method": "handheld multiparameter probe",
+      "prov:wasAttributedTo": {
+        "@id": "https://creek.example/data/agent/ClassroomTeam"
+      },
+      "cw:synthetic": true,
+      "cw:reviewStatus": "rejected",
+      "dct:identifier": "WS-003"
+    },
+    {
+      "@id": "https://creek.example/data/obs/classroom/WS-004-waterClarity",
+      "@type": "cw:ClassroomStreamObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/station/MC-01"
+      },
+      "sosa:observedProperty": {
+        "@id": "cw:waterClarity"
+      },
+      "sosa:hasSimpleResult": 4.0,
+      "cw:unit": {
+        "@id": "unit:NTU"
+      },
+      "sosa:resultTime": {
+        "@value": "2026-10-15T09:15:00Z",
+        "@type": "xsd:dateTime"
+      },
+      "sosa:madeBySensor": {
+        "@id": "https://creek.example/data/sensor/Perceptagon"
+      },
+      "cw:method": "handheld multiparameter probe",
+      "prov:wasAttributedTo": {
+        "@id": "https://creek.example/data/agent/ClassroomTeam"
+      },
+      "cw:synthetic": true,
+      "cw:reviewStatus": "confirmed",
+      "dct:identifier": "WS-004"
+    },
+    {
+      "@id": "https://creek.example/data/obs/classroom/WS-004-waterTemperature",
+      "@type": "cw:ClassroomStreamObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/station/MC-01"
+      },
+      "sosa:observedProperty": {
+        "@id": "cw:waterTemperature"
+      },
+      "sosa:hasSimpleResult": 8.1,
+      "cw:unit": {
+        "@id": "unit:DEG_C"
+      },
+      "sosa:resultTime": {
+        "@value": "2026-10-15T09:15:00Z",
+        "@type": "xsd:dateTime"
+      },
+      "sosa:madeBySensor": {
+        "@id": "https://creek.example/data/sensor/Perceptagon"
+      },
+      "cw:method": "handheld multiparameter probe",
+      "prov:wasAttributedTo": {
+        "@id": "https://creek.example/data/agent/ClassroomTeam"
+      },
+      "cw:synthetic": true,
+      "cw:reviewStatus": "confirmed",
+      "dct:identifier": "WS-004"
+    },
+    {
+      "@id": "https://creek.example/data/obs/classroom/WS-004-specificConductance",
+      "@type": "cw:ClassroomStreamObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/station/MC-01"
+      },
+      "sosa:observedProperty": {
+        "@id": "cw:specificConductance"
+      },
+      "sosa:hasSimpleResult": 420.0,
+      "cw:unit": {
+        "@id": "cw:microSiemensPerCm"
+      },
+      "sosa:resultTime": {
+        "@value": "2026-10-15T09:15:00Z",
+        "@type": "xsd:dateTime"
+      },
+      "sosa:madeBySensor": {
+        "@id": "https://creek.example/data/sensor/Perceptagon"
+      },
+      "cw:method": "handheld multiparameter probe",
+      "prov:wasAttributedTo": {
+        "@id": "https://creek.example/data/agent/ClassroomTeam"
+      },
+      "cw:synthetic": true,
+      "cw:reviewStatus": "confirmed",
+      "dct:identifier": "WS-004"
+    },
+    {
+      "@id": "https://creek.example/data/obs/classroom/WS-005-waterClarity",
+      "@type": "cw:ClassroomStreamObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/station/MC-01"
+      },
+      "sosa:observedProperty": {
+        "@id": "cw:waterClarity"
+      },
+      "sosa:hasSimpleResult": 3.8,
+      "cw:unit": {
+        "@id": "unit:NTU"
+      },
+      "sosa:resultTime": {
+        "@value": "2026-10-18T10:15:00Z",
+        "@type": "xsd:dateTime"
+      },
+      "sosa:madeBySensor": {
+        "@id": "https://creek.example/data/sensor/Perceptagon"
+      },
+      "cw:method": "handheld multiparameter probe",
+      "prov:wasAttributedTo": {
+        "@id": "https://creek.example/data/agent/ClassroomTeam"
+      },
+      "cw:synthetic": true,
+      "cw:reviewStatus": "confirmed",
+      "dct:identifier": "WS-005"
+    },
+    {
+      "@id": "https://creek.example/data/obs/classroom/WS-005-waterTemperature",
+      "@type": "cw:ClassroomStreamObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/station/MC-01"
+      },
+      "sosa:observedProperty": {
+        "@id": "cw:waterTemperature"
+      },
+      "sosa:hasSimpleResult": 8.0,
+      "cw:unit": {
+        "@id": "unit:DEG_C"
+      },
+      "sosa:resultTime": {
+        "@value": "2026-10-18T10:15:00Z",
+        "@type": "xsd:dateTime"
+      },
+      "sosa:madeBySensor": {
+        "@id": "https://creek.example/data/sensor/Perceptagon"
+      },
+      "cw:method": "handheld multiparameter probe",
+      "prov:wasAttributedTo": {
+        "@id": "https://creek.example/data/agent/ClassroomTeam"
+      },
+      "cw:synthetic": true,
+      "cw:reviewStatus": "confirmed",
+      "dct:identifier": "WS-005"
+    },
+    {
+      "@id": "https://creek.example/data/obs/classroom/WS-005-specificConductance",
+      "@type": "cw:ClassroomStreamObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/station/MC-01"
+      },
+      "sosa:observedProperty": {
+        "@id": "cw:specificConductance"
+      },
+      "sosa:hasSimpleResult": 415.0,
+      "cw:unit": {
+        "@id": "cw:microSiemensPerCm"
+      },
+      "sosa:resultTime": {
+        "@value": "2026-10-18T10:15:00Z",
+        "@type": "xsd:dateTime"
+      },
+      "sosa:madeBySensor": {
+        "@id": "https://creek.example/data/sensor/Perceptagon"
+      },
+      "cw:method": "handheld multiparameter probe",
+      "prov:wasAttributedTo": {
+        "@id": "https://creek.example/data/agent/ClassroomTeam"
+      },
+      "cw:synthetic": true,
+      "cw:reviewStatus": "confirmed",
+      "dct:identifier": "WS-005"
+    },
+    {
+      "@id": "https://creek.example/data/obs/classroom/WS-006-waterClarity",
+      "@type": "cw:ClassroomStreamObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/station/MC-01"
+      },
+      "sosa:observedProperty": {
+        "@id": "cw:waterClarity"
+      },
+      "sosa:hasSimpleResult": 27.5,
+      "cw:unit": {
+        "@id": "unit:NTU"
+      },
+      "sosa:resultTime": {
+        "@value": "2026-10-21T11:15:00Z",
+        "@type": "xsd:dateTime"
+      },
+      "sosa:madeBySensor": {
+        "@id": "https://creek.example/data/sensor/Perceptagon"
+      },
+      "cw:method": "handheld multiparameter probe",
+      "prov:wasAttributedTo": {
+        "@id": "https://creek.example/data/agent/ClassroomTeam"
+      },
+      "cw:synthetic": true,
+      "cw:reviewStatus": "rejected",
+      "dct:identifier": "WS-006"
+    },
+    {
+      "@id": "https://creek.example/data/obs/classroom/WS-006-waterTemperature",
+      "@type": "cw:ClassroomStreamObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/station/MC-01"
+      },
+      "sosa:observedProperty": {
+        "@id": "cw:waterTemperature"
+      },
+      "sosa:hasSimpleResult": 8.6,
+      "cw:unit": {
+        "@id": "unit:DEG_C"
+      },
+      "sosa:resultTime": {
+        "@value": "2026-10-21T11:15:00Z",
+        "@type": "xsd:dateTime"
+      },
+      "sosa:madeBySensor": {
+        "@id": "https://creek.example/data/sensor/Perceptagon"
+      },
+      "cw:method": "handheld multiparameter probe",
+      "prov:wasAttributedTo": {
+        "@id": "https://creek.example/data/agent/ClassroomTeam"
+      },
+      "cw:synthetic": true,
+      "cw:reviewStatus": "rejected",
+      "dct:identifier": "WS-006"
+    },
+    {
+      "@id": "https://creek.example/data/obs/classroom/WS-006-specificConductance",
+      "@type": "cw:ClassroomStreamObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/station/MC-01"
+      },
+      "sosa:observedProperty": {
+        "@id": "cw:specificConductance"
+      },
+      "sosa:hasSimpleResult": 398.0,
+      "cw:unit": {
+        "@id": "cw:microSiemensPerCm"
+      },
+      "sosa:resultTime": {
+        "@value": "2026-10-21T11:15:00Z",
+        "@type": "xsd:dateTime"
+      },
+      "sosa:madeBySensor": {
+        "@id": "https://creek.example/data/sensor/Perceptagon"
+      },
+      "cw:method": "handheld multiparameter probe",
+      "prov:wasAttributedTo": {
+        "@id": "https://creek.example/data/agent/ClassroomTeam"
+      },
+      "cw:synthetic": true,
+      "cw:reviewStatus": "rejected",
+      "dct:identifier": "WS-006"
+    },
+    {
+      "@id": "https://creek.example/data/obs/classroom/WS-007-waterClarity",
+      "@type": "cw:ClassroomStreamObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/station/MC-01"
+      },
+      "sosa:observedProperty": {
+        "@id": "cw:waterClarity"
+      },
+      "sosa:hasSimpleResult": 4.2,
+      "cw:unit": {
+        "@id": "unit:NTU"
+      },
+      "sosa:resultTime": {
+        "@value": "2026-10-24T09:15:00Z",
+        "@type": "xsd:dateTime"
+      },
+      "sosa:madeBySensor": {
+        "@id": "https://creek.example/data/sensor/Perceptagon"
+      },
+      "cw:method": "handheld multiparameter probe",
+      "prov:wasAttributedTo": {
+        "@id": "https://creek.example/data/agent/ClassroomTeam"
+      },
+      "cw:synthetic": true,
+      "cw:reviewStatus": "confirmed",
+      "dct:identifier": "WS-007"
+    },
+    {
+      "@id": "https://creek.example/data/obs/classroom/WS-007-waterTemperature",
+      "@type": "cw:ClassroomStreamObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/station/MC-01"
+      },
+      "sosa:observedProperty": {
+        "@id": "cw:waterTemperature"
+      },
+      "sosa:hasSimpleResult": 8.3,
+      "cw:unit": {
+        "@id": "unit:DEG_C"
+      },
+      "sosa:resultTime": {
+        "@value": "2026-10-24T09:15:00Z",
+        "@type": "xsd:dateTime"
+      },
+      "sosa:madeBySensor": {
+        "@id": "https://creek.example/data/sensor/Perceptagon"
+      },
+      "cw:method": "handheld multiparameter probe",
+      "prov:wasAttributedTo": {
+        "@id": "https://creek.example/data/agent/ClassroomTeam"
+      },
+      "cw:synthetic": true,
+      "cw:reviewStatus": "confirmed",
+      "dct:identifier": "WS-007"
+    },
+    {
+      "@id": "https://creek.example/data/obs/classroom/WS-007-specificConductance",
+      "@type": "cw:ClassroomStreamObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/station/MC-01"
+      },
+      "sosa:observedProperty": {
+        "@id": "cw:specificConductance"
+      },
+      "sosa:hasSimpleResult": 421.0,
+      "cw:unit": {
+        "@id": "cw:microSiemensPerCm"
+      },
+      "sosa:resultTime": {
+        "@value": "2026-10-24T09:15:00Z",
+        "@type": "xsd:dateTime"
+      },
+      "sosa:madeBySensor": {
+        "@id": "https://creek.example/data/sensor/Perceptagon"
+      },
+      "cw:method": "handheld multiparameter probe",
+      "prov:wasAttributedTo": {
+        "@id": "https://creek.example/data/agent/ClassroomTeam"
+      },
+      "cw:synthetic": true,
+      "cw:reviewStatus": "confirmed",
+      "dct:identifier": "WS-007"
+    },
+    {
+      "@id": "https://creek.example/data/obs/classroom/WS-008-waterClarity",
+      "@type": "cw:ClassroomStreamObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/station/MC-01"
+      },
+      "sosa:observedProperty": {
+        "@id": "cw:waterClarity"
+      },
+      "sosa:hasSimpleResult": 3.6,
+      "cw:unit": {
+        "@id": "unit:NTU"
+      },
+      "sosa:resultTime": {
+        "@value": "2026-10-27T10:15:00Z",
+        "@type": "xsd:dateTime"
+      },
+      "sosa:madeBySensor": {
+        "@id": "https://creek.example/data/sensor/Perceptagon"
+      },
+      "cw:method": "handheld multiparameter probe",
+      "prov:wasAttributedTo": {
+        "@id": "https://creek.example/data/agent/ClassroomTeam"
+      },
+      "cw:synthetic": true,
+      "cw:reviewStatus": "confirmed",
+      "dct:identifier": "WS-008"
+    },
+    {
+      "@id": "https://creek.example/data/obs/classroom/WS-008-waterTemperature",
+      "@type": "cw:ClassroomStreamObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/station/MC-01"
+      },
+      "sosa:observedProperty": {
+        "@id": "cw:waterTemperature"
+      },
+      "sosa:hasSimpleResult": 8.2,
+      "cw:unit": {
+        "@id": "unit:DEG_C"
+      },
+      "sosa:resultTime": {
+        "@value": "2026-10-27T10:15:00Z",
+        "@type": "xsd:dateTime"
+      },
+      "sosa:madeBySensor": {
+        "@id": "https://creek.example/data/sensor/Perceptagon"
+      },
+      "cw:method": "handheld multiparameter probe",
+      "prov:wasAttributedTo": {
+        "@id": "https://creek.example/data/agent/ClassroomTeam"
+      },
+      "cw:synthetic": true,
+      "cw:reviewStatus": "confirmed",
+      "dct:identifier": "WS-008"
+    },
+    {
+      "@id": "https://creek.example/data/obs/classroom/WS-008-specificConductance",
+      "@type": "cw:ClassroomStreamObservation",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "https://creek.example/data/station/MC-01"
+      },
+      "sosa:observedProperty": {
+        "@id": "cw:specificConductance"
+      },
+      "sosa:hasSimpleResult": 417.0,
+      "cw:unit": {
+        "@id": "cw:microSiemensPerCm"
+      },
+      "sosa:resultTime": {
+        "@value": "2026-10-27T10:15:00Z",
+        "@type": "xsd:dateTime"
+      },
+      "sosa:madeBySensor": {
+        "@id": "https://creek.example/data/sensor/Perceptagon"
+      },
+      "cw:method": "handheld multiparameter probe",
+      "prov:wasAttributedTo": {
+        "@id": "https://creek.example/data/agent/ClassroomTeam"
+      },
+      "cw:synthetic": true,
+      "cw:reviewStatus": "confirmed",
+      "dct:identifier": "WS-008"
+    },
+    {
+      "@id": "https://creek.example/data/scenario/SC-02",
+      "@type": "cw:ScenarioRun",
+      "rdfs:label": "Restore the 100-ft riparian buffer to natural cover",
+      "prov:used": {
+        "@id": "https://creek.example/data/assessment/7300-00-3-R8"
+      },
+      "prov:wasAssociatedWith": {
+        "@id": "https://creek.example/data/agent/ClassroomTeam"
+      },
+      "cw:uplandImperviousChangeAcre": 0.0,
+      "cw:uplandAgLikeChangeAcre": 0.0,
+      "cw:riparianImperviousChangeAcre": -19.4,
+      "cw:riparianAgLikeChangeAcre": -4.12,
+      "cw:method": "Approximation from formulas inferred across 4,363 CLEAR records: WCI and BCI = N/(N+2AL+7IC); piecewise CCI; EF = exp(2.7642 - 2.7411 x CCI)"
+    },
+    {
+      "@id": "https://creek.example/data/assessment/7300-00-3-R8/SC-02",
+      "@type": "cw:BasinAssessment",
+      "prov:wasGeneratedBy": {
+        "@id": "https://creek.example/data/scenario/SC-02"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://creek.example/data/assessment/7300-00-3-R8"
+      },
+      "cw:managedWCI": 0.041,
+      "cw:managedBCI": 1.0,
+      "cw:managedCCI": 0.08,
+      "cw:managedEF": 12.76,
+      "cw:recoveryCategory": {
+        "@id": "https://creek.example/watershed/Mitigation"
+      }
+    },
+    {
+      "@id": "https://creek.example/data/scenario/SC-03",
+      "@type": "cw:ScenarioRun",
+      "rdfs:label": "Convert 10 percent of upland impervious cover to natural (low impact development)",
+      "prov:used": {
+        "@id": "https://creek.example/data/assessment/7300-00-3-R8"
+      },
+      "prov:wasAssociatedWith": {
+        "@id": "https://creek.example/data/agent/ClassroomTeam"
+      },
+      "cw:uplandImperviousChangeAcre": -77.56,
+      "cw:uplandAgLikeChangeAcre": 0.0,
+      "cw:riparianImperviousChangeAcre": 0.0,
+      "cw:riparianAgLikeChangeAcre": 0.0,
+      "cw:method": "Approximation from formulas inferred across 4,363 CLEAR records: WCI and BCI = N/(N+2AL+7IC); piecewise CCI; EF = exp(2.7642 - 2.7411 x CCI)"
+    },
+    {
+      "@id": "https://creek.example/data/assessment/7300-00-3-R8/SC-03",
+      "@type": "cw:BasinAssessment",
+      "prov:wasGeneratedBy": {
+        "@id": "https://creek.example/data/scenario/SC-03"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://creek.example/data/assessment/7300-00-3-R8"
+      },
+      "cw:managedWCI": 0.058,
+      "cw:managedBCI": 0.189,
+      "cw:managedCCI": 0.065,
+      "cw:managedEF": 13.27,
+      "cw:recoveryCategory": {
+        "@id": "https://creek.example/watershed/Mitigation"
+      }
+    },
+    {
+      "@id": "https://creek.example/data/scenario/SC-04",
+      "@type": "cw:ScenarioRun",
+      "rdfs:label": "Add 10 acres of upland impervious cover",
+      "prov:used": {
+        "@id": "https://creek.example/data/assessment/7300-00-3-R8"
+      },
+      "prov:wasAssociatedWith": {
+        "@id": "https://creek.example/data/agent/ClassroomTeam"
+      },
+      "cw:uplandImperviousChangeAcre": 10,
+      "cw:uplandAgLikeChangeAcre": 0.0,
+      "cw:riparianImperviousChangeAcre": 0.0,
+      "cw:riparianAgLikeChangeAcre": 0.0,
+      "cw:method": "Approximation from formulas inferred across 4,363 CLEAR records: WCI and BCI = N/(N+2AL+7IC); piecewise CCI; EF = exp(2.7642 - 2.7411 x CCI)"
+    },
+    {
+      "@id": "https://creek.example/data/assessment/7300-00-3-R8/SC-04",
+      "@type": "cw:BasinAssessment",
+      "prov:wasGeneratedBy": {
+        "@id": "https://creek.example/data/scenario/SC-04"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://creek.example/data/assessment/7300-00-3-R8"
+      },
+      "cw:managedWCI": 0.039,
+      "cw:managedBCI": 0.189,
+      "cw:managedCCI": 0.044,
+      "cw:managedEF": 14.05,
+      "cw:recoveryCategory": {
+        "@id": "https://creek.example/watershed/Mitigation"
+      }
+    },
+    {
+      "@id": "https://creek.example/data/scenario/SC-05",
+      "@type": "cw:ScenarioRun",
+      "rdfs:label": "Buffer restoration plus 30 percent of upland impervious cover converted",
+      "prov:used": {
+        "@id": "https://creek.example/data/assessment/7300-00-3-R8"
+      },
+      "prov:wasAssociatedWith": {
+        "@id": "https://creek.example/data/agent/ClassroomTeam"
+      },
+      "cw:uplandImperviousChangeAcre": -232.67,
+      "cw:uplandAgLikeChangeAcre": 0.0,
+      "cw:riparianImperviousChangeAcre": -19.4,
+      "cw:riparianAgLikeChangeAcre": -4.12,
+      "cw:method": "Approximation from formulas inferred across 4,363 CLEAR records: WCI and BCI = N/(N+2AL+7IC); piecewise CCI; EF = exp(2.7642 - 2.7411 x CCI)"
+    },
+    {
+      "@id": "https://creek.example/data/assessment/7300-00-3-R8/SC-05",
+      "@type": "cw:BasinAssessment",
+      "prov:wasGeneratedBy": {
+        "@id": "https://creek.example/data/scenario/SC-05"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://creek.example/data/assessment/7300-00-3-R8"
+      },
+      "cw:managedWCI": 0.101,
+      "cw:managedBCI": 1.0,
+      "cw:managedCCI": 0.192,
+      "cw:managedEF": 9.36,
+      "cw:recoveryCategory": {
+        "@id": "https://creek.example/watershed/Mitigation"
+      }
+    },
+    {
+      "@id": "https://creek.example/data/flag/DF-01",
+      "@type": "prov:Entity",
+      "rdfs:label": "Baseline vs ground-truth discrepancy flag",
+      "cw:flagType": "consistent_with_baseline",
+      "cw:evidence": "Station MC-01 falls inside CLEAR basin 7300-00-3-R8 (point in polygon). CLEAR 2016 baseline: CCI 0.05, Mitigation, upland impervious 61.34 percent, riparian natural 58.81 percent. Confirmed synthetic turbidity readings range 3.1 to 4.2 NTU.",
+      "cw:claimStatus": "proposed",
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://creek.example/data/assessment/7300-00-3-R8"
+        },
+        {
+          "@id": "https://creek.example/data/obs/classroom/WS-001-waterClarity"
+        },
+        {
+          "@id": "https://creek.example/data/obs/classroom/WS-002-waterClarity"
+        },
+        {
+          "@id": "https://creek.example/data/obs/classroom/WS-004-waterClarity"
+        },
+        {
+          "@id": "https://creek.example/data/obs/classroom/WS-005-waterClarity"
+        },
+        {
+          "@id": "https://creek.example/data/obs/classroom/WS-007-waterClarity"
+        },
+        {
+          "@id": "https://creek.example/data/obs/classroom/WS-008-waterClarity"
+        }
+      ]
+    },
+    {
+      "@id": "https://creek.example/data/brief/SB-01",
+      "@type": "prov:Entity",
+      "rdfs:label": "Municipal strategy brief",
+      "cw:recoveryCategory": {
+        "@id": "https://creek.example/watershed/Mitigation"
+      },
+      "cw:strategyFocus": "Mitigation: restoration activities within the riparian zone and projects such as those designed to increase the urban tree canopy (CLEAR webinar)",
+      "cw:audience": "Municipal land-use review and the UConn CLEAR NEMO program",
+      "cw:claimStatus": "proposed",
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://creek.example/data/assessment/7300-00-3-R8"
+        },
+        {
+          "@id": "https://creek.example/data/scenario/SC-05"
+        },
+        {
+          "@id": "https://creek.example/data/flag/DF-01"
+        }
+      ]
+    },
+    {
+      "@id": "https://creek.example/data/np/mc01-baseline-check",
+      "@type": "np:Nanopublication",
+      "rdfs:label": "Totem DKR confirmation record (unsigned classroom example)",
+      "np:hasAssertion": {
+        "@id": "https://creek.example/data/np/mc01-baseline-check/assertion"
+      },
+      "np:hasProvenance": {
+        "@id": "https://creek.example/data/np/mc01-baseline-check/provenance"
+      },
+      "np:hasPublicationInfo": {
+        "@id": "https://creek.example/data/np/mc01-baseline-check/pubinfo"
+      }
+    },
+    {
+      "@id": "https://creek.example/data/np/mc01-baseline-check/assertion",
+      "@graph": [
+        {
+          "@id": "https://creek.example/data/claim/mc01-baseline-check",
+          "@type": "cw:ConfirmationAssertion",
+          "cw:confirms": {
+            "@id": "https://creek.example/data/flag/DF-01"
+          },
+          "cw:reviewStatus": "confirmed",
+          "cw:readingsConfirmed": 6,
+          "cw:readingsRejected": 2,
+          "cw:confirmedReadingIds": [
+            "WS-001",
+            "WS-002",
+            "WS-004",
+            "WS-005",
+            "WS-007",
+            "WS-008"
+          ],
+          "cw:rejectedReadingIds": [
+            "WS-003",
+            "WS-006"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "https://creek.example/data/np/mc01-baseline-check/provenance",
+      "@graph": [
+        {
+          "@id": "https://creek.example/data/claim/mc01-baseline-check",
+          "prov:wasDerivedFrom": {
+            "@id": "https://creek.example/data/flag/DF-01"
+          },
+          "prov:wasAttributedTo": {
+            "@id": "https://creek.example/data/agent/ReviewingScientist"
+          },
+          "prov:generatedAtTime": {
+            "@value": "2026-10-27T20:00:00Z",
+            "@type": "xsd:dateTime"
+          }
+        }
+      ]
+    },
+    {
+      "@id": "https://creek.example/data/np/mc01-baseline-check/pubinfo",
+      "@graph": [
+        {
+          "@id": "https://creek.example/data/np/mc01-baseline-check",
+          "prov:wasAttributedTo": {
+            "@id": "https://creek.example/data/agent/ReviewingScientist"
+          },
+          "dct:license": {
+            "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+          },
+          "rdfs:comment": "Classroom example. A signature is added by the Totem DKR when the record is published; this file carries no signature."
+        }
+      ]
+    }
+  ]
+}

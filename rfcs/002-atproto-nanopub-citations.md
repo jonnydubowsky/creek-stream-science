@@ -7,7 +7,7 @@
 
 ## Summary
 
-In the Creek classroom stream-science project, a reviewed SQLite dataset can be published as a `town.dbshare.database` record on an ATProto PDS. A Nanopublication is a second form of publishing: a small signed claim with its provenance, identified by a Trusty URI content hash. For Creek, one Nanopublication could state a reviewed finding, such as "6 of 8 readings at station MC-01 were confirmed", and point to the dataset it came from. Totem, the provenance and knowledge layer inside a user's Dynamic Knowledge Repository, records those statements and confirmations.
+In the Creek stream-science watershed-monitoring program, a reviewed SQLite dataset can be published as a `town.dbshare.database` record on an ATProto PDS. A Nanopublication is a second form of publishing: a small signed claim with its provenance, identified by a Trusty URI content hash. For Creek, one Nanopublication could state a reviewed finding, such as "6 of 8 readings at station MC-01 were confirmed", and point to the dataset it came from. Totem, the provenance and knowledge layer inside a user's Dynamic Knowledge Repository, records those statements and confirmations.
 
 This RFC describes why the standard `at://did:plc:...` address breaks in some RDF and Nanopublication tools, and proposes an RFC 3986 safe citation profile that keeps the link intact.
 

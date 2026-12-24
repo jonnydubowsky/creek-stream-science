@@ -30,7 +30,7 @@
     "value.$type": "Record type. Use town.dbshare.database for SQLite datasets meant to appear on dbshare.town.",
     "value.name": "Human-readable dataset title shown on dbshare.town.",
     "value.description": "Short description of the tables and whether the data are synthetic.",
-    "value.license": "License of the dataset. The Creek classroom datasets use CC0 1.0.",
+    "value.license": "License of the dataset. The Creek watershed datasets use CC0 1.0.",
     "value.listed": "true lists the dataset in the dbshare.town public listing.",
     "value.createdAt": "ISO 8601 timestamp of when the record was created.",
     "value.content.format": "File format. sqlite for a SQLite database file.",

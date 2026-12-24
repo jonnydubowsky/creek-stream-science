@@ -1,0 +1,47 @@
+title: "Curriculum, fieldwork and open-weights school hardware"
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For teachers, students and people setting up local models. See DISCUSSIONS.md, Thread 4.
+  - type: dropdown
+    id: role
+    attributes:
+      label: Role
+      options:
+        - Teacher
+        - Student
+        - School IT
+        - Researcher
+        - Watershed partner
+        - Other
+  - type: dropdown
+    id: topic
+    attributes:
+      label: Topic
+      options:
+        - Lesson plan
+        - Field methods and equipment
+        - Local models and school hardware
+        - Review and confirmation of student work
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question or experience
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: School hardware available (optional)
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: This post contains no student names, emails, photos or other personal information, and no secrets.
+          required: true

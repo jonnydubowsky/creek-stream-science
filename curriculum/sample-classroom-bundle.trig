@@ -1,0 +1,587 @@
+@prefix cw: <https://creek.example/watershed/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix np: <http://www.nanopub.org/nschema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+{
+    <https://creek.example/data/bundle/creek-clear-classroom-mc01> rdfs:label "Creek watershed bundle: synthetic station MC-01 joined to UConn CLEAR basin 7300-00-3-R8" .
+}
+
+<https://creek.example/data/np/mc01-baseline-check/assertion> {
+    <https://creek.example/data/claim/mc01-baseline-check> a cw:ConfirmationAssertion ;
+        cw:confirmedReadingIds "WS-001",
+            "WS-002",
+            "WS-004",
+            "WS-005",
+            "WS-007",
+            "WS-008" ;
+        cw:confirms <https://creek.example/data/flag/DF-01> ;
+        cw:readingsConfirmed 6 ;
+        cw:readingsRejected 2 ;
+        cw:rejectedReadingIds "WS-003",
+            "WS-006" ;
+        cw:reviewStatus "confirmed" .
+}
+
+<https://creek.example/data/bundle/creek-clear-classroom-mc01> {
+    <https://creek.example/data/agent/ReviewingScientist> a prov:Agent ;
+        rdfs:label "Reviewing scientist (role only)" .
+
+    <https://creek.example/data/assessment/7300-00-3-R8/SC-02> a cw:BasinAssessment ;
+        prov:wasDerivedFrom <https://creek.example/data/assessment/7300-00-3-R8> ;
+        prov:wasGeneratedBy <https://creek.example/data/scenario/SC-02> ;
+        cw:managedBCI 1e+00 ;
+        cw:managedCCI 8e-02 ;
+        cw:managedEF 1.276e+01 ;
+        cw:managedWCI 4.1e-02 ;
+        cw:recoveryCategory cw:Mitigation .
+
+    <https://creek.example/data/assessment/7300-00-3-R8/SC-03> a cw:BasinAssessment ;
+        prov:wasDerivedFrom <https://creek.example/data/assessment/7300-00-3-R8> ;
+        prov:wasGeneratedBy <https://creek.example/data/scenario/SC-03> ;
+        cw:managedBCI 1.89e-01 ;
+        cw:managedCCI 6.5e-02 ;
+        cw:managedEF 1.327e+01 ;
+        cw:managedWCI 5.8e-02 ;
+        cw:recoveryCategory cw:Mitigation .
+
+    <https://creek.example/data/assessment/7300-00-3-R8/SC-04> a cw:BasinAssessment ;
+        prov:wasDerivedFrom <https://creek.example/data/assessment/7300-00-3-R8> ;
+        prov:wasGeneratedBy <https://creek.example/data/scenario/SC-04> ;
+        cw:managedBCI 1.89e-01 ;
+        cw:managedCCI 4.4e-02 ;
+        cw:managedEF 1.405e+01 ;
+        cw:managedWCI 3.9e-02 ;
+        cw:recoveryCategory cw:Mitigation .
+
+    <https://creek.example/data/assessment/7300-00-3-R8/SC-05> a cw:BasinAssessment ;
+        prov:wasDerivedFrom <https://creek.example/data/assessment/7300-00-3-R8> ;
+        prov:wasGeneratedBy <https://creek.example/data/scenario/SC-05> ;
+        cw:managedBCI 1e+00 ;
+        cw:managedCCI 1.92e-01 ;
+        cw:managedEF 9.36e+00 ;
+        cw:managedWCI 1.01e-01 ;
+        cw:recoveryCategory cw:Mitigation .
+
+    <https://creek.example/data/brief/SB-01> a prov:Entity ;
+        rdfs:label "Municipal strategy brief" ;
+        prov:wasDerivedFrom <https://creek.example/data/assessment/7300-00-3-R8>,
+            <https://creek.example/data/flag/DF-01>,
+            <https://creek.example/data/scenario/SC-05> ;
+        cw:audience "Municipal land-use review and the UConn CLEAR NEMO program" ;
+        cw:claimStatus "proposed" ;
+        cw:recoveryCategory cw:Mitigation ;
+        cw:strategyFocus "Mitigation: restoration activities within the riparian zone and projects such as those designed to increase the urban tree canopy (CLEAR webinar)" .
+
+    <https://creek.example/data/np/mc01-baseline-check> a np:Nanopublication ;
+        rdfs:label "Totem DKR confirmation record (unsigned classroom example)" ;
+        np:hasAssertion <https://creek.example/data/np/mc01-baseline-check/assertion> ;
+        np:hasProvenance <https://creek.example/data/np/mc01-baseline-check/provenance> ;
+        np:hasPublicationInfo <https://creek.example/data/np/mc01-baseline-check/pubinfo> .
+
+    <https://creek.example/data/obs/7300-00-3-R8/ef> a cw:ConditionIndexObservation ;
+        prov:wasDerivedFrom <https://creek.example/data/obs/7300-00-3-R8/cci> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/basin/7300-00-3-R8> ;
+        sosa:hasSimpleResult 1.383e+01 ;
+        sosa:observedProperty cw:nitrogenEnrichmentFactor ;
+        cw:tnTons 9.14e+00 .
+
+    <https://creek.example/data/obs/7300-00-3-R8/riparian/aglike> a cw:LandCoverShareObservation ;
+        prov:wasDerivedFrom <https://creek.example/data/dataset/CCAP2016_1m> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/basin/7300-00-3-R8/riparian100ft> ;
+        sosa:hasSimpleResult 4.12e+00 ;
+        sosa:observedProperty cw:agLikeShare ;
+        cw:sharePercent 7.22e+00 .
+
+    <https://creek.example/data/obs/7300-00-3-R8/riparian/impervious> a cw:LandCoverShareObservation ;
+        prov:wasDerivedFrom <https://creek.example/data/dataset/CCAP2016_1m> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/basin/7300-00-3-R8/riparian100ft> ;
+        sosa:hasSimpleResult 1.94e+01 ;
+        sosa:observedProperty cw:imperviousShare ;
+        cw:sharePercent 3.398e+01 .
+
+    <https://creek.example/data/obs/7300-00-3-R8/riparian/natural> a cw:LandCoverShareObservation ;
+        prov:wasDerivedFrom <https://creek.example/data/dataset/CCAP2016_1m> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/basin/7300-00-3-R8/riparian100ft> ;
+        sosa:hasSimpleResult 3.358e+01 ;
+        sosa:observedProperty cw:naturalShare ;
+        cw:sharePercent 5.881e+01 .
+
+    <https://creek.example/data/obs/7300-00-3-R8/upland/aglike> a cw:LandCoverShareObservation ;
+        prov:wasDerivedFrom <https://creek.example/data/dataset/CCAP2016_1m> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/basin/7300-00-3-R8/upland> ;
+        sosa:hasSimpleResult 2.3887e+02 ;
+        sosa:observedProperty cw:agLikeShare ;
+        cw:sharePercent 1.889e+01 .
+
+    <https://creek.example/data/obs/7300-00-3-R8/upland/impervious> a cw:LandCoverShareObservation ;
+        prov:wasDerivedFrom <https://creek.example/data/dataset/CCAP2016_1m> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/basin/7300-00-3-R8/upland> ;
+        sosa:hasSimpleResult 7.7556e+02 ;
+        sosa:observedProperty cw:imperviousShare ;
+        cw:sharePercent 6.134e+01 .
+
+    <https://creek.example/data/obs/7300-00-3-R8/upland/natural> a cw:LandCoverShareObservation ;
+        prov:wasDerivedFrom <https://creek.example/data/dataset/CCAP2016_1m> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/basin/7300-00-3-R8/upland> ;
+        sosa:hasSimpleResult 2.4998e+02 ;
+        sosa:observedProperty cw:naturalShare ;
+        cw:sharePercent 1.977e+01 .
+
+    <https://creek.example/data/obs/classroom/WS-001-specificConductance> a cw:ClassroomStreamObservation ;
+        dcterms:identifier "WS-001" ;
+        prov:wasAttributedTo <https://creek.example/data/agent/ClassroomTeam> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/station/MC-01> ;
+        sosa:hasSimpleResult 4.12e+02 ;
+        sosa:madeBySensor <https://creek.example/data/sensor/Perceptagon> ;
+        sosa:observedProperty cw:specificConductance ;
+        sosa:resultTime "2026-10-06T09:15:00+00:00"^^xsd:dateTime ;
+        cw:method "handheld multiparameter probe" ;
+        cw:reviewStatus "confirmed" ;
+        cw:synthetic true ;
+        cw:unit cw:microSiemensPerCm .
+
+    <https://creek.example/data/obs/classroom/WS-001-waterTemperature> a cw:ClassroomStreamObservation ;
+        dcterms:identifier "WS-001" ;
+        prov:wasAttributedTo <https://creek.example/data/agent/ClassroomTeam> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/station/MC-01> ;
+        sosa:hasSimpleResult 8.2e+00 ;
+        sosa:madeBySensor <https://creek.example/data/sensor/Perceptagon> ;
+        sosa:observedProperty cw:waterTemperature ;
+        sosa:resultTime "2026-10-06T09:15:00+00:00"^^xsd:dateTime ;
+        cw:method "handheld multiparameter probe" ;
+        cw:reviewStatus "confirmed" ;
+        cw:synthetic true ;
+        cw:unit unit:DEG_C .
+
+    <https://creek.example/data/obs/classroom/WS-002-specificConductance> a cw:ClassroomStreamObservation ;
+        dcterms:identifier "WS-002" ;
+        prov:wasAttributedTo <https://creek.example/data/agent/ClassroomTeam> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/station/MC-01> ;
+        sosa:hasSimpleResult 4.18e+02 ;
+        sosa:madeBySensor <https://creek.example/data/sensor/Perceptagon> ;
+        sosa:observedProperty cw:specificConductance ;
+        sosa:resultTime "2026-10-09T10:15:00+00:00"^^xsd:dateTime ;
+        cw:method "handheld multiparameter probe" ;
+        cw:reviewStatus "confirmed" ;
+        cw:synthetic true ;
+        cw:unit cw:microSiemensPerCm .
+
+    <https://creek.example/data/obs/classroom/WS-002-waterTemperature> a cw:ClassroomStreamObservation ;
+        dcterms:identifier "WS-002" ;
+        prov:wasAttributedTo <https://creek.example/data/agent/ClassroomTeam> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/station/MC-01> ;
+        sosa:hasSimpleResult 8.4e+00 ;
+        sosa:madeBySensor <https://creek.example/data/sensor/Perceptagon> ;
+        sosa:observedProperty cw:waterTemperature ;
+        sosa:resultTime "2026-10-09T10:15:00+00:00"^^xsd:dateTime ;
+        cw:method "handheld multiparameter probe" ;
+        cw:reviewStatus "confirmed" ;
+        cw:synthetic true ;
+        cw:unit unit:DEG_C .
+
+    <https://creek.example/data/obs/classroom/WS-003-specificConductance> a cw:ClassroomStreamObservation ;
+        dcterms:identifier "WS-003" ;
+        prov:wasAttributedTo <https://creek.example/data/agent/ClassroomTeam> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/station/MC-01> ;
+        sosa:hasSimpleResult 4.05e+02 ;
+        sosa:madeBySensor <https://creek.example/data/sensor/Perceptagon> ;
+        sosa:observedProperty cw:specificConductance ;
+        sosa:resultTime "2026-10-12T11:15:00+00:00"^^xsd:dateTime ;
+        cw:method "handheld multiparameter probe" ;
+        cw:reviewStatus "rejected" ;
+        cw:synthetic true ;
+        cw:unit cw:microSiemensPerCm .
+
+    <https://creek.example/data/obs/classroom/WS-003-waterClarity> a cw:ClassroomStreamObservation ;
+        dcterms:identifier "WS-003" ;
+        prov:wasAttributedTo <https://creek.example/data/agent/ClassroomTeam> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/station/MC-01> ;
+        sosa:hasSimpleResult 1.28e+01 ;
+        sosa:madeBySensor <https://creek.example/data/sensor/Perceptagon> ;
+        sosa:observedProperty cw:waterClarity ;
+        sosa:resultTime "2026-10-12T11:15:00+00:00"^^xsd:dateTime ;
+        cw:method "handheld multiparameter probe" ;
+        cw:reviewStatus "rejected" ;
+        cw:synthetic true ;
+        cw:unit unit:NTU .
+
+    <https://creek.example/data/obs/classroom/WS-003-waterTemperature> a cw:ClassroomStreamObservation ;
+        dcterms:identifier "WS-003" ;
+        prov:wasAttributedTo <https://creek.example/data/agent/ClassroomTeam> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/station/MC-01> ;
+        sosa:hasSimpleResult 8.9e+00 ;
+        sosa:madeBySensor <https://creek.example/data/sensor/Perceptagon> ;
+        sosa:observedProperty cw:waterTemperature ;
+        sosa:resultTime "2026-10-12T11:15:00+00:00"^^xsd:dateTime ;
+        cw:method "handheld multiparameter probe" ;
+        cw:reviewStatus "rejected" ;
+        cw:synthetic true ;
+        cw:unit unit:DEG_C .
+
+    <https://creek.example/data/obs/classroom/WS-004-specificConductance> a cw:ClassroomStreamObservation ;
+        dcterms:identifier "WS-004" ;
+        prov:wasAttributedTo <https://creek.example/data/agent/ClassroomTeam> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/station/MC-01> ;
+        sosa:hasSimpleResult 4.2e+02 ;
+        sosa:madeBySensor <https://creek.example/data/sensor/Perceptagon> ;
+        sosa:observedProperty cw:specificConductance ;
+        sosa:resultTime "2026-10-15T09:15:00+00:00"^^xsd:dateTime ;
+        cw:method "handheld multiparameter probe" ;
+        cw:reviewStatus "confirmed" ;
+        cw:synthetic true ;
+        cw:unit cw:microSiemensPerCm .
+
+    <https://creek.example/data/obs/classroom/WS-004-waterTemperature> a cw:ClassroomStreamObservation ;
+        dcterms:identifier "WS-004" ;
+        prov:wasAttributedTo <https://creek.example/data/agent/ClassroomTeam> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/station/MC-01> ;
+        sosa:hasSimpleResult 8.1e+00 ;
+        sosa:madeBySensor <https://creek.example/data/sensor/Perceptagon> ;
+        sosa:observedProperty cw:waterTemperature ;
+        sosa:resultTime "2026-10-15T09:15:00+00:00"^^xsd:dateTime ;
+        cw:method "handheld multiparameter probe" ;
+        cw:reviewStatus "confirmed" ;
+        cw:synthetic true ;
+        cw:unit unit:DEG_C .
+
+    <https://creek.example/data/obs/classroom/WS-005-specificConductance> a cw:ClassroomStreamObservation ;
+        dcterms:identifier "WS-005" ;
+        prov:wasAttributedTo <https://creek.example/data/agent/ClassroomTeam> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/station/MC-01> ;
+        sosa:hasSimpleResult 4.15e+02 ;
+        sosa:madeBySensor <https://creek.example/data/sensor/Perceptagon> ;
+        sosa:observedProperty cw:specificConductance ;
+        sosa:resultTime "2026-10-18T10:15:00+00:00"^^xsd:dateTime ;
+        cw:method "handheld multiparameter probe" ;
+        cw:reviewStatus "confirmed" ;
+        cw:synthetic true ;
+        cw:unit cw:microSiemensPerCm .
+
+    <https://creek.example/data/obs/classroom/WS-005-waterTemperature> a cw:ClassroomStreamObservation ;
+        dcterms:identifier "WS-005" ;
+        prov:wasAttributedTo <https://creek.example/data/agent/ClassroomTeam> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/station/MC-01> ;
+        sosa:hasSimpleResult 8e+00 ;
+        sosa:madeBySensor <https://creek.example/data/sensor/Perceptagon> ;
+        sosa:observedProperty cw:waterTemperature ;
+        sosa:resultTime "2026-10-18T10:15:00+00:00"^^xsd:dateTime ;
+        cw:method "handheld multiparameter probe" ;
+        cw:reviewStatus "confirmed" ;
+        cw:synthetic true ;
+        cw:unit unit:DEG_C .
+
+    <https://creek.example/data/obs/classroom/WS-006-specificConductance> a cw:ClassroomStreamObservation ;
+        dcterms:identifier "WS-006" ;
+        prov:wasAttributedTo <https://creek.example/data/agent/ClassroomTeam> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/station/MC-01> ;
+        sosa:hasSimpleResult 3.98e+02 ;
+        sosa:madeBySensor <https://creek.example/data/sensor/Perceptagon> ;
+        sosa:observedProperty cw:specificConductance ;
+        sosa:resultTime "2026-10-21T11:15:00+00:00"^^xsd:dateTime ;
+        cw:method "handheld multiparameter probe" ;
+        cw:reviewStatus "rejected" ;
+        cw:synthetic true ;
+        cw:unit cw:microSiemensPerCm .
+
+    <https://creek.example/data/obs/classroom/WS-006-waterClarity> a cw:ClassroomStreamObservation ;
+        dcterms:identifier "WS-006" ;
+        prov:wasAttributedTo <https://creek.example/data/agent/ClassroomTeam> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/station/MC-01> ;
+        sosa:hasSimpleResult 2.75e+01 ;
+        sosa:madeBySensor <https://creek.example/data/sensor/Perceptagon> ;
+        sosa:observedProperty cw:waterClarity ;
+        sosa:resultTime "2026-10-21T11:15:00+00:00"^^xsd:dateTime ;
+        cw:method "handheld multiparameter probe" ;
+        cw:reviewStatus "rejected" ;
+        cw:synthetic true ;
+        cw:unit unit:NTU .
+
+    <https://creek.example/data/obs/classroom/WS-006-waterTemperature> a cw:ClassroomStreamObservation ;
+        dcterms:identifier "WS-006" ;
+        prov:wasAttributedTo <https://creek.example/data/agent/ClassroomTeam> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/station/MC-01> ;
+        sosa:hasSimpleResult 8.6e+00 ;
+        sosa:madeBySensor <https://creek.example/data/sensor/Perceptagon> ;
+        sosa:observedProperty cw:waterTemperature ;
+        sosa:resultTime "2026-10-21T11:15:00+00:00"^^xsd:dateTime ;
+        cw:method "handheld multiparameter probe" ;
+        cw:reviewStatus "rejected" ;
+        cw:synthetic true ;
+        cw:unit unit:DEG_C .
+
+    <https://creek.example/data/obs/classroom/WS-007-specificConductance> a cw:ClassroomStreamObservation ;
+        dcterms:identifier "WS-007" ;
+        prov:wasAttributedTo <https://creek.example/data/agent/ClassroomTeam> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/station/MC-01> ;
+        sosa:hasSimpleResult 4.21e+02 ;
+        sosa:madeBySensor <https://creek.example/data/sensor/Perceptagon> ;
+        sosa:observedProperty cw:specificConductance ;
+        sosa:resultTime "2026-10-24T09:15:00+00:00"^^xsd:dateTime ;
+        cw:method "handheld multiparameter probe" ;
+        cw:reviewStatus "confirmed" ;
+        cw:synthetic true ;
+        cw:unit cw:microSiemensPerCm .
+
+    <https://creek.example/data/obs/classroom/WS-007-waterTemperature> a cw:ClassroomStreamObservation ;
+        dcterms:identifier "WS-007" ;
+        prov:wasAttributedTo <https://creek.example/data/agent/ClassroomTeam> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/station/MC-01> ;
+        sosa:hasSimpleResult 8.3e+00 ;
+        sosa:madeBySensor <https://creek.example/data/sensor/Perceptagon> ;
+        sosa:observedProperty cw:waterTemperature ;
+        sosa:resultTime "2026-10-24T09:15:00+00:00"^^xsd:dateTime ;
+        cw:method "handheld multiparameter probe" ;
+        cw:reviewStatus "confirmed" ;
+        cw:synthetic true ;
+        cw:unit unit:DEG_C .
+
+    <https://creek.example/data/obs/classroom/WS-008-specificConductance> a cw:ClassroomStreamObservation ;
+        dcterms:identifier "WS-008" ;
+        prov:wasAttributedTo <https://creek.example/data/agent/ClassroomTeam> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/station/MC-01> ;
+        sosa:hasSimpleResult 4.17e+02 ;
+        sosa:madeBySensor <https://creek.example/data/sensor/Perceptagon> ;
+        sosa:observedProperty cw:specificConductance ;
+        sosa:resultTime "2026-10-27T10:15:00+00:00"^^xsd:dateTime ;
+        cw:method "handheld multiparameter probe" ;
+        cw:reviewStatus "confirmed" ;
+        cw:synthetic true ;
+        cw:unit cw:microSiemensPerCm .
+
+    <https://creek.example/data/obs/classroom/WS-008-waterTemperature> a cw:ClassroomStreamObservation ;
+        dcterms:identifier "WS-008" ;
+        prov:wasAttributedTo <https://creek.example/data/agent/ClassroomTeam> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/station/MC-01> ;
+        sosa:hasSimpleResult 8.2e+00 ;
+        sosa:madeBySensor <https://creek.example/data/sensor/Perceptagon> ;
+        sosa:observedProperty cw:waterTemperature ;
+        sosa:resultTime "2026-10-27T10:15:00+00:00"^^xsd:dateTime ;
+        cw:method "handheld multiparameter probe" ;
+        cw:reviewStatus "confirmed" ;
+        cw:synthetic true ;
+        cw:unit unit:DEG_C .
+
+    <https://creek.example/data/activity/CLEAR_CCI_model> a prov:Activity ;
+        rdfs:label "CLEAR weighted land-cover CCI computation" .
+
+    <https://creek.example/data/agent/UConnCLEAR> a prov:Agent ;
+        rdfs:label "UConn Center for Land Use Education and Research (CLEAR)" .
+
+    <https://creek.example/data/major/SouthwestCoast> a cw:MajorBasin ;
+        rdfs:label "Southwest Coast" .
+
+    <https://creek.example/data/obs/7300-00-3-R8/bci> a cw:ConditionIndexObservation ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/basin/7300-00-3-R8/riparian100ft> ;
+        sosa:hasSimpleResult 1.9e-01 ;
+        sosa:observedProperty cw:bufferConditionIndex .
+
+    <https://creek.example/data/obs/7300-00-3-R8/cci> a cw:ConditionIndexObservation ;
+        prov:wasDerivedFrom <https://creek.example/data/assessment/7300-00-3-R8> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/basin/7300-00-3-R8> ;
+        sosa:hasSimpleResult 5e-02 ;
+        sosa:observedProperty cw:combinedConditionIndex .
+
+    <https://creek.example/data/obs/7300-00-3-R8/wci> a cw:ConditionIndexObservation ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/basin/7300-00-3-R8/upland> ;
+        sosa:hasSimpleResult 4e-02 ;
+        sosa:observedProperty cw:watershedConditionIndex .
+
+    <https://creek.example/data/obs/classroom/WS-001-waterClarity> a cw:ClassroomStreamObservation ;
+        dcterms:identifier "WS-001" ;
+        prov:wasAttributedTo <https://creek.example/data/agent/ClassroomTeam> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/station/MC-01> ;
+        sosa:hasSimpleResult 3.1e+00 ;
+        sosa:madeBySensor <https://creek.example/data/sensor/Perceptagon> ;
+        sosa:observedProperty cw:waterClarity ;
+        sosa:resultTime "2026-10-06T09:15:00+00:00"^^xsd:dateTime ;
+        cw:method "handheld multiparameter probe" ;
+        cw:reviewStatus "confirmed" ;
+        cw:synthetic true ;
+        cw:unit unit:NTU .
+
+    <https://creek.example/data/obs/classroom/WS-002-waterClarity> a cw:ClassroomStreamObservation ;
+        dcterms:identifier "WS-002" ;
+        prov:wasAttributedTo <https://creek.example/data/agent/ClassroomTeam> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/station/MC-01> ;
+        sosa:hasSimpleResult 3.4e+00 ;
+        sosa:madeBySensor <https://creek.example/data/sensor/Perceptagon> ;
+        sosa:observedProperty cw:waterClarity ;
+        sosa:resultTime "2026-10-09T10:15:00+00:00"^^xsd:dateTime ;
+        cw:method "handheld multiparameter probe" ;
+        cw:reviewStatus "confirmed" ;
+        cw:synthetic true ;
+        cw:unit unit:NTU .
+
+    <https://creek.example/data/obs/classroom/WS-004-waterClarity> a cw:ClassroomStreamObservation ;
+        dcterms:identifier "WS-004" ;
+        prov:wasAttributedTo <https://creek.example/data/agent/ClassroomTeam> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/station/MC-01> ;
+        sosa:hasSimpleResult 4e+00 ;
+        sosa:madeBySensor <https://creek.example/data/sensor/Perceptagon> ;
+        sosa:observedProperty cw:waterClarity ;
+        sosa:resultTime "2026-10-15T09:15:00+00:00"^^xsd:dateTime ;
+        cw:method "handheld multiparameter probe" ;
+        cw:reviewStatus "confirmed" ;
+        cw:synthetic true ;
+        cw:unit unit:NTU .
+
+    <https://creek.example/data/obs/classroom/WS-005-waterClarity> a cw:ClassroomStreamObservation ;
+        dcterms:identifier "WS-005" ;
+        prov:wasAttributedTo <https://creek.example/data/agent/ClassroomTeam> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/station/MC-01> ;
+        sosa:hasSimpleResult 3.8e+00 ;
+        sosa:madeBySensor <https://creek.example/data/sensor/Perceptagon> ;
+        sosa:observedProperty cw:waterClarity ;
+        sosa:resultTime "2026-10-18T10:15:00+00:00"^^xsd:dateTime ;
+        cw:method "handheld multiparameter probe" ;
+        cw:reviewStatus "confirmed" ;
+        cw:synthetic true ;
+        cw:unit unit:NTU .
+
+    <https://creek.example/data/obs/classroom/WS-007-waterClarity> a cw:ClassroomStreamObservation ;
+        dcterms:identifier "WS-007" ;
+        prov:wasAttributedTo <https://creek.example/data/agent/ClassroomTeam> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/station/MC-01> ;
+        sosa:hasSimpleResult 4.2e+00 ;
+        sosa:madeBySensor <https://creek.example/data/sensor/Perceptagon> ;
+        sosa:observedProperty cw:waterClarity ;
+        sosa:resultTime "2026-10-24T09:15:00+00:00"^^xsd:dateTime ;
+        cw:method "handheld multiparameter probe" ;
+        cw:reviewStatus "confirmed" ;
+        cw:synthetic true ;
+        cw:unit unit:NTU .
+
+    <https://creek.example/data/obs/classroom/WS-008-waterClarity> a cw:ClassroomStreamObservation ;
+        dcterms:identifier "WS-008" ;
+        prov:wasAttributedTo <https://creek.example/data/agent/ClassroomTeam> ;
+        sosa:hasFeatureOfInterest <https://creek.example/data/station/MC-01> ;
+        sosa:hasSimpleResult 3.6e+00 ;
+        sosa:madeBySensor <https://creek.example/data/sensor/Perceptagon> ;
+        sosa:observedProperty cw:waterClarity ;
+        sosa:resultTime "2026-10-27T10:15:00+00:00"^^xsd:dateTime ;
+        cw:method "handheld multiparameter probe" ;
+        cw:reviewStatus "confirmed" ;
+        cw:synthetic true ;
+        cw:unit unit:NTU .
+
+    <https://creek.example/data/regional/Norwalk> a cw:RegionalBasin ;
+        rdfs:label "Norwalk" ;
+        geo:sfWithin <https://creek.example/data/major/SouthwestCoast> .
+
+    <https://creek.example/data/scenario/SC-02> a cw:ScenarioRun ;
+        rdfs:label "Restore the 100-ft riparian buffer to natural cover" ;
+        prov:used <https://creek.example/data/assessment/7300-00-3-R8> ;
+        prov:wasAssociatedWith <https://creek.example/data/agent/ClassroomTeam> ;
+        cw:method "Approximation from formulas inferred across 4,363 CLEAR records: WCI and BCI = N/(N+2AL+7IC); piecewise CCI; EF = exp(2.7642 - 2.7411 x CCI)" ;
+        cw:riparianAgLikeChangeAcre -4.12e+00 ;
+        cw:riparianImperviousChangeAcre -1.94e+01 ;
+        cw:uplandAgLikeChangeAcre 0e+00 ;
+        cw:uplandImperviousChangeAcre 0e+00 .
+
+    <https://creek.example/data/scenario/SC-03> a cw:ScenarioRun ;
+        rdfs:label "Convert 10 percent of upland impervious cover to natural (low impact development)" ;
+        prov:used <https://creek.example/data/assessment/7300-00-3-R8> ;
+        prov:wasAssociatedWith <https://creek.example/data/agent/ClassroomTeam> ;
+        cw:method "Approximation from formulas inferred across 4,363 CLEAR records: WCI and BCI = N/(N+2AL+7IC); piecewise CCI; EF = exp(2.7642 - 2.7411 x CCI)" ;
+        cw:riparianAgLikeChangeAcre 0e+00 ;
+        cw:riparianImperviousChangeAcre 0e+00 ;
+        cw:uplandAgLikeChangeAcre 0e+00 ;
+        cw:uplandImperviousChangeAcre -7.756e+01 .
+
+    <https://creek.example/data/scenario/SC-04> a cw:ScenarioRun ;
+        rdfs:label "Add 10 acres of upland impervious cover" ;
+        prov:used <https://creek.example/data/assessment/7300-00-3-R8> ;
+        prov:wasAssociatedWith <https://creek.example/data/agent/ClassroomTeam> ;
+        cw:method "Approximation from formulas inferred across 4,363 CLEAR records: WCI and BCI = N/(N+2AL+7IC); piecewise CCI; EF = exp(2.7642 - 2.7411 x CCI)" ;
+        cw:riparianAgLikeChangeAcre 0e+00 ;
+        cw:riparianImperviousChangeAcre 0e+00 ;
+        cw:uplandAgLikeChangeAcre 0e+00 ;
+        cw:uplandImperviousChangeAcre 10 .
+
+    <https://creek.example/data/subregion/NorwalkRiver> a cw:SubregionalBasin ;
+        rdfs:label "Norwalk River" ;
+        geo:sfWithin <https://creek.example/data/regional/Norwalk> .
+
+    <https://creek.example/data/flag/DF-01> a prov:Entity ;
+        rdfs:label "Baseline vs ground-truth discrepancy flag" ;
+        prov:wasDerivedFrom <https://creek.example/data/assessment/7300-00-3-R8>,
+            <https://creek.example/data/obs/classroom/WS-001-waterClarity>,
+            <https://creek.example/data/obs/classroom/WS-002-waterClarity>,
+            <https://creek.example/data/obs/classroom/WS-004-waterClarity>,
+            <https://creek.example/data/obs/classroom/WS-005-waterClarity>,
+            <https://creek.example/data/obs/classroom/WS-007-waterClarity>,
+            <https://creek.example/data/obs/classroom/WS-008-waterClarity> ;
+        cw:claimStatus "proposed" ;
+        cw:evidence "Station MC-01 falls inside CLEAR basin 7300-00-3-R8 (point in polygon). CLEAR 2016 baseline: CCI 0.05, Mitigation, upland impervious 61.34 percent, riparian natural 58.81 percent. Confirmed synthetic turbidity readings range 3.1 to 4.2 NTU." ;
+        cw:flagType "consistent_with_baseline" .
+
+    <https://creek.example/data/scenario/SC-05> a cw:ScenarioRun ;
+        rdfs:label "Buffer restoration plus 30 percent of upland impervious cover converted" ;
+        prov:used <https://creek.example/data/assessment/7300-00-3-R8> ;
+        prov:wasAssociatedWith <https://creek.example/data/agent/ClassroomTeam> ;
+        cw:method "Approximation from formulas inferred across 4,363 CLEAR records: WCI and BCI = N/(N+2AL+7IC); piecewise CCI; EF = exp(2.7642 - 2.7411 x CCI)" ;
+        cw:riparianAgLikeChangeAcre -4.12e+00 ;
+        cw:riparianImperviousChangeAcre -1.94e+01 ;
+        cw:uplandAgLikeChangeAcre 0e+00 ;
+        cw:uplandImperviousChangeAcre -2.3267e+02 .
+
+    <https://creek.example/data/basin/7300-00-3-R8/riparian100ft> a cw:BufferSink,
+            cw:RiparianZone100ft ;
+        geo:sfWithin <https://creek.example/data/basin/7300-00-3-R8> ;
+        cw:areaAcre 5.71e+01 .
+
+    <https://creek.example/data/basin/7300-00-3-R8/upland> a cw:PressureSource,
+            cw:UplandWatershed ;
+        geo:sfWithin <https://creek.example/data/basin/7300-00-3-R8> ;
+        cw:areaAcre 1.26439e+03 .
+
+    <https://creek.example/data/basin/7300-00-3-R8> a cw:LocalBasin ;
+        rdfs:label "Basin 7300-00-3-R8" ;
+        dcterms:identifier "7300-00-3-R8" ;
+        geo:sfWithin <https://creek.example/data/subregion/NorwalkRiver> ;
+        cw:areaAcre 1.35961e+03 .
+
+    <https://creek.example/data/dataset/CCAP2016_1m> a prov:Entity ;
+        rdfs:label "NOAA C-CAP 1 m land cover, 2016 imagery" .
+
+    <https://creek.example/data/assessment/7300-00-3-R8> a cw:BasinAssessment ;
+        prov:wasAttributedTo <https://creek.example/data/agent/UConnCLEAR> ;
+        prov:wasDerivedFrom <https://creek.example/data/obs/7300-00-3-R8/bci>,
+            <https://creek.example/data/obs/7300-00-3-R8/wci> ;
+        prov:wasGeneratedBy <https://creek.example/data/activity/CLEAR_CCI_model> ;
+        cw:recoveryCategory cw:Mitigation .
+
+    <https://creek.example/data/sensor/Perceptagon> a sosa:Sensor ;
+        rdfs:label "Perceptagon sensor hardware" .
+
+    <https://creek.example/data/station/MC-01> a sosa:FeatureOfInterest,
+            sosa:Platform ;
+        rdfs:label "Main channel station MC-01" ;
+        geo:sfWithin <https://creek.example/data/basin/7300-00-3-R8> ;
+        rdfs:comment "Synthetic station record. Coordinates are an approximate reach location (creek-reviewed stations table)." ;
+        cw:basinJoinMethod "point_in_polygon on CLEAR basin polygons (layer 2)" ;
+        cw:coordinatePrecision "approximate" ;
+        cw:synthetic true .
+
+    <https://creek.example/data/agent/ClassroomTeam> a prov:Agent ;
+        rdfs:label "Student field team (role only)" .
+}
+
+<https://creek.example/data/np/mc01-baseline-check/pubinfo> {
+    <https://creek.example/data/np/mc01-baseline-check> dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+        rdfs:comment "Classroom example. A signature is added by the Totem DKR when the record is published; this file carries no signature." ;
+        prov:wasAttributedTo <https://creek.example/data/agent/ReviewingScientist> .
+}
+
+<https://creek.example/data/np/mc01-baseline-check/provenance> {
+    <https://creek.example/data/claim/mc01-baseline-check> prov:generatedAtTime "2026-10-27T20:00:00+00:00"^^xsd:dateTime ;
+        prov:wasAttributedTo <https://creek.example/data/agent/ReviewingScientist> ;
+        prov:wasDerivedFrom <https://creek.example/data/flag/DF-01> .
+}
+

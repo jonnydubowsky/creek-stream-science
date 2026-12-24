@@ -1,26 +1,53 @@
 # Creek Stream Science
 
-Creek is a classroom stream-science project. Students visit local river stations, measure turbidity (how cloudy the water is), conductivity and water temperature, and write the readings on field sheets. A reviewing scientist confirms or rejects each reading before anyone relies on it.
+In watershed-monitoring fieldwork, students log water clarity, temperature, dissolved oxygen and canopy cover at stations along local streams with Perceptagon sensors, then check the records on school hardware. Creek is the open watershed curriculum and public dataset for that monitoring loop.
 
-Two other project names appear in this repository:
+Two project names appear throughout this repository:
 
 - **Perceptagon** is the hardware framework: the physical field sensors and monitoring stations.
 - **Totem** is the software provenance and knowledge layer. It records what each statement claims and who confirmed it, inside a user's Dynamic Knowledge Repository (DKR), which holds their Totem Persona data and all their knowledge graphs.
 
-This repository is the public home for the schemas, proposals (RFCs) and checks that let classes share reviewed creek data as SQLite files on ATProto (the protocol behind Bluesky), list them on [dbshare.town](https://dbshare.town), open them in Datasette Lite, and cite them from signed Nanopublications (small signed claims with provenance). It is also the place to discuss namespace decisions, school setup and site records in the open.
+This repository is the public home for the schemas, proposals (RFCs), curriculum files, verification scripts and the Cybernetic AI research paper behind that loop. Classes can share reviewed creek data as SQLite files on ATProto (the protocol behind Bluesky), list them on [dbshare.town](https://dbshare.town), open them in Datasette Lite, and cite them from signed Nanopublications (small signed claims with provenance). [GitHub Discussions](https://github.com/jonnydubowsky/creek-stream-science/discussions) is the place for longer questions, replications and critiques.
 
-All classroom data referenced here are synthetic examples.
+## Start here
 
-## Live datasets
+| If you want to... | Open first | Then |
+| --- | --- | --- |
+| 1. Explore the live data in 30 seconds | [Norwalk River Valley Trail database on dbshare.town](https://dbshare.town/@jonnydubowsky.bsky.social/norwalk-river-valley-trail) (real public data) | [Datasette Lite view of the same file](https://lite.datasette.io/?url=https%3A%2F%2Fconocybe.us-west.host.bsky.network%2Fxrpc%2Fcom.atproto.sync.getBlob%3Fdid%3Ddid%3Aplc%3A2mlywtegte2pnyhk6bz4j643%26cid%3Dbafkreihlozidi2t6aiq7odosyswklrkf74rreb4zyt4cc3ze627v2mxorq&name=%2Fnorwalk-river-valley-trail.db), [NRVT watershed atlas](https://nrvt-watershed-atlas-v1.shuriq-concept-space.pages.dev/) |
+| 2. Try the curriculum and lab | [Four-unit Creek lesson plan](curriculum/lesson-plan.md) | [Stream Science Lab](https://stream-science-lab-v1.shuriq-concept-space.pages.dev/), [lesson plan web edition](https://creek-lesson-plan-v1.shuriq-concept-space.pages.dev/), [ARIES geospatial companion](companions/aries-gis-companion/) |
+| 3. Read the research paper and interactive poster | [paper/thesis.md](paper/thesis.md) | [Web reading edition](https://cybernetic-ai-paper-v1.shuriq-concept-space.pages.dev/), [interactive poster](https://cybernetic-ai-poster.apps.grok.bot), [print PDF](paper/cybernetic-ai-thesis.pdf) |
+| 4. Dig into the architecture and tools | [Totem and Perceptagon introduction](https://totem-perceptagon-intro-v1.shuriq-concept-space.pages.dev/) | [RFC 002: citing ATProto records](rfcs/002-atproto-nanopub-citations.md), [SQLite extensions demo](https://sqlite-ecosystem-creek-v1.shuriq-concept-space.pages.dev/), [open-weights models for schools](https://school-open-weights-v1.shuriq-concept-space.pages.dev/) |
 
-Two SQLite databases are published as `town.dbshare.database` records on an ATProto Personal Data Server (PDS). Both are licensed CC0 1.0.
+## Real public data and synthetic example readings
 
-| Dataset | dbshare.town | Datasette Lite | Raw record on pdsls.dev | Contents |
-| --- | --- | --- | --- | --- |
-| `creek-reviewed` | [page](https://dbshare.town/@jonnydubowsky.bsky.social/creek-reviewed) | [field_readings](https://lite.datasette.io/?url=https%3A%2F%2Fconocybe.us-west.host.bsky.network%2Fxrpc%2Fcom.atproto.sync.getBlob%3Fdid%3Ddid%253Aplc%253A2mlywtegte2pnyhk6bz4j643%26cid%3Dbafkreig3kt55l7yg2zyk6kipcev2mib6y4ybnriyfahe24d6x6z3xyb7hy%26name%3D%2Fcreek-reviewed.db#/creek-reviewed/field_readings) | [record](https://pdsls.dev/at://did:plc:2mlywtegte2pnyhk6bz4j643/town.dbshare.database/creek-reviewed) | 4 tables: `stations` (1 row), `field_readings` (8), `review_decisions` (8: 6 confirmed, 2 rejected), `sha256_receipts` (8) |
-| `synthetic-creek-practice` | [page](https://dbshare.town/@jonnydubowsky.bsky.social/synthetic-creek-practice) | [sensor_readings](https://lite.datasette.io/?url=https%3A%2F%2Fconocybe.us-west.host.bsky.network%2Fxrpc%2Fcom.atproto.sync.getBlob%3Fdid%3Ddid%253Aplc%253A2mlywtegte2pnyhk6bz4j643%26cid%3Dbafkreibbxtu2a44lmodlnhrflp5feqjxff2qufhybfsusdt6swhafzn2qe%26name%3D%2Fsynthetic-creek-practice.db#/synthetic-creek-practice/sensor_readings) | [record](https://pdsls.dev/at://did:plc:2mlywtegte2pnyhk6bz4j643/town.dbshare.database/synthetic-creek-practice) | 5 tables: `sites` (3 rows), `sample_runs` (6), `sensor_readings` (24), `practice_queries` (7), `_license` (1) |
+The datasets in this project come from two kinds of source. Keep them apart when citing or reusing a number.
 
-The reviewed dataset pairs with a signed Nanopublication that cites the dataset's record URI and blob CID. The citation method is described in [Citing ATProto Records in Signed Nanopublications](https://atproto-nanopub-interop.shuriq-concept-space.pages.dev/) and proposed for discussion in [RFC 002](rfcs/002-atproto-nanopub-citations.md).
+| Dataset | Where | Data kind | Contents |
+| --- | --- | --- | --- |
+| `norwalk-river-valley-trail` | [dbshare.town](https://dbshare.town/@jonnydubowsky.bsky.social/norwalk-river-valley-trail) | Real public data | 79 UConn CLEAR local basins, CLEAR town summaries, 18 trail access points and 30 OpenStreetMap trail segments, USGS 01209700 daily discharge, Water Quality Portal results |
+| `creek-sqlite-extensions` | [dbshare.town](https://dbshare.town/@jonnydubowsky.bsky.social/creek-sqlite-extensions) | Mixed | 79 real UConn CLEAR basins in the Norwalk regional basin, plus 104 synthetic classroom stream observations |
+| `creek-reviewed` | [dbshare.town](https://dbshare.town/@jonnydubowsky.bsky.social/creek-reviewed) | Synthetic examples | Station MC-01, 8 readings, 8 review decisions (6 confirmed, 2 rejected), 8 SHA-256 receipts |
+| `synthetic-creek-practice` | [dbshare.town](https://dbshare.town/@jonnydubowsky.bsky.social/synthetic-creek-practice) | Synthetic examples | 3 sites, 6 sample runs, 24 sensor readings, 7 practice queries |
+| `examples/creek-clear-classroom.db` | This repository | Mixed | 82 real CLEAR basins and 6 towns, joined with synthetic classroom readings at MC-01 |
+
+All five published and bundled datasets are CC0 1.0.
+
+## Discussions
+
+Four starter threads give each group of readers a place to reply. [DISCUSSIONS.md](DISCUSSIONS.md) holds the full text of each starter.
+
+| Thread | Category | For |
+| --- | --- | --- |
+| Watershed data and local replication | Show and tell | Anyone bringing another river or watershed into the CLEAR, USGS and Water Quality Portal SQLite and Datasette Lite format |
+| ATProto and Nanopublications provenance | Ideas | The RFC 3986 citation bridge, signed claims, and citing a dbshare.town file by its blob CID |
+| Cybernetic AI paper and closed-loop review | General | Critique, citations and open questions on the paper and the interactive poster |
+| Curriculum, fieldwork and open-weights school hardware | Q&A | Teachers, students and people setting up local models on school hardware |
+
+Comment on any RFC in Discussions and name the RFC and question number, for example "RFC 001, question 2". Issues can also be opened with one of the [issue templates](.github/ISSUE_TEMPLATE/). [CONTRIBUTING.md](CONTRIBUTING.md) explains how to take part.
+
+## Research paper
+
+[paper/](paper/) holds the research synthesis *Cybernetic AI through Dual-Ended Graph Governance: A Research Synthesis of Totem, Dynamic Knowledge Repositories, Perceptagon, and ShurIQ*, with its abstract, a print-ready PDF, and citation files. The paper explains how Perceptagon sensing, the DKR, schema-checked model output, human review recorded by Totem, and public distribution fit together as one closed loop, with ARIES / k.LAB and UConn CLEAR basin scores as the geospatial layer.
 
 ## Opening RFCs
 
@@ -30,36 +57,34 @@ The reviewed dataset pairs with a signed Nanopublication that cites the dataset'
 | [002](rfcs/002-atproto-nanopub-citations.md) | Citing ATProto records from signed Nanopublications with an RFC 3986 safe profile | Draft, open for comment |
 | [003](rfcs/003-site-records-and-privacy-masking.md) | Site records, station IDs, calibration logs, seasonal baselines and coordinate privacy | Draft, open for comment |
 
-Comment on any RFC in [GitHub Discussions](https://github.com/jonnydubowsky/creek-stream-science/discussions), or open an issue with one of the [issue templates](.github/ISSUE_TEMPLATE/). See [CONTRIBUTING.md](CONTRIBUTING.md) for how to take part.
-
 ## Repository layout
 
 | Path | Contents |
 | --- | --- |
-| `rfcs/` | Opening proposals for namespaces, citations and site records |
-| `schemas/creek-reviewed.sql` | Table definitions extracted from the live `creek-reviewed.db` blob |
-| `schemas/synthetic-creek-practice.sql` | Table definitions extracted from the live `synthetic-creek-practice.db` blob |
-| `schemas/town.dbshare.database.example.json` | Annotated example of a `town.dbshare.database` record |
-| `schemas/totem-claim-template.trig` | W3C RDF 1.1 TriG template: raw observations, proposed claim, reviewer-confirmed claim, provenance |
-| `examples/verify-pds-blobs.sh` | Downloads both live blobs, checks SHA-256, tables and row counts |
-| [`companions/aries-gis-companion/`](companions/aries-gis-companion/) | Clean-room ARIES-inspired geospatial companion: canopy change on a synthetic creek grid, ecosystem services estimates, TriG and SQLite exports, local inspector |
-| [`docs/aries-gis-companion.md`](docs/aries-gis-companion.md) | Writeup of the ARIES-inspired geospatial companion |
-
-## Companions
-
-- [`companions/aries-gis-companion/`](companions/aries-gis-companion/) is a clean-room geospatial companion inspired by the ARIES / k.LAB pattern of semantic observation. It compares synthetic 2019 and 2025 creek canopy grids, detects canopy loss along the riparian buffer, estimates sediment retention and turbidity attenuation, and exports a five-graph TriG provenance bundle for Totem plus a SQLite file ready for a `town.dbshare.database` record. The writeup is in [`docs/aries-gis-companion.md`](docs/aries-gis-companion.md).
+| [paper/](paper/) | Cybernetic AI research synthesis: thesis, abstract, print PDF, CITATION.cff and BibTeX |
+| [curriculum/](curriculum/) | Four-unit lesson plan, four data workflows, and a worked JSON-LD and TriG bundle for station MC-01 |
+| [rfcs/](rfcs/) | Opening proposals for namespaces, citations and site records |
+| [schemas/](schemas/) | SQLite table definitions, the `town.dbshare.database` record example, the Totem TriG claim template, and the UConn CLEAR and curriculum ontologies |
+| [examples/](examples/) | `verify-pds-blobs.sh` and the joined `creek-clear-classroom.db` |
+| [companions/aries-gis-companion/](companions/aries-gis-companion/) | Clean-room ARIES-inspired geospatial companion: canopy change on a synthetic creek grid, ecosystem services estimates, TriG and SQLite exports, local inspector |
+| [docs/aries-gis-companion.md](docs/aries-gis-companion.md) | Writeup of the ARIES-inspired geospatial companion |
+| [DISCUSSIONS.md](DISCUSSIONS.md) | The four discussion starter threads |
 
 ## Verify the live datasets
 
 The script needs `curl`, `sqlite3` and `sha256sum` (or `shasum` on macOS).
 
+```sh
 sh examples/verify-pds-blobs.sh
+```
 
 To check one file by hand, download it and compare the checksum. The blob endpoint answers with a redirect, so `curl` needs `-L`.
 
+```sh
 curl -fsSL -o creek-reviewed.db 'https://conocybe.us-west.host.bsky.network/xrpc/com.atproto.sync.getBlob?did=did:plc:2mlywtegte2pnyhk6bz4j643&cid=bafkreig3kt55l7yg2zyk6kipcev2mib6y4ybnriyfahe24d6x6z3xyb7hy'
 sha256sum creek-reviewed.db
 sqlite3 creek-reviewed.db "SELECT name FROM sqlite_master WHERE type='table' ORDER BY name;"
+```
 
 Expected SHA-256 values:
 
@@ -68,4 +93,4 @@ Expected SHA-256 values:
 
 ## License
 
-Code, scripts and schemas in this repository are released under the [MIT License](LICENSE). The sample classroom datasets published on the PDS are released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+Code, scripts and schemas in this repository are released under the [MIT License](LICENSE). The datasets published on the PDS and the bundled example database are released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
