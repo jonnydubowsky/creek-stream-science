@@ -69,6 +69,8 @@ Comment on any RFC in Discussions and name the RFC and question number, for exam
 | [companions/aries-gis-companion/](companions/aries-gis-companion/) | Clean-room ARIES-inspired geospatial companion: canopy change on a synthetic creek grid, ecosystem services estimates, TriG and SQLite exports, local inspector |
 | [docs/aries-gis-companion.md](docs/aries-gis-companion.md) | Writeup of the ARIES-inspired geospatial companion |
 | [DISCUSSIONS.md](DISCUSSIONS.md) | The four discussion starter threads |
+| [skills/field-test/](skills/field-test/) | Field Test skill for people and agents: source audit, knowledge graphs, scored verdict, local verification, claim-backed writeup, and handoff, with install notes in its README |
+| [curriculum/research-methods-unit/](curriculum/research-methods-unit/) | Class unit on effective research prompts, methods, skills, and practices, with a worked walkthrough of section 06 of the GIS companion field test |
 
 ## Verify the live datasets
 
