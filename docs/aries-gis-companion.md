@@ -1,6 +1,6 @@
 # ARIES-inspired geospatial companion for Creek
 
-The ARIES-inspired geospatial companion turns two summers of creek imagery into a map of canopy change along the banks, then records every result as a claim that a reviewer can confirm or hold. The code lives in [`companions/aries-gis-companion/`](../companions/aries-gis-companion/). It uses only the Python standard library.
+The ARIES-inspired geospatial companion turns two summers of creek imagery into a map of canopy change along the banks, sorts that change by whether it falls inside or outside the streamside buffer, and records every result as a claim that a reviewer can confirm or hold. The code lives in [`companions/aries-gis-companion/`](../companions/aries-gis-companion/). It uses only the Python standard library.
 
 ## Context
 
@@ -12,6 +12,24 @@ Creek is a classroom stream-science project. Students visit stations along a loc
 A class can measure turbidity at its stations, yet the station readings cannot say whether tree cover along the creek changed between two summers. The companion answers that map question. It compares tree cover on a synthetic creek watershed between two dates, links the change to simple estimates of sediment and water clarity, and stores every result so Totem can track each claim from proposed to confirmed.
 
 All data in the companion is synthetic.
+
+## Why buffer location matters in US watersheds
+
+In the United States, canopy loss is mostly steady suburban, urban and streamside clearing that comes with new pavement. A [US Forest Service study by Nowak and Greenfield (2018)](https://research.fs.usda.gov/treesearch/55941) found that tree cover in US urban and community areas declines by about 175,000 acres, or 36 million trees, per year, while impervious cover grows by about 167,000 acres per year.
+
+For a creek, where the trees were lost decides how much the loss affects the water. [EPA EnviroAtlas](https://enviroatlas.epa.gov/enviroatlas/DataFactSheets/pdf/ESN/Percenttreecanopyinstreambuffers.pdf) reports that forested riparian buffers trap 60% to 90% of sediment and remove 61% to 78% of groundwater nitrate, and that they shade the stream. The same fact sheet says narrow buffers of 5 m to 15 m keep banks stable and give some shade, yet do too little to reduce sediment and nutrients.
+
+In Connecticut, [UConn CLEAR’s 2025 analysis for the state’s Riparian Buffers Working Group](https://www.cga.ct.gov/ENV/tfs/20250624_Vegetated%20Riparian%20Buffers%20Working%20Group/Riparian%20Buffer%20Resources/UConn%20CLEAR%20Data%20and%20Tools%20for%20Riparian%20Working%20Group%20Presentation.pdf) measured a loss of 14,422 acres (2.4%) of forest inside the state’s 300-foot riparian zones between 1985 and 2023. CLEAR’s [Local Watershed Assessment Tool](https://clear.uconn.edu/clearscapes-tools-technology/) uses 1 m land cover and compares land cover in the streamside corridor with land cover in the upland of each basin. Coarser 30 m satellite pixels blur narrow streamside clearings, which is one reason the tool separates the two zones.
+
+The synthetic creek in this companion has three sub-basins, and each one holds a different kind of canopy loss:
+
+| Sub-basin | Case | Cleared (ha) | In buffer (ha) | What it means for the creek | Review |
+| --- | --- | --- | --- | --- | --- |
+| SB-MID | Riparian clearing along the channel | 0.48 | 0.32 | Smaller footprint, high sediment and turbidity risk, because the clearing cuts the streamside filter. A generic speckle filter can erase it. | Confirmed |
+| SB-LOW | Upland clearing outside the buffer | 0.60 | 0.00 | Larger total cleared area, lower immediate stream impact, because the intact riparian strip still intercepts runoff. | Confirmed |
+| SB-UP | Partial loss held for a revisit | 0.12 | 0.12 | Thinning or a seasonal edge signal that is hard to judge from imagery. Totem holds the claim for a field check before it enters a confirmed record. | Held |
+
+The lower sub-basin has the largest cleared area, and none of its loss is inside the buffer. The middle sub-basin has a smaller clearing, yet most of it lies inside the buffer, and its estimated sediment retention drops the most of the three sub-basins.
 
 ## What the app does
 
@@ -34,9 +52,9 @@ The 30 proposed loss cells form three patches:
 
 | Patch | Cells | Area (ha) | In buffer (ha) | What it shows | Review |
 | --- | --- | --- | --- | --- | --- |
-| `patch:SB-MID:A` | 12 | 0.48 | 0.32 | A diagonal clearing that follows the creek through the middle sub-basin | Confirmed |
-| `patch:SB-LOW:A` | 15 | 0.60 | 0.00 | An upland clearing outside the buffer in the lower sub-basin | Confirmed |
-| `patch:SB-UP:A` | 3 | 0.12 | 0.12 | Partial loss in the upper buffer | Held |
+| `patch:SB-MID:A` | 12 | 0.48 | 0.32 | Riparian clearing along the channel in the middle sub-basin | Confirmed |
+| `patch:SB-LOW:A` | 15 | 0.60 | 0.00 | Upland clearing outside the buffer in the lower sub-basin | Confirmed |
+| `patch:SB-UP:A` | 3 | 0.12 | 0.12 | Partial loss in the upper buffer, held for a revisit | Held |
 
 Reviews record a role only (reviewing teacher or reviewing scientist), the date, the decision and the evidence.
 
@@ -61,7 +79,7 @@ The companion skips the opening by default. It keeps the raw detections and remo
 | SB-MID | 1.12 | 0.32 | -0.317 | -9.43 | Model-proposed |
 | SB-LOW | 0.96 | 0.00 | 0.000 | 0.00 | Model-proposed |
 
-Each estimate carries a 15 percent relative uncertainty range. The four scale alignment checks (CRS, spatial resolution, season, units) pass for every sub-basin in the sample run.
+SB-LOW has the largest cleared area, 0.60 ha, yet its buffer loss is 0.00 ha and its estimates stay at zero, because the clearing lies outside the buffer. Each estimate carries a 15 percent relative uncertainty range. The four scale alignment checks (CRS, spatial resolution, season, units) pass for every sub-basin in the sample run.
 
 ## The five-graph TriG provenance bundle
 
