@@ -42,6 +42,12 @@ Comment on any RFC in [GitHub Discussions](https://github.com/jonnydubowsky/cree
 | `schemas/town.dbshare.database.example.json` | Annotated example of a `town.dbshare.database` record |
 | `schemas/totem-claim-template.trig` | W3C RDF 1.1 TriG template: raw observations, proposed claim, reviewer-confirmed claim, provenance |
 | `examples/verify-pds-blobs.sh` | Downloads both live blobs, checks SHA-256, tables and row counts |
+| [`companions/aries-gis-companion/`](companions/aries-gis-companion/) | Clean-room ARIES-inspired geospatial companion: canopy change on a synthetic creek grid, ecosystem services estimates, TriG and SQLite exports, local inspector |
+| [`docs/aries-gis-companion.md`](docs/aries-gis-companion.md) | Writeup of the ARIES-inspired geospatial companion |
+
+## Companions
+
+- [`companions/aries-gis-companion/`](companions/aries-gis-companion/) is a clean-room geospatial companion inspired by the ARIES / k.LAB pattern of semantic observation. It compares synthetic 2019 and 2025 creek canopy grids, detects canopy loss along the riparian buffer, estimates sediment retention and turbidity attenuation, and exports a five-graph TriG provenance bundle for Totem plus a SQLite file ready for a `town.dbshare.database` record. The writeup is in [`docs/aries-gis-companion.md`](docs/aries-gis-companion.md).
 
 ## Verify the live datasets
 
