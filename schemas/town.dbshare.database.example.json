@@ -1,0 +1,44 @@
+{
+  "_about": "Annotated example of a town.dbshare.database record, the record type used by dbshare.town to publish a SQLite database on an ATProto PDS. The record object matches the structure of the live creek-reviewed record. The annotations object explains each field and is not part of the record.",
+  "record": {
+    "uri": "at://did:plc:2mlywtegte2pnyhk6bz4j643/town.dbshare.database/creek-reviewed",
+    "cid": "bafyreicgsdwn7rkuevzyfiu37nrq7ous6l4xd7qlf4wklyjt3i2zivy55a",
+    "value": {
+      "$type": "town.dbshare.database",
+      "name": "Creek study: reviewed anonymized extract",
+      "description": "Synthetic creek monitoring extract for a classroom example: station MC-01, readings WS-001 to WS-008 (turbidity in NTU, conductivity, water temperature), review decisions (confirmed or rejected), and SHA-256 receipts for each field sheet. All data are synthetic.",
+      "license": "CC0 1.0",
+      "listed": true,
+      "createdAt": "2026-12-23T05:12:38.506Z",
+      "content": {
+        "$type": "town.dbshare.database#blobContent",
+        "format": "sqlite",
+        "file": {
+          "$type": "blob",
+          "ref": {
+            "$link": "bafkreig3kt55l7yg2zyk6kipcev2mib6y4ybnriyfahe24d6x6z3xyb7hy"
+          },
+          "mimeType": "application/x-sqlite3",
+          "size": 36864
+        }
+      }
+    }
+  },
+  "annotations": {
+    "uri": "AT-URI of the record: at://<repository DID>/<collection>/<record key>. The record key is the dataset slug.",
+    "cid": "Content identifier of this version of the record metadata. It changes when the record changes.",
+    "value.$type": "Record type. Use town.dbshare.database for SQLite datasets meant to appear on dbshare.town.",
+    "value.name": "Human-readable dataset title shown on dbshare.town.",
+    "value.description": "Short description of the tables and whether the data are synthetic.",
+    "value.license": "License of the dataset. The Creek classroom datasets use CC0 1.0.",
+    "value.listed": "true lists the dataset in the dbshare.town public listing.",
+    "value.createdAt": "ISO 8601 timestamp of when the record was created.",
+    "value.content.format": "File format. sqlite for a SQLite database file.",
+    "value.content.file.ref.$link": "Blob CID of the SQLite file. Download it with com.atproto.sync.getBlob using the DID and this CID.",
+    "value.content.file.mimeType": "MIME type of the blob, application/x-sqlite3.",
+    "value.content.file.size": "Blob size in bytes. creek-reviewed.db is 36,864 bytes.",
+    "download": "https://conocybe.us-west.host.bsky.network/xrpc/com.atproto.sync.getBlob?did=did:plc:2mlywtegte2pnyhk6bz4j643&cid=bafkreig3kt55l7yg2zyk6kipcev2mib6y4ybnriyfahe24d6x6z3xyb7hy",
+    "sha256": "db54fbd5ff06d670af290f112ba6203ec73016c518280e4d707ebfb3bbe03f3e",
+    "practice_pair": "The practice dataset is a separate record: at://did:plc:2mlywtegte2pnyhk6bz4j643/town.dbshare.database/synthetic-creek-practice (blob CID bafkreibbxtu2a44lmodlnhrflp5feqjxff2qufhybfsusdt6swhafzn2qe, 32,768 bytes)."
+  }
+}

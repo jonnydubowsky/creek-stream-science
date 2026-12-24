@@ -1,0 +1,105 @@
+# Totem claim template (W3C RDF 1.1 TriG)
+#
+# Creek is a classroom stream-science project: students measure water at local
+# river stations and a reviewing scientist confirms or rejects each reading.
+# Totem is the provenance and knowledge layer that records what each statement
+# claims and who confirmed it, inside a user's Dynamic Knowledge Repository.
+# Perceptagon is the hardware framework for the field sensors and stations.
+#
+# This template shows four named graphs for one station, MC-01:
+#   1. raw observation graph: readings as recorded, including ones later rejected
+#   2. proposed claim graph: a claim derived from the readings, awaiting review
+#   3. reviewer-confirmed claim graph: the claim after review, with rejected
+#      readings excluded
+#   4. provenance graph: who recorded, proposed and reviewed each statement,
+#      by role only, plus the cited dataset record in the RFC 3986 safe form
+#
+# All data are synthetic classroom examples. Namespaces under example.org and
+# w3id.org/atproto/ns# are placeholders for discussion (see RFC 002).
+
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:     <http://purl.org/dc/terms/> .
+@prefix dcat:    <http://www.w3.org/ns/dcat#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix sosa:    <http://www.w3.org/ns/sosa/> .
+@prefix qudt:    <http://qudt.org/schema/qudt/> .
+@prefix unit:    <http://qudt.org/vocab/unit/> .
+@prefix atproto: <https://w3id.org/atproto/ns#> .
+@prefix totem:   <https://example.org/totem/ns#> .
+@prefix creek:   <https://example.org/creek/> .
+
+# 1. Raw observations
+creek:graph-observations {
+    creek:obs-WS-001 a sosa:Observation ;
+        sosa:hasFeatureOfInterest creek:station-MC-01 ;
+        sosa:observedProperty creek:property-turbidity ;
+        sosa:hasResult creek:result-WS-001 ;
+        sosa:resultTime "2026-10-06T09:15:00Z"^^xsd:dateTime ;
+        dct:identifier "WS-001" .
+    creek:result-WS-001 qudt:numericValue 3.1 ; qudt:unit unit:NTU .
+
+    creek:obs-WS-003 a sosa:Observation ;
+        sosa:hasFeatureOfInterest creek:station-MC-01 ;
+        sosa:observedProperty creek:property-turbidity ;
+        sosa:hasResult creek:result-WS-003 ;
+        sosa:resultTime "2026-10-12T11:15:00Z"^^xsd:dateTime ;
+        dct:identifier "WS-003" .
+    creek:result-WS-003 qudt:numericValue 12.8 ; qudt:unit unit:NTU .
+
+    creek:station-MC-01 a sosa:FeatureOfInterest ;
+        rdfs:label "Main channel station MC-01, Norwalk River, lower reach (synthetic)" .
+}
+
+# 2. Proposed claim, before review
+creek:graph-proposed-claims {
+    creek:claim-proposed-001 a totem:ProposedClaim ;
+        rdfs:label "Turbidity at MC-01 stayed below 5 NTU during October 2026" ;
+        totem:derivedFrom creek:obs-WS-001 , creek:obs-WS-003 ;
+        totem:reviewStatus "proposed" .
+}
+
+# 3. Reviewer-confirmed claim, after review
+creek:graph-confirmed-claims {
+    creek:claim-confirmed-001 a totem:ConfirmedClaim ;
+        rdfs:label "Turbidity at MC-01 stayed below 5 NTU during October 2026, excluding 2 rejected readings" ;
+        totem:supersedes creek:claim-proposed-001 ;
+        totem:derivedFrom creek:obs-WS-001 ;
+        totem:excludes creek:obs-WS-003 ;
+        totem:reviewStatus "confirmed" ;
+        totem:readingsConfirmed 6 ;
+        totem:readingsRejected 2 .
+
+    creek:review-RD-003 a totem:ReviewDecision ;
+        totem:reviews creek:obs-WS-003 ;
+        totem:decision "rejected" ;
+        totem:reason "Probe not fully submerged; turbidity spike not reproducible" ;
+        prov:wasAssociatedWith creek:role-reviewing-scientist .
+}
+
+# 4. Provenance and dataset citation
+creek:graph-provenance {
+    creek:obs-WS-001 prov:wasGeneratedBy creek:activity-field-sampling-2026-10 ;
+        prov:wasAttributedTo creek:role-student-field-team .
+    creek:claim-proposed-001 prov:wasDerivedFrom creek:dataset-creek-reviewed ;
+        prov:wasAttributedTo creek:role-class-analysis .
+    creek:claim-confirmed-001 prov:wasDerivedFrom creek:claim-proposed-001 ;
+        prov:wasAttributedTo creek:role-reviewing-scientist ;
+        prov:generatedAtTime "2026-10-27T20:00:00Z"^^xsd:dateTime .
+
+    creek:role-student-field-team rdfs:label "Student field team (role only)" .
+    creek:role-class-analysis rdfs:label "Class analysis (role only)" .
+    creek:role-reviewing-scientist rdfs:label "Reviewing scientist (role only)" .
+
+    # RFC 3986 safe citation of the ATProto record (DID-URL form, no "//")
+    creek:dataset-creek-reviewed a dcat:Dataset , atproto:RecordRef ;
+        dct:identifier "at://did:plc:2mlywtegte2pnyhk6bz4j643/town.dbshare.database/creek-reviewed" ;
+        atproto:repo <did:plc:2mlywtegte2pnyhk6bz4j643> ;
+        atproto:authorityKind "did" ;
+        atproto:collection "town.dbshare.database" ;
+        atproto:rkey "creek-reviewed" ;
+        atproto:cid "bafkreig3kt55l7yg2zyk6kipcev2mib6y4ybnriyfahe24d6x6z3xyb7hy" ;
+        atproto:blob <ipfs://bafkreig3kt55l7yg2zyk6kipcev2mib6y4ybnriyfahe24d6x6z3xyb7hy> ;
+        dcat:mediaType "application/x-sqlite3" .
+}
