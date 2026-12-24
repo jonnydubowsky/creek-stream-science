@@ -1,8 +1,11 @@
 cff-version: 1.2.0
 message: "If this synthesis is used, cite it as below."
-title: "Cybernetic AI through Dual-Ended Graph Governance: A Research Synthesis of Totem, Dynamic Knowledge Repositories, Perceptagon, and ShurIQ"
+title: "Cybernetic AI through Dual-Ended Graph Governance: Verified Provenance, Stratified Execution, and Closed-Loop Deployment in Totem, DKR, Perceptagon, and ShurIQ"
 type: report
-abstract: "A research synthesis of dual-ended graph governance for cybernetic AI across Perceptagon sensing, the Dynamic Knowledge Repository, Totem signed provenance, FAIRStation classroom stream-science workflows, and ShurIQ, with ARIES / k.LAB and UConn CLEAR geospatial basin context."
+authors:
+  - family-names: Dubowsky
+    given-names: Jonny
+abstract: "A research synthesis of dual-ended graph governance for cybernetic AI across Perceptagon sensing, the Dynamic Knowledge Repository, Totem signed provenance, FAIRStation classroom stream-science workflows, and ShurIQ, with ARIES / k.LAB and UConn CLEAR basin records for the Norwalk River Valley Trail."
 keywords:
   - cybernetic AI
   - dual-ended graph governance
@@ -15,3 +18,4 @@ keywords:
 date-released: 2026-12-24
 url: "https://cybernetic-ai-paper-v1.shuriq-concept-space.pages.dev/"
 repository-code: "https://github.com/jonnydubowsky/creek-stream-science"
+notes: "Contributions by David Muller of Sense Collective."

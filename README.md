@@ -15,7 +15,7 @@ This repository is the public home for the schemas, proposals (RFCs), curriculum
 | --- | --- | --- |
 | 1. Explore the live data in 30 seconds | [Norwalk River Valley Trail database on dbshare.town](https://dbshare.town/@jonnydubowsky.bsky.social/norwalk-river-valley-trail) (real public data) | [Datasette Lite view of the same file](https://lite.datasette.io/?url=https%3A%2F%2Fconocybe.us-west.host.bsky.network%2Fxrpc%2Fcom.atproto.sync.getBlob%3Fdid%3Ddid%3Aplc%3A2mlywtegte2pnyhk6bz4j643%26cid%3Dbafkreihlozidi2t6aiq7odosyswklrkf74rreb4zyt4cc3ze627v2mxorq&name=%2Fnorwalk-river-valley-trail.db), [NRVT watershed atlas](https://nrvt-watershed-atlas-v1.shuriq-concept-space.pages.dev/) |
 | 2. Try the curriculum and lab | [Four-unit Creek lesson plan](curriculum/lesson-plan.md) | [Stream Science Lab](https://stream-science-lab-v1.shuriq-concept-space.pages.dev/), [lesson plan web edition](https://creek-lesson-plan-v1.shuriq-concept-space.pages.dev/), [ARIES geospatial companion](companions/aries-gis-companion/) |
-| 3. Read the research paper and interactive poster | [paper/thesis.md](paper/thesis.md) | [Web reading edition](https://cybernetic-ai-paper-v1.shuriq-concept-space.pages.dev/), [interactive poster](https://cybernetic-ai-poster.apps.grok.bot), [print PDF](paper/cybernetic-ai-thesis.pdf) |
+| 3. Read the research paper and interactive poster | [paper/thesis.md](paper/thesis.md) | [Web reading edition](https://cybernetic-ai-paper-v1.shuriq-concept-space.pages.dev/), [interactive poster](https://cybernetic-ai-poster.apps.grok.bot), [poster PDF](paper/cybernetic-ai-research-poster.pdf), [print PDF](paper/cybernetic-ai-thesis.pdf) |
 | 4. Dig into the architecture and tools | [Totem and Perceptagon introduction](https://totem-perceptagon-intro-v1.shuriq-concept-space.pages.dev/) | [RFC 002: citing ATProto records](rfcs/002-atproto-nanopub-citations.md), [SQLite extensions demo](https://sqlite-ecosystem-creek-v1.shuriq-concept-space.pages.dev/), [open-weights models for schools](https://school-open-weights-v1.shuriq-concept-space.pages.dev/) |
 
 ## Real public data and synthetic example readings
@@ -47,7 +47,7 @@ Comment on any RFC in Discussions and name the RFC and question number, for exam
 
 ## Research paper
 
-[paper/](paper/) holds the research synthesis *Cybernetic AI through Dual-Ended Graph Governance: A Research Synthesis of Totem, Dynamic Knowledge Repositories, Perceptagon, and ShurIQ*, with its abstract, a print-ready PDF, and citation files. The paper explains how Perceptagon sensing, the DKR, schema-checked model output, human review recorded by Totem, and public distribution fit together as one closed loop, with ARIES / k.LAB and UConn CLEAR basin scores as the geospatial layer.
+[paper/](paper/) holds the research synthesis *Cybernetic AI through Dual-Ended Graph Governance: Verified Provenance, Stratified Execution, and Closed-Loop Deployment in Totem, DKR, Perceptagon, and ShurIQ*, Version 2, by Jonny Dubowsky, with its abstract, a print-ready PDF, the 2-page research poster ([paper/cybernetic-ai-research-poster.pdf](paper/cybernetic-ai-research-poster.pdf)), four figures, and citation files. The paper explains how Perceptagon sensing, the DKR, schema-checked model output, human review recorded by Totem, and public distribution fit together as one closed loop, with ARIES / k.LAB and UConn CLEAR basin scores as the geospatial layer.
 
 ## Opening RFCs
 
@@ -61,7 +61,7 @@ Comment on any RFC in Discussions and name the RFC and question number, for exam
 
 | Path | Contents |
 | --- | --- |
-| [paper/](paper/) | Cybernetic AI research synthesis: thesis, abstract, print PDF, CITATION.cff and BibTeX |
+| [paper/](paper/) | Cybernetic AI research synthesis, Version 2: thesis, abstract, print PDF, research poster PDF, figures, CITATION.cff and BibTeX |
 | [curriculum/](curriculum/) | Four-unit lesson plan, four data workflows, and a worked JSON-LD and TriG bundle for station MC-01 |
 | [rfcs/](rfcs/) | Opening proposals for namespaces, citations and site records |
 | [schemas/](schemas/) | SQLite table definitions, the `town.dbshare.database` record example, the Totem TriG claim template, and the UConn CLEAR and curriculum ontologies |
