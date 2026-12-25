@@ -26,7 +26,7 @@ Student station readings of water clarity, temperature, dissolved oxygen, and ca
 | --- | --- |
 | Full text in this repository | [thesis.md](thesis.md) |
 | Abstract | [abstract.md](abstract.md) |
-| Print-ready PDF (Letter size, 12 pages) | [cybernetic-ai-thesis.pdf](cybernetic-ai-thesis.pdf) |
+| Print-ready PDF (Letter size, 13 pages) | [cybernetic-ai-thesis.pdf](cybernetic-ai-thesis.pdf) |
 | Research poster PDF (2 pages, CAI-POSTER-02) | [cybernetic-ai-research-poster.pdf](cybernetic-ai-research-poster.pdf) |
 | Interactive research poster | https://cybernetic-ai-poster.apps.grok.bot |
 | Web reading edition | https://cybernetic-ai-paper-v1.shuriq-concept-space.pages.dev/ |
@@ -61,6 +61,8 @@ Critique, citations, and open questions go in the paper thread in [GitHub Discus
 ## Acknowledgments
 
 Contributions by David Muller of Sense Collective.
+
+Discover AI (https://www.youtube.com/@code4ai) is a source that helped synthesize these ideas together. Part 1, "AI Dual Manifold Cognitive Architecture (Experts only)" (https://www.youtube.com/watch?v=8GGuKOrooJA, 27 November 2025), covers MirrorMind (arXiv:2511.16997) and PersonaAgent with GraphRAG (arXiv:2511.17467). The channel's members-only Part 2 covers EarthAgent / HTAM (arXiv:2511.17198) and the Cybernetic AI synthesis.
 
 ## Cite
 

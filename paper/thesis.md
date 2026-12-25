@@ -242,6 +242,8 @@ Current software builds verify the core primitives and the end-to-end workflow. 
 
 Contributions by David Muller of Sense Collective.
 
+Discover AI (https://www.youtube.com/@code4ai) is a source that helped synthesize these ideas together. Part 1, "AI Dual Manifold Cognitive Architecture (Experts only)" (https://www.youtube.com/watch?v=8GGuKOrooJA, 27 November 2025), covers MirrorMind (arXiv:2511.16997) and PersonaAgent with GraphRAG (arXiv:2511.17467). The channel's members-only Part 2 covers EarthAgent / HTAM (arXiv:2511.17198) and the Cybernetic AI synthesis.
+
 ## References
 
 1.  Capriolo, A., Boschetto, R. G., Mascolo, R. A., Balbi, S., and Villa, F. (2020). Biophysical and economic assessment of four ecosystem services for natural capital accounting in Italy. *Ecosystem Services*, 46, 101207.
@@ -257,3 +259,4 @@ Contributions by David Muller of Sense Collective.
 11. World Wide Web Consortium. (2014). *RDF 1.1 TriG: RDF Dataset Language*. W3C Recommendation.
 12. World Wide Web Consortium. (2017). *Semantic Sensor Network Ontology*. W3C Recommendation.
 13. Zeng, Q., Fan, B., Chen, Z., Ren, S., Zhou, Z., Zhang, X., Zhen, Y., Xu, F., Li, Y., and Liu, T.-Y. (2025). MirrorMind: Empowering OmniScientist with the expert perspectives and collective knowledge of human scientists. arXiv:2511.16997.
+14. Discover AI. (2025). AI Dual Manifold Cognitive Architecture (Experts only), Part 1. YouTube video, 27 November 2025. https://www.youtube.com/watch?v=8GGuKOrooJA. Channel: https://www.youtube.com/@code4ai. Part 1 covers MirrorMind (arXiv:2511.16997) and PersonaAgent with GraphRAG (arXiv:2511.17467). The channel's members-only Part 2 covers EarthAgent / HTAM (arXiv:2511.17198) and the Cybernetic AI synthesis. Discover AI is a source that helped synthesize these ideas together.

@@ -13,3 +13,5 @@ This synthesis organizes an operational cybernetic AI stack across four integrat
 **Keywords:** cybernetic AI; dual-ended graph governance; knowledge graphs; append-only signed provenance; nanopublications; hierarchical task abstraction; second-order cybernetics; truth-maintained epistemic state; geospatial intelligence; watershed condition assessment
 
 Contributions by David Muller of Sense Collective.
+
+Discover AI (https://www.youtube.com/@code4ai) is a source that helped synthesize these ideas together. Part 1, "AI Dual Manifold Cognitive Architecture (Experts only)" (https://www.youtube.com/watch?v=8GGuKOrooJA, 27 November 2025), covers MirrorMind (arXiv:2511.16997) and PersonaAgent with GraphRAG (arXiv:2511.17467). The channel's members-only Part 2 covers EarthAgent / HTAM (arXiv:2511.17198) and the Cybernetic AI synthesis.
