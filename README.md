@@ -1,6 +1,6 @@
-# Creek Stream Science
+# Stream Science: Open Watershed-Monitoring Curriculum and Public Stream Dataset
 
-In watershed-monitoring fieldwork, students log water clarity, temperature, dissolved oxygen and canopy cover at stations along local streams with Perceptagon sensors, then check the records on school hardware. Creek is the open watershed curriculum and public dataset for that monitoring loop.
+In watershed-monitoring fieldwork, students log water clarity, temperature, dissolved oxygen and canopy cover at stations along local streams with Perceptagon sensors, then check the records on school hardware. The open watershed-monitoring curriculum and public stream dataset in this repository document that monitoring loop.
 
 Two project names appear throughout this repository:
 
@@ -14,13 +14,13 @@ This repository is the public home for the schemas, proposals (RFCs), curriculum
 | If you want to... | Open first | Then |
 | --- | --- | --- |
 | 1. Explore the live data in 30 seconds | [Norwalk River Valley Trail database on dbshare.town](https://dbshare.town/@jonnydubowsky.bsky.social/norwalk-river-valley-trail) (real public data) | [Datasette Lite view of the same file](https://lite.datasette.io/?url=https%3A%2F%2Fconocybe.us-west.host.bsky.network%2Fxrpc%2Fcom.atproto.sync.getBlob%3Fdid%3Ddid%3Aplc%3A2mlywtegte2pnyhk6bz4j643%26cid%3Dbafkreihlozidi2t6aiq7odosyswklrkf74rreb4zyt4cc3ze627v2mxorq&name=%2Fnorwalk-river-valley-trail.db), [NRVT watershed atlas](https://nrvt-watershed-atlas-v1.shuriq-concept-space.pages.dev/) |
-| 2. Try the curriculum and lab | [Four-unit Creek lesson plan](curriculum/lesson-plan.md) | [Stream Science Lab](https://stream-science-lab-v1.shuriq-concept-space.pages.dev/), [lesson plan web edition](https://creek-lesson-plan-v1.shuriq-concept-space.pages.dev/), [ARIES geospatial companion](companions/aries-gis-companion/) |
+| 2. Try the curriculum and lab | [Four-unit watershed lesson plan](curriculum/lesson-plan.md) | [Stream Science Lab](https://stream-science-lab-v1.shuriq-concept-space.pages.dev/), [lesson plan web edition](https://creek-lesson-plan-v1.shuriq-concept-space.pages.dev/), [ARIES geospatial companion](companions/aries-gis-companion/) |
 | 3. Read the research paper and interactive poster | [paper/thesis.md](paper/thesis.md) | [Web reading edition](https://cybernetic-ai-paper-v1.shuriq-concept-space.pages.dev/), [interactive poster](https://cybernetic-ai-poster.apps.grok.bot), [poster PDF](paper/cybernetic-ai-research-poster.pdf), [print PDF](paper/cybernetic-ai-thesis.pdf) |
 | 4. Dig into the architecture and tools | [Totem and Perceptagon introduction](https://totem-perceptagon-intro-v1.shuriq-concept-space.pages.dev/) | [RFC 002: citing ATProto records](rfcs/002-atproto-nanopub-citations.md), [SQLite extensions demo](https://sqlite-ecosystem-creek-v1.shuriq-concept-space.pages.dev/), [open-weights models for schools](https://school-open-weights-v1.shuriq-concept-space.pages.dev/) |
 
 ## Real public data and synthetic example readings
 
-The datasets in this project come from two kinds of source. Keep them apart when citing or reusing a number.
+The datasets in this project come from two kinds of source. Keep them apart when citing or reusing a number. Until classroom readings are available, the station layer of the research paper uses real published sensor data from the U.S. Geological Survey. The synthetic files below are practice material.
 
 | Dataset | Where | Data kind | Contents |
 | --- | --- | --- | --- |
@@ -28,6 +28,7 @@ The datasets in this project come from two kinds of source. Keep them apart when
 | `creek-sqlite-extensions` | [dbshare.town](https://dbshare.town/@jonnydubowsky.bsky.social/creek-sqlite-extensions) | Mixed | 79 real UConn CLEAR basins in the Norwalk regional basin, plus 104 synthetic classroom stream observations |
 | `creek-reviewed` | [dbshare.town](https://dbshare.town/@jonnydubowsky.bsky.social/creek-reviewed) | Synthetic examples | Station MC-01, 8 readings, 8 review decisions (6 confirmed, 2 rejected), 8 SHA-256 receipts |
 | `synthetic-creek-practice` | [dbshare.town](https://dbshare.town/@jonnydubowsky.bsky.social/synthetic-creek-practice) | Synthetic examples | 3 sites, 6 sample runs, 24 sensor readings, 7 practice queries |
+| `examples/usgs-published-sensor-readings.csv` | This repository | Real published sensor data | Provisional instantaneous values from the USGS continuous water-quality monitor at the Maritime Aquarium (station 410606073245700, trail access point 02) on 2026-12-26, and discharge and gage height at South Wilton (station 01209700) on 2026-10-19 |
 | `examples/creek-clear-classroom.db` | This repository | Mixed | 82 real CLEAR basins and 6 towns, joined with synthetic classroom readings at MC-01 |
 
 All five published and bundled datasets are CC0 1.0.
@@ -47,7 +48,7 @@ Comment on any RFC in Discussions and name the RFC and question number, for exam
 
 ## Research paper
 
-[paper/](paper/) holds the research synthesis *Cybernetic AI through Dual-Ended Graph Governance: Verified Provenance, Stratified Execution, and Closed-Loop Deployment in Totem, DKR, Perceptagon, and ShurIQ*, Version 2, by Jonny Dubowsky, with its abstract, a print-ready PDF, the 2-page research poster ([paper/cybernetic-ai-research-poster.pdf](paper/cybernetic-ai-research-poster.pdf)), four figures, and citation files. The paper explains how Perceptagon sensing, the DKR, schema-checked model output, human review recorded by Totem, and public distribution fit together as one closed loop, with ARIES / k.LAB and UConn CLEAR basin scores as the geospatial layer.
+[paper/](paper/) holds the research synthesis *Cybernetic AI through Dual-Ended Graph Governance: Verified Provenance, Stratified Execution, and Closed-Loop Deployment in Totem, DKR, Perceptagon, and ShurIQ*, Version 5, by Jonny Dubowsky of Sense Collective, with its abstract, a print-ready PDF, the 2-page research poster ([paper/cybernetic-ai-research-poster.pdf](paper/cybernetic-ai-research-poster.pdf)), four figures, and citation files. The paper explains how Perceptagon sensing, the DKR, schema-checked model output, human review recorded by Totem, and public distribution fit together as one closed loop, with ARIES / k.LAB and UConn CLEAR basin scores as the geospatial layer.
 
 ## Opening RFCs
 

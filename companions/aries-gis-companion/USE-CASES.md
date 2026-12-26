@@ -1,6 +1,6 @@
 # Use cases: ecosystem services and GIS companion
 
-All examples use the synthetic Creek / Norwalk River riparian watershed scenario shipped in `data/`. Totem is the provenance and knowledge layer that records statements and confirmations inside a user's Dynamic Knowledge Repository. Perceptagon is the separate hardware framework for field sensors.
+All examples use the synthetic Norwalk River riparian watershed scenario shipped in `data/`. Totem is the provenance and knowledge layer that records statements and confirmations inside a user's Dynamic Knowledge Repository. Perceptagon is the separate hardware framework for field sensors.
 
 ## 1. Watershed-monitoring stream unit
 

@@ -7,7 +7,7 @@ Section: [Section 06, Synthetic watershed run](https://aries-gis-companion-v1.sh
 
 Section 06 is titled "The synthetic run flags 30 cells as proposed canopy loss and holds 11 cloudy or shadowed cells." It reports one run of a clean-room GIS companion on a synthetic riparian watershed scenario.
 
-**Scenario.** A synthetic Creek / Norwalk River riparian watershed: a 20 by 30 grid of 20 m cells (600 cells) across upper, middle, and lower sub-basins, with a baseline in summer 2019 and a follow-up in summer 2025. The page states that all values are synthetic sample data.
+**Scenario.** A synthetic Norwalk River riparian watershed: a 20 by 30 grid of 20 m cells (600 cells) across upper, middle, and lower sub-basins, with a baseline in summer 2019 and a follow-up in summer 2025. The page states that all values are synthetic sample data.
 
 **Sub-basin results**
 

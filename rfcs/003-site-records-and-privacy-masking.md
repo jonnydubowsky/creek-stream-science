@@ -6,7 +6,7 @@
 
 ## Summary
 
-Creek is a classroom stream-science project in which students measure water at local river stations and a reviewing scientist confirms or rejects each reading. Perceptagon is the hardware framework for the field sensors and stations. Totem, the provenance and knowledge layer inside a user's Dynamic Knowledge Repository, records what each statement claims and who confirmed it.
+This is a classroom stream-science project in which students measure water at local river stations and a reviewing scientist confirms or rejects each reading. Perceptagon is the hardware framework for the field sensors and stations. Totem, the provenance and knowledge layer inside a user's Dynamic Knowledge Repository, records what each statement claims and who confirmed it.
 
 Readings only make sense when tied to the place they came from. This RFC proposes how site records are organized: station IDs, watershed transects, calibration logs, seasonal baselines, coordinate privacy, and links to GIS layers, ecosystem services layers and 3D site models. It builds on the account and namespace rules in [RFC 001](001-school-namespaces-and-spaces.md).
 

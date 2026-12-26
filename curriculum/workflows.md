@@ -1,8 +1,8 @@
-# Creek Watershed and Data Workflows: UConn CLEAR Data in the Ontology Design
+# Watershed and Data Workflows: UConn CLEAR Data in the Ontology Design
 
-Version 1, December 24, 2026. Companion to `lesson-plan.md`. CLEAR values are real records from the public CLEAR basin layer (https://clear-gis.uconn.edu/arcgis/rest/services/WatershedMetrics/CCI_basin_CT/MapServer/2), retrieved December 24, 2026. Classroom readings are synthetic records from the published Creek datasets.
+Version 1, December 24, 2026. Companion to `lesson-plan.md`. CLEAR values are real records from the public CLEAR basin layer (https://clear-gis.uconn.edu/arcgis/rest/services/WatershedMetrics/CCI_basin_CT/MapServer/2), retrieved December 24, 2026. Classroom readings are synthetic records from the published practice datasets.
 
-In watershed-monitoring fieldwork, students log water clarity, temperature, dissolved oxygen and canopy cover at stations along a local stream, then check the records on school hardware. Creek is the open watershed curriculum and public dataset for that loop. Perceptagon is the sensor hardware. Totem is the provenance and knowledge layer that records statements and confirmations inside a student's Dynamic Knowledge Repository (DKR). These four workflows carry each reading from the field sheet to a signed record joined with the station's UConn CLEAR local basin.
+In watershed-monitoring fieldwork, students log water clarity, temperature, dissolved oxygen and canopy cover at stations along a local stream, then check the records on school hardware. The open watershed-monitoring curriculum and public stream dataset in this repository document that loop. Perceptagon is the sensor hardware. Totem is the provenance and knowledge layer that records statements and confirmations inside a student's Dynamic Knowledge Repository (DKR). These four workflows carry each reading from the field sheet to a signed record joined with the station's UConn CLEAR local basin.
 
 | Workflow | Starts with | Ends with | Units |
 |---|---|---|---|

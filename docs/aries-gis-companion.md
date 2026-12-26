@@ -1,10 +1,10 @@
-# ARIES-inspired geospatial companion for Creek
+# ARIES-inspired geospatial companion for the stream-science project
 
 The ARIES-inspired geospatial companion turns two summers of creek imagery into a map of canopy change along the banks, sorts that change by whether it falls inside or outside the streamside buffer, and records every result as a claim that a reviewer can confirm or hold. The code lives in [`companions/aries-gis-companion/`](../companions/aries-gis-companion/). It uses only the Python standard library.
 
 ## Context
 
-Creek is a classroom stream-science project. Students visit stations along a local river and measure turbidity (how cloudy the water is), conductivity and water temperature. Classroom lessons then include the trees that line the banks, because canopy cover affects shade, soil stability and the sediment that reaches the water.
+This is a classroom stream-science project. Students visit stations along a local river and measure turbidity (how cloudy the water is), conductivity and water temperature. Classroom lessons then include the trees that line the banks, because canopy cover affects shade, soil stability and the sediment that reaches the water.
 
 - **Totem** is the software provenance and knowledge layer. It records what each statement claims and who confirmed it, inside a user's Dynamic Knowledge Repository (DKR), which holds their Totem Persona data and all their knowledge graphs.
 - **Perceptagon** is the separate hardware framework: the physical field sensors and monitoring stations.

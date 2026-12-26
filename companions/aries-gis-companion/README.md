@@ -1,6 +1,6 @@
 # Ecosystem services and GIS companion (clean room)
 
-A clean-room companion that connects Totem, Perceptagon, the Creek stream-science project and the Norwalk River Site Studio to ecosystem services modeling and GIS information management. It follows the ARIES / k.LAB pattern of semantic observation and model assembly ("observe concept in context") and borrows only the verified useful conventions from the field-tested Deforestation Scanner repository. No code from that repository is copied.
+A clean-room companion that connects Totem, Perceptagon, the stream-science project and the Norwalk River Site Studio to ecosystem services modeling and GIS information management. It follows the ARIES / k.LAB pattern of semantic observation and model assembly ("observe concept in context") and borrows only the verified useful conventions from the field-tested Deforestation Scanner repository. No code from that repository is copied.
 
 ## What it does
 
