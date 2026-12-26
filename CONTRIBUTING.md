@@ -1,6 +1,6 @@
 # Contributing
 
-In watershed-monitoring fieldwork, students log water clarity, temperature, dissolved oxygen and canopy cover at stations along local streams with Perceptagon sensors, and reviewers confirm the records in Totem, the provenance layer inside each user's Dynamic Knowledge Repository (DKR). Creek is the open watershed curriculum and public dataset for that loop. Reviewed readings are shared as SQLite files on ATProto, listed on dbshare.town and opened in Datasette Lite. This repository collects the schemas, proposals, curriculum files, checks and research paper behind that setup, and it welcomes input from teachers, researchers, data stewards and tool builders.
+In watershed-monitoring fieldwork, students log water clarity, temperature, dissolved oxygen and canopy cover at stations along local streams with Perceptagon sensors, and reviewers confirm the records in Totem, the provenance layer inside each user's Dynamic Knowledge Repository (DKR). The open watershed-monitoring curriculum and public stream dataset in this repository document that loop. Reviewed readings are shared as SQLite files on ATProto, listed on dbshare.town and opened in Datasette Lite. This repository collects the schemas, proposals, curriculum files, checks and research paper behind that setup, and it welcomes input from teachers, researchers, data stewards and tool builders.
 
 ## Ways to take part
 
@@ -18,7 +18,7 @@ In watershed-monitoring fieldwork, students log water clarity, temperature, diss
 
 ## Data labels
 
-Say whether each number comes from real public data (UConn CLEAR, USGS, Water Quality Portal, OpenStreetMap) or from synthetic example readings (the Creek practice databases and lesson station readings).
+Say whether each number comes from real public data (UConn CLEAR, USGS, Water Quality Portal, OpenStreetMap) or from synthetic example readings (the practice databases and lesson station readings).
 
 ## Privacy rules for contributions
 

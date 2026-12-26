@@ -1,10 +1,10 @@
-# Creek Stream Science Lesson Plan: UConn CLEAR Watershed Data in the Ontology Design
+# Stream Science Lesson Plan: UConn CLEAR Watershed Data in the Ontology Design
 
-Version 1, December 24, 2026. Local curriculum package. Classroom readings cited here come from the synthetic Creek datasets; UConn CLEAR basin values are real records from the public CLEAR basin layer.
+Version 1, December 24, 2026. Local curriculum package. Classroom readings cited here come from the synthetic practice datasets; UConn CLEAR basin values are real records from the public CLEAR basin layer.
 
 ## Where the lesson starts
 
-In watershed-monitoring fieldwork, students log water clarity, temperature, dissolved oxygen and canopy cover at stations along a local stream, then check the records on school hardware. Creek is the open watershed curriculum and public dataset for that monitoring loop. Perceptagon is the sensor hardware framework that produces the readings. Totem is the separate provenance and knowledge layer: it records what each statement claims and who confirmed it inside a student's Dynamic Knowledge Repository (DKR), which holds their Totem Persona data and knowledge graphs.
+In watershed-monitoring fieldwork, students log water clarity, temperature, dissolved oxygen and canopy cover at stations along a local stream, then check the records on school hardware. The open watershed-monitoring curriculum and public stream dataset in this repository document that monitoring loop. Perceptagon is the sensor hardware framework that produces the readings. Totem is the separate provenance and knowledge layer: it records what each statement claims and who confirmed it inside a student's Dynamic Knowledge Repository (DKR), which holds their Totem Persona data and knowledge graphs.
 
 This plan adds one more source to that loop: UConn CLEAR's Local Watershed Assessment Tool (http://s.uconn.edu/wshedtool). CLEAR scores 4,363 Connecticut local basins from 1 m NOAA C-CAP land cover (2016 imagery). Each basin is split into the upland watershed and the 100-foot riparian zone, and each zone's land cover is simplified to Natural, Impervious and Ag-like. The upland gives the Watershed Condition Index (WCI), the buffer gives the Buffer Condition Index (BCI), and the two combine into the weighted Combined Condition Index (CCI). CCI sets a Recovery Category: Conservation at CCI 0.75 or higher, Recovery from 0.43 to below 0.75, Mitigation below 0.43. The Nitrogen Enrichment Factor (EF) compares expected nitrogen load with a fully natural baseline, where 1 means natural. CLEAR calibrated CCI against CT DEEP's Macroinvertebrate Multi-metric Index (MMI), 160 samples from 144 sites.
 
@@ -19,7 +19,7 @@ The unit follows the four stages of CLEAR's tool: Story Map, CCI Dashboard, Scen
 | 1. Basin context and story map | Story Map | `geo:Feature`, `geo:sfWithin`, `cw:MajorBasin` > `cw:RegionalBasin` > `cw:SubregionalBasin` > `cw:LocalBasin`, `cw:UplandWatershed`, `cw:RiparianZone100ft` | 82 local basins: Norwalk River `7300-*` (47), Silvermine River `7302-*` (27), Comstock Brook `7301-*` (5), Connecticut River `4000-40`, `4000-42`, `4000-44` | Basin locator card with the hierarchy chain and the two zone areas |
 | 2. Baseline inspection and ground-truth field loop | CCI Dashboard | `sosa:Observation`, `sosa:FeatureOfInterest`, `sosa:madeBySensor`, `cw:LandCoverShareObservation`, `cw:ConditionIndexObservation`, `cw:ClassroomStreamObservation` | Land-cover shares, WCI, BCI, CCI, EF, `tn_tons`, MMI calibration | Joined station record: CLEAR baseline beside confirmed Perceptagon readings, plus a discrepancy flag |
 | 3. Counterfactual scenario lab | Scenario Builder | `cw:ScenarioRun` (`prov:Activity`), `prov:used`, `cw:PressureSource`, `cw:BufferSink`, `cw:EcosystemServiceFlow` | Scenario inputs: impervious and Ag-like change in upland and riparian zones | Scenario log with parameters and predicted WCI, BCI, CCI, EF and category |
-| 4. Signed provenance and municipal strategies | Strategies | `prov:Entity`, `prov:Activity`, `np:Nanopublication`, `cw:ConfirmationAssertion`, `cw:recoveryCategory` | Recovery Category and CLEAR strategy text per tier; town layer counts | Signed Totem DKR bundle and a one-page strategy brief |
+| 4. Signed provenance and municipal strategies | Strategies | `prov:Entity`, `prov:Activity`, `np:Nanopublication`, `cw:ConfirmationAssertion`, `cw:recoveryCategory` | Recovery Category and CLEAR strategy text per tier; town layer counts | Totem-signed bundle stored in the DKR and a one-page strategy brief |
 
 Suggested length: four units of two class periods each (about 90 minutes per period), with an optional field day in Unit 2.
 
@@ -181,7 +181,7 @@ Town layer (CLEAR `basinCCI_byTown`): the town of Norwalk has 42 basins, 41 of t
 **CLEAR stage:** Strategies. **Periods:** 2.
 
 **Learning objectives**
-- Package observations, scenario runs and discrepancy flags as append-only Totem DKR statements.
+- Package observations, scenario runs and discrepancy flags as append-only statements in the DKR, each with a Totem provenance record.
 - Keep proposed claims separate from confirmed claims.
 - Match a basin's Recovery Category to CLEAR's strategy tier and write a brief for municipal or NEMO review.
 
@@ -211,7 +211,7 @@ Town layer (CLEAR `basinCCI_byTown`): the town of Norwalk has 42 basins, 41 of t
 
 ---
 
-## Links to existing Creek materials
+## Links to existing materials
 
 | Existing material | Where it fits |
 |---|---|
@@ -231,4 +231,4 @@ Town layer (CLEAR `basinCCI_byTown`): the town of Norwalk has 42 basins, 41 of t
 | `sample-classroom-bundle.jsonld`, `sample-classroom-bundle.trig` | Worked bundle for MC-01 and basin 7300-00-3-R8 |
 | `creek-clear-classroom.db`, `schemas/creek-clear-classroom.sql` | Joined SQLite dataset and schema |
 | `build_bundle.py` | Rebuilds the database and bundles from `data/` |
-| `data/` | Copies of the CLEAR basin records, polygons, ontology files and synthetic Creek databases |
+| `data/` | Copies of the CLEAR basin records, polygons, ontology files and synthetic practice databases |

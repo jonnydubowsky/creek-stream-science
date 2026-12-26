@@ -6,9 +6,9 @@
 
 ## Summary
 
-Creek is a classroom stream-science project in which students measure water at local river stations and a reviewing scientist confirms or rejects each reading. Totem, the provenance and knowledge layer, records what each statement claims and who confirmed it inside a user's Dynamic Knowledge Repository. Perceptagon is the hardware framework for the field sensors and stations.
+This is a classroom stream-science project in which students measure water at local river stations and a reviewing scientist confirms or rejects each reading. Totem, the provenance and knowledge layer, records what each statement claims and who confirmed it inside a user's Dynamic Knowledge Repository. Perceptagon is the hardware framework for the field sensors and stations.
 
-Two synthetic Creek databases are already public as `town.dbshare.database` records on an ATProto Personal Data Server (PDS), listed on dbshare.town and opened in Datasette Lite. A school running many classes needs rules for accounts, names, privacy and review before its data reaches that public end. This RFC proposes those rules. Only the public tier has been tested live so far.
+Two synthetic practice databases are already public as `town.dbshare.database` records on an ATProto Personal Data Server (PDS), listed on dbshare.town and opened in Datasette Lite. A school running many classes needs rules for accounts, names, privacy and review before its data reaches that public end. This RFC proposes those rules. Only the public tier has been tested live so far.
 
 ## Motivation
 

@@ -2,13 +2,13 @@
 
 [GitHub Discussions](https://github.com/jonnydubowsky/creek-stream-science/discussions) is the long-form place to ask questions, share replications and critique the research behind this repository. Bluesky threads carry short announcements and quick replies. Discussions keep each topic in one thread that later readers can find and search.
 
-In watershed-monitoring fieldwork, students log water clarity, temperature, dissolved oxygen and canopy cover at stations along local streams with Perceptagon sensors, and reviewers confirm the records in Totem, the provenance layer inside each user's Dynamic Knowledge Repository (DKR). Creek is the open watershed curriculum and public dataset for that loop. The four threads below cover the main ways readers arrive from Bluesky and the concept-space posts.
+In watershed-monitoring fieldwork, students log water clarity, temperature, dissolved oxygen and canopy cover at stations along local streams with Perceptagon sensors, and reviewers confirm the records in Totem, the provenance layer inside each user's Dynamic Knowledge Repository (DKR). The open watershed-monitoring curriculum and public stream dataset in this repository document that loop. The four threads below cover the main ways readers arrive from Bluesky and the concept-space posts.
 
 ## How to take part
 
 1. Pick the thread that matches the question, or start a new thread in the category named below.
 2. Say what was tried, with the dataset name, file path or link.
-3. Say whether each number comes from real public data (UConn CLEAR, USGS, Water Quality Portal, OpenStreetMap) or from synthetic example readings (the Creek practice databases and lesson station readings).
+3. Say whether each number comes from real public data (UConn CLEAR, USGS, Water Quality Portal, OpenStreetMap) or from synthetic example readings (the practice databases and lesson station readings).
 4. Leave out student names, emails, photos and other personal information. Round or omit coordinates for sensitive sites (see [RFC 003](rfcs/003-site-records-and-privacy-masking.md)).
 
 ## Thread 1. Watershed data and local replication
@@ -66,7 +66,7 @@ Quote the section number when commenting, for example "Section 3, Stage 4".
 
 **Title:** Curriculum, fieldwork and open-weights school hardware: teachers, students and local models
 
-The [four-unit Creek lesson plan](curriculum/lesson-plan.md) joins stream readings with UConn CLEAR basin scores. Lesson station readings are synthetic examples, and the CLEAR values are real records. The [Stream Science Lab](https://stream-science-lab-v1.shuriq-concept-space.pages.dev/) turns peer-reviewed stream science into interactive classroom labs. [Open-weights models and educational harnesses for schools](https://school-open-weights-v1.shuriq-concept-space.pages.dev/) covers running local models on school hardware.
+The [four-unit watershed lesson plan](curriculum/lesson-plan.md) joins stream readings with UConn CLEAR basin scores. Lesson station readings are synthetic examples, and the CLEAR values are real records. The [Stream Science Lab](https://stream-science-lab-v1.shuriq-concept-space.pages.dev/) turns peer-reviewed stream science into interactive classroom labs. [Open-weights models and educational harnesses for schools](https://school-open-weights-v1.shuriq-concept-space.pages.dev/) covers running local models on school hardware.
 
 Questions to start:
 

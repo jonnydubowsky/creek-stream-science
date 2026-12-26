@@ -5,7 +5,9 @@ type: report
 authors:
   - family-names: Dubowsky
     given-names: Jonny
-abstract: "A research synthesis of dual-ended graph governance for cybernetic AI across Perceptagon sensing, the Dynamic Knowledge Repository, Totem signed provenance, FAIRStation classroom stream-science workflows, and ShurIQ, with ARIES / k.LAB and UConn CLEAR basin records for the Norwalk River Valley Trail."
+    affiliation: "Sense Collective"
+    email: jonny@sensecollective.org
+abstract: "A research synthesis of dual-ended graph governance for cybernetic AI across Perceptagon sensing hardware, the Dynamic Knowledge Repository, Totem signed provenance, FAIRStation classroom stream-science workflows, and ShurIQ, with ARIES / k.LAB and UConn CLEAR basin records for the Norwalk River Valley Trail and published U.S. Geological Survey sensor data as the station layer."
 keywords:
   - cybernetic AI
   - dual-ended graph governance
@@ -13,9 +15,10 @@ keywords:
   - append-only signed provenance
   - nanopublications
   - hierarchical task abstraction
+  - second-order cybernetics
   - geospatial intelligence
   - watershed condition assessment
-date-released: 2026-12-24
+date-released: 2026-12-26
 url: "https://cybernetic-ai-paper-v1.shuriq-concept-space.pages.dev/"
 repository-code: "https://github.com/jonnydubowsky/creek-stream-science"
 notes: "Contributions by David Muller of Sense Collective."
