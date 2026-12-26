@@ -6,7 +6,7 @@ In watershed-monitoring fieldwork, students log water clarity, temperature, diss
 
 | Workflow | Starts with | Ends with | Units |
 |---|---|---|---|
-| 1. Field-to-ontology intake | Perceptagon sensor log | Totem DKR confirmation of a joined station record | 1, 2 |
+| 1. Field-to-ontology intake | Perceptagon sensor log | Totem confirmation of a joined station record stored in the DKR | 1, 2 |
 | 2. Baseline vs ground-truth discrepancy | Confirmed readings and CLEAR baseline | Proposed discrepancy flag, then signed delta claim | 2, 4 |
 | 3. Scenario to strategy | Classroom counterfactual run | Municipal strategy brief | 3, 4 |
 | 4. Open data and reproducibility | Joined SQLite tables | Sanitized export for ATProto / dbshare.town and TriG / nanopublication bundle | 4 |

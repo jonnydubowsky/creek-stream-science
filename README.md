@@ -48,7 +48,7 @@ Comment on any RFC in Discussions and name the RFC and question number, for exam
 
 ## Research paper
 
-[paper/](paper/) holds the research synthesis *Cybernetic AI through Dual-Ended Graph Governance: Verified Provenance, Stratified Execution, and Closed-Loop Deployment in Totem, DKR, Perceptagon, and ShurIQ*, Version 5, by Jonny Dubowsky of Sense Collective, with its abstract, a print-ready PDF, the 2-page research poster ([paper/cybernetic-ai-research-poster.pdf](paper/cybernetic-ai-research-poster.pdf)), four figures, and citation files. The paper explains how Perceptagon sensing, the DKR, schema-checked model output, human review recorded by Totem, and public distribution fit together as one closed loop, with ARIES / k.LAB and UConn CLEAR basin scores as the geospatial layer.
+[paper/](paper/) holds the research synthesis *Cybernetic AI through Dual-Ended Graph Governance: Verified Provenance, Stratified Execution, and Closed-Loop Deployment in Totem, DKR, Perceptagon, and ShurIQ*, Version 6, by Jonny Dubowsky of Sense Collective, with its abstract, a print-ready PDF, the 2-page research poster ([paper/cybernetic-ai-research-poster.pdf](paper/cybernetic-ai-research-poster.pdf)), four figures, and citation files. The paper explains how Perceptagon sensing, the DKR, schema-checked model output, human review recorded by Totem, and public distribution fit together as one closed loop, with ARIES / k.LAB and UConn CLEAR basin scores as the geospatial layer.
 
 ## Opening RFCs
 

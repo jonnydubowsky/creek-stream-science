@@ -1,6 +1,6 @@
 # Cybernetic AI through Dual-Ended Graph Governance: Verified Provenance, Stratified Execution, and Closed-Loop Deployment in Totem, DKR, Perceptagon, and ShurIQ
 
-Version 5, December 26, 2026. Document CAI-PAPER-05.
+Version 6, December 26, 2026. Document CAI-PAPER-06.
 
 Author: Jonny Dubowsky, Sense Collective (jonny@sensecollective.org)
 
@@ -8,7 +8,7 @@ Author: Jonny Dubowsky, Sense Collective (jonny@sensecollective.org)
 
 A class of students stands at a local stream. They measure water clarity, temperature, dissolved oxygen, and canopy cover with field sensors, and a reviewer confirms each record on school hardware before it is published. An AI system that assists this work needs three properties: memory that can be audited, procedures that cannot be skipped, and a person who approves each result. Large language models generate fluent text, yet unconstrained probabilistic generation provides none of the three. Three preprints released on 21 November 2025 establish the basis for an approach termed dual-ended graph governance: MirrorMind stores individual cognitive history in an explicit persona graph [28], PersonaAgent with GraphRAG models collective structure in community-aware knowledge graphs [12], and EarthAgent constrains execution with a stratified task-dependency graph through a Hierarchical Task Abstraction Mechanism (HTAM) [11]. In each system the language model acts as a semantic transformation operator bounded by graph-structured inputs and topologically constrained outputs.
 
-This paper organizes an operational cybernetic AI stack in four layers. Perceptagon is the physical sensing and actuation hardware framework grounded in second-order cybernetics: Arduino code libraries for sensor nodes, application integration on Raspberry Pi and other single-board computers, publish and subscribe transport of sensor readings, and calibration, including remote calibration with field researchers and government agencies. Totem is the software provenance layer that records what each statement is, who confirmed it, and capability-attenuated authority. Each user's Dynamic Knowledge Repository (DKR) holds their Totem Persona data and all of their knowledge graphs. An open watershed-monitoring curriculum and public stream dataset supply the educational deployment, and ShurIQ supplies a commercial demonstration in market intelligence. Automated test suites (45 passing workspace tests in `totem-rs`; 84 integration runs with 458 assertions in FAIRStation) verify that signed provenance, schema checks, and human review operate together as a repeatable loop. A geospatial layer adds basin condition context from ARIES / k.LAB semantic ecosystem-services modeling and the UConn CLEAR Local Watershed Assessment Tool, which scores 4,363 Connecticut local basins, 79 of them in the Norwalk region. The worked example reports published CLEAR records for the basins that contain 18 access points of the Norwalk River Valley Trail: 12 access points lie in Mitigation basins and 6 in Recovery basins. Until classroom readings are available, the station layer uses real published sensor data from the U.S. Geological Survey continuous water-quality monitor at trail access point 02.
+This paper organizes an operational cybernetic AI stack in five parts. Perceptagon is the physical sensing and actuation hardware framework grounded in second-order cybernetics: Arduino code libraries for sensor nodes, application integration on Raspberry Pi and other single-board computers, publish and subscribe transport of sensor readings, and calibration, including remote calibration with field researchers and government agencies. Totem is the software provenance layer that records what each statement is, who confirmed it, and capability-attenuated authority. Each user's Dynamic Knowledge Repository (DKR) holds their Totem Persona data and all of their knowledge graphs. An open watershed-monitoring curriculum and public stream dataset supply the educational deployment, and ShurIQ supplies a commercial demonstration in market intelligence. Automated test suites (45 passing workspace tests in `totem-rs`; 84 integration runs with 458 assertions in FAIRStation) verify that signed provenance, schema checks, and human review operate together as a repeatable loop. A geospatial layer adds basin condition context from ARIES / k.LAB semantic ecosystem-services modeling and the UConn CLEAR Local Watershed Assessment Tool, which scores 4,363 Connecticut local basins, 79 of them in the Norwalk region. The worked example reports published CLEAR records for the basins that contain 18 access points of the Norwalk River Valley Trail: 12 access points lie in Mitigation basins and 6 in Recovery basins. Until classroom readings are available, the station layer uses real published sensor data from the U.S. Geological Survey continuous water-quality monitor at trail access point 02.
 
 **Keywords:** cybernetic AI; dual-ended graph governance; knowledge graphs; append-only signed provenance; nanopublications; hierarchical task abstraction; second-order cybernetics; truth-maintained epistemic state; geospatial intelligence; watershed condition assessment
 
@@ -116,7 +116,7 @@ Perceptagon operates through four cooperating parts.
 1.  **Node libraries.** A collection of Arduino code libraries drives the sensors and actuators on microcontroller nodes. A node reads its sensors (movement, sound, and touch in an installation; water clarity, temperature, dissolved oxygen, and canopy cover in the watershed program), applies its stored calibration coefficients, attaches a data-status tag, and emits a reading.
 2.  **Host integration.** On Raspberry Pi and other single-board computers, Perceptagon integrates with the host operating system and its applications. The host bridges nodes to the network, buffers readings during outages, and runs the rules and compositional systems that choose a response, for example Max/MSP and SuperCollider patches alongside Arduino firmware.
 3.  **Publish and subscribe transport.** Each reading is published as an event on a named topic. The shared model, the actuators, the Totem review queue, and remote partners subscribe to the topics they need. Because publishers and subscribers are decoupled, a field researcher or an agency can subscribe to a station without any change to node code.
-4.  **Calibration and remote calibration.** Sensors are checked against standards before a field session. In remote calibration, a field researcher or a government agency partner subscribes to a station, compares its stream with a reference instrument or a collocated agency station, and publishes a correction. Under the rule of Stage 4, a calibration is a claim like any other: it enters confirmed memory after human review and is signed by Totem, so every corrected reading carries the identity of the reference and of the reviewer.
+4.  **Calibration and remote calibration.** Sensors are checked against standards before a field session. In remote calibration, a field researcher or a government agency partner subscribes to a station, compares the readings from that station with a reference instrument or a collocated agency station, and publishes a correction. Under the rule of Stage 4, a calibration is a claim like any other: it enters confirmed memory after human review and is signed by Totem, so every corrected reading carries the identity of the reference and of the reviewer.
 
 ### 4.2. Second-order feedback structure
 
@@ -185,9 +185,9 @@ $$\mathrm{WCI},\ \mathrm{BCI} \;=\; \frac{N}{N + 2A + 7I}, \tag{4}$$
 
 evaluated on upland acres for WCI and on riparian acres for BCI. Both forms match the stored values within 0.005. The combined index follows a piecewise rule:
 
-$$\mathrm{CCI} = \begin{cases} \mathrm{WCI}\,(1 - \mathrm{WCI} + \mathrm{BCI}), & \mathrm{BCI} \ge \mathrm{WCI},\[3pt] \mathrm{WCI} - (\mathrm{WCI} - \mathrm{BCI})(1 - \mathrm{WCI})\,\mathrm{BCI}, & \mathrm{BCI} < \mathrm{WCI}. \end{cases} \tag{5}$$
+$$\mathrm{CCI} = \begin{cases} \mathrm{WCI} \times (1 - \mathrm{WCI} + \mathrm{BCI}), & \mathrm{BCI} \ge \mathrm{WCI},\[3pt] \mathrm{WCI} - (\mathrm{WCI} - \mathrm{BCI}) \times (1 - \mathrm{WCI}) \times \mathrm{BCI}, & \mathrm{BCI} < \mathrm{WCI}. \end{cases} \tag{5}$$
 
-The recomputed CCI falls within 0.01 of the stored CCI for 97.4% of basins and yields the same Recovery Category for 98.8% of basins. The enrichment factor is approximated by
+The recomputed CCI falls within 0.01 of the stored CCI for 97.4% of basins and yields the same Recovery Category for 99.0% of basins. The enrichment factor is approximated by
 
 $$\mathrm{EF} \approx \exp\left(2.7642 - 2.7411\,\mathrm{CCI}\right), \tag{6}$$
 
@@ -228,7 +228,7 @@ The Norwalk River Valley Trail (NRVT) runs north from Long Island Sound at Norwa
 
 **Figure 5.** Combined Condition Index of the CLEAR local basin at each of 18 NRVT access points, ordered south to north. Dashed lines mark the Recovery Category thresholds at 0.43 and 0.75. Source: UConn CLEAR basin layer, retrieved 2026-12-24.
 
-The trail gives the course a fixed transect. Each access point is a candidate station where a class can log water clarity, temperature, dissolved oxygen, and canopy cover with Perceptagon sensors. The published basin score supplies the prior against which a confirmed reading is interpreted, and the Totem DKR stores the basin assessment and the station reading as separate claims.
+The trail gives the course a fixed transect. Each access point is a candidate station where a class can log water clarity, temperature, dissolved oxygen, and canopy cover with Perceptagon sensors. The published basin score supplies the prior against which a confirmed reading is interpreted, and the Dynamic Knowledge Repository stores the basin assessment and the station reading as separate claims, each with a provenance record kept by Totem.
 
 ### 5.5. Published sensor readings on the trail
 
@@ -277,7 +277,7 @@ Current software builds verify the core primitives and the end-to-end workflow. 
 | totem-rs workspace | Standalone 1.19 MB `totem` binary across four crates                                   | 45    | 45 pass        |
 | FAIRStation        | Integration runs with the Rust signer invoked directly and no fallback; 458 assertions | 84    | 0 fail, 1 skip |
 
-**Signer parity and tamper resistance.** Signing the watershed cohort test fixture transforms 26 unsigned quads (Head 4, assertion 9, provenance 9, publication info 4) into 30 signed quads by appending 4 signature quads with 0 dropped triples. The Rust and Python signers produce identical Trusty URIs under shared keys, and both reject single-byte tampering. On the stormwater ATProto bridge fixtures, projection and signing expand 30 quads to 38 and 42 signed quads with verified Trusty URI parity.
+**Signer parity and tamper resistance.** Signing the watershed cohort test fixture transforms 26 unsigned quads (Head 4, assertion 9, provenance 9, publication info 4) into 30 signed quads by appending 4 signature quads with 0 dropped triples. The Rust and Python signers produce identical Trusty URIs under shared keys, and both reject single-byte tampering. On the stormwater ATProto bridge fixtures, projection and signing expand 30 input quads into 38 and 42 signed quads across the fixtures, with verified Trusty URI parity.
 
 **Curriculum grounding.** The watershed lesson plan documents the workflow from field sheet to signed claim and includes an HTAM lesson that shows students how layered dependency locks prevent uncalibrated water-quality analysis.
 
@@ -287,12 +287,11 @@ Current software builds verify the core primitives and the end-to-end workflow. 
 
 ## 7. Limitations and data status
 
-1.  **Station readings.** Station observations in this version are real published sensor data from the U.S. Geological Survey, reported as provisional instantaneous values for one date. Classroom readings will replace them as the station layer when the course and workshops produce reviewed records. A separate practice file, `synthetic-creek-practice`, supports exercises and is kept apart from published readings.
+1.  **Station readings.** Station observations are real published sensor data from the U.S. Geological Survey, reported as provisional instantaneous values for one date. Classroom readings will replace them as the station layer when the course and workshops produce reviewed records. A separate practice file, `synthetic-creek-practice`, supports exercises and is kept apart from published readings.
 2.  **Inferred equations.** Equations 4 to 6 are recovered by recomputation and are unconfirmed by CLEAR. The combined index departs from the stored value by more than 0.01 for 2.6% of basins statewide.
 3.  **Calibration strength.** The CLEAR fit of CCI to MMI has $R^2 = 0.4981$, and the land cover dates from 2016 imagery. A basin score is a prior for a station and does not substitute for a measurement.
 4.  **Scope of verification.** The evidence in Section 6 consists of software tests. The effect of provenance inspection on reviewer accuracy and student reasoning has not been measured.
 5.  **Sensing platform.** Section 4 describes the operating design of Perceptagon. The Perceptagon libraries are not distributed in the project repository, and no field calibration results are reported. Table 2 identifies established practice that the platform draws on or should interoperate with; it does not assert code reuse.
-6.  **Preview status.** The GIS inspector and the companion write-up are preview deployments.
 
 ## 8. Open research agenda
 
@@ -321,7 +320,7 @@ Current software builds verify the core primitives and the end-to-end workflow. 
 
 Contributions by David Muller of Sense Collective.
 
-Discover AI is a source that helped synthesize these ideas together [7]. Part 1 of its series, "AI Dual Manifold Cognitive Architecture (Experts only)", covers MirrorMind and PersonaAgent with GraphRAG. The members-only Part 2 covers EarthAgent, HTAM, and the Cybernetic AI synthesis.
+Discover AI is a source that helped bring these ideas together [7]. Part 1 of its series, "AI Dual Manifold Cognitive Architecture (Experts only)", covers MirrorMind and PersonaAgent with GraphRAG. The members-only Part 2 covers EarthAgent, HTAM, and the Cybernetic AI synthesis.
 
 ## References
 

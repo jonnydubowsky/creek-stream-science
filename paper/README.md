@@ -1,6 +1,6 @@
 # Cybernetic AI through Dual-Ended Graph Governance
 
-Verified Provenance, Stratified Execution, and Closed-Loop Deployment in Totem, DKR, Perceptagon, and ShurIQ. Version 5, dated December 26, 2026 (document CAI-PAPER-05). Author: Jonny Dubowsky, Sense Collective (jonny@sensecollective.org).
+Verified Provenance, Stratified Execution, and Closed-Loop Deployment in Totem, DKR, Perceptagon, and ShurIQ. Version 6, dated December 26, 2026 (document CAI-PAPER-06). Author: Jonny Dubowsky, Sense Collective (jonny@sensecollective.org).
 
 ## What the paper covers
 
@@ -66,7 +66,7 @@ Critique, citations, and open questions go in the paper thread in [GitHub Discus
 
 Contributions by David Muller of Sense Collective.
 
-Discover AI (https://www.youtube.com/@code4ai) is a source that helped synthesize these ideas together. Part 1, "AI Dual Manifold Cognitive Architecture (Experts only)" (https://www.youtube.com/watch?v=8GGuKOrooJA, 27 November 2025), covers MirrorMind (arXiv:2511.16997) and PersonaAgent with GraphRAG (arXiv:2511.17467). The channel's members-only Part 2 covers EarthAgent / HTAM (arXiv:2511.17198) and the Cybernetic AI synthesis.
+Discover AI (https://www.youtube.com/@code4ai) is a source that helped bring these ideas together. Part 1, "AI Dual Manifold Cognitive Architecture (Experts only)" (https://www.youtube.com/watch?v=8GGuKOrooJA, 27 November 2025), covers MirrorMind (arXiv:2511.16997) and PersonaAgent with GraphRAG (arXiv:2511.17467). The channel's members-only Part 2 covers EarthAgent / HTAM (arXiv:2511.17198) and the Cybernetic AI synthesis.
 
 ## Cite
 

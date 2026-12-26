@@ -19,7 +19,7 @@ The unit follows the four stages of CLEAR's tool: Story Map, CCI Dashboard, Scen
 | 1. Basin context and story map | Story Map | `geo:Feature`, `geo:sfWithin`, `cw:MajorBasin` > `cw:RegionalBasin` > `cw:SubregionalBasin` > `cw:LocalBasin`, `cw:UplandWatershed`, `cw:RiparianZone100ft` | 82 local basins: Norwalk River `7300-*` (47), Silvermine River `7302-*` (27), Comstock Brook `7301-*` (5), Connecticut River `4000-40`, `4000-42`, `4000-44` | Basin locator card with the hierarchy chain and the two zone areas |
 | 2. Baseline inspection and ground-truth field loop | CCI Dashboard | `sosa:Observation`, `sosa:FeatureOfInterest`, `sosa:madeBySensor`, `cw:LandCoverShareObservation`, `cw:ConditionIndexObservation`, `cw:ClassroomStreamObservation` | Land-cover shares, WCI, BCI, CCI, EF, `tn_tons`, MMI calibration | Joined station record: CLEAR baseline beside confirmed Perceptagon readings, plus a discrepancy flag |
 | 3. Counterfactual scenario lab | Scenario Builder | `cw:ScenarioRun` (`prov:Activity`), `prov:used`, `cw:PressureSource`, `cw:BufferSink`, `cw:EcosystemServiceFlow` | Scenario inputs: impervious and Ag-like change in upland and riparian zones | Scenario log with parameters and predicted WCI, BCI, CCI, EF and category |
-| 4. Signed provenance and municipal strategies | Strategies | `prov:Entity`, `prov:Activity`, `np:Nanopublication`, `cw:ConfirmationAssertion`, `cw:recoveryCategory` | Recovery Category and CLEAR strategy text per tier; town layer counts | Signed Totem DKR bundle and a one-page strategy brief |
+| 4. Signed provenance and municipal strategies | Strategies | `prov:Entity`, `prov:Activity`, `np:Nanopublication`, `cw:ConfirmationAssertion`, `cw:recoveryCategory` | Recovery Category and CLEAR strategy text per tier; town layer counts | Totem-signed bundle stored in the DKR and a one-page strategy brief |
 
 Suggested length: four units of two class periods each (about 90 minutes per period), with an optional field day in Unit 2.
 
@@ -181,7 +181,7 @@ Town layer (CLEAR `basinCCI_byTown`): the town of Norwalk has 42 basins, 41 of t
 **CLEAR stage:** Strategies. **Periods:** 2.
 
 **Learning objectives**
-- Package observations, scenario runs and discrepancy flags as append-only Totem DKR statements.
+- Package observations, scenario runs and discrepancy flags as append-only statements in the DKR, each with a Totem provenance record.
 - Keep proposed claims separate from confirmed claims.
 - Match a basin's Recovery Category to CLEAR's strategy tier and write a brief for municipal or NEMO review.
 
