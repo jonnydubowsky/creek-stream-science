@@ -27,7 +27,7 @@ Until classroom readings are available, the station layer uses real published se
 | Full text in this repository | [thesis.md](thesis.md) |
 | Web edition of the full paper (HTML) | [cybernetic-ai-thesis.html](cybernetic-ai-thesis.html) |
 | Abstract | [abstract.md](abstract.md) |
-| Print-ready PDF (Letter size, 16 pages) | [cybernetic-ai-thesis.pdf](cybernetic-ai-thesis.pdf) |
+| Print-ready PDF (Letter size, 19 pages) | [cybernetic-ai-thesis.pdf](cybernetic-ai-thesis.pdf) |
 | Plain-language introduction, "Why a stream reading needs a map" | [why-a-stream-reading-needs-a-map.html](why-a-stream-reading-needs-a-map.html) |
 | Research poster (HTML, companion to CAI-PAPER-06) | [cybernetic-ai-poster-v6.html](cybernetic-ai-poster-v6.html) |
 | Research poster PDF (2 pages, CAI-POSTER-02) | [cybernetic-ai-research-poster.pdf](cybernetic-ai-research-poster.pdf) |
@@ -42,11 +42,11 @@ Until classroom readings are available, the station layer uses real published se
 | `thesis.md` | Full paper: introduction, background, five-stage architecture, Perceptagon sensing platform, geospatial layer with the NRVT worked example, implementation evidence, limitations and data status, open research agenda, references |
 | `cybernetic-ai-thesis.html` | The full paper as a self-contained web page, with figures, tables, and equations |
 | `abstract.md` | Abstract and keywords |
-| `cybernetic-ai-thesis.pdf` | The full paper, typeset for print (16 pages) |
+| `cybernetic-ai-thesis.pdf` | The full paper, typeset for print (19 pages) |
 | `why-a-stream-reading-needs-a-map.html` | Plain-language introduction to stream readings and basin condition, for first-time readers |
 | `cybernetic-ai-poster-v6.html` | The research poster as a self-contained HTML page |
 | `cybernetic-ai-research-poster.pdf` | The 2-page research poster (CAI-POSTER-02): the summary plate and the closed-loop plate |
-| `figures/` | Figures as SVG and JPEG: task hierarchy, closed loop, Perceptagon feedback loop, basin condition, NRVT CCI profile |
+| `figures/` | Figures as SVG, PNG, and JPEG: task hierarchy, closed loop, orbit to the stream bed, Perceptagon hardware, Perceptagon feedback loop, ground truth stack, canopy cutaway, statewide CLEAR basins, basin condition, NRVT CCI profile |
 | `CITATION.cff` | Citation metadata in Citation File Format |
 | `citation.bib` | BibTeX entry |
 

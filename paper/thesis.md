@@ -76,6 +76,10 @@ Perceptagon is the physical hardware framework for environmental and participato
 
 In the watershed-monitoring loop, students measure water clarity, temperature, dissolved oxygen, and canopy cover at local stream stations with Perceptagon sensors and confirm the records in Totem. The open watershed-monitoring curriculum and public stream dataset document that program. The geospatial layer (Section 5) places top-down basin context around these bottom-up station observations, so each station sits inside a basin whose land cover and condition are known before any local reading is interpreted.
 
+![Figure 3](figures/orbit-to-stream-bed.png)
+
+**Figure 3.** Bridging orbit and the stream bed. Satellite sensing maps conditions at continental scale and flags anomalies. A local check at the stream asks whether the probe drifted from biofouling and whether the reading a student logged was actually verified.
+
 ### 3.2 Stage 2: externalized individual and collective memory
 
 Observations, field notes, and literature enter the user's Dynamic Knowledge Repository. The DKR holds the user's Totem Persona data alongside personal and shared knowledge graphs. Following MirrorMind and PersonaAgent, the DKR separates personal trajectory edges (what an individual student, scientist, or analyst has recorded, reviewed, and confirmed) from collective domain graphs (shared watershed ontologies, scientific citations, and community discourse graphs). Both memory streams remain inspectable and editable outside model weights.
@@ -111,6 +115,10 @@ Perceptagon is the hardware framework that performs Stage 1 of the loop. This se
 
 ### 4.1 General operation
 
+![Figure 4](figures/perceptagon-physical-framework.jpg)
+
+**Figure 4.** Perceptagon, the physical framework. A solar-powered sensor station enclosure mounted on a stream rock. The framework covers hardware for sensing and actuation: open-source sensor stations, mounts, enclosures, and calibration rigs.
+
 Perceptagon operates through four cooperating parts.
 
 1.  **Node libraries.** A collection of Arduino code libraries drives the sensors and actuators on microcontroller nodes. A node reads its sensors (movement, sound, and touch in an installation; water clarity, temperature, dissolved oxygen, and canopy cover in the watershed program), applies its stored calibration coefficients, attaches a data-status tag, and emits a reading.
@@ -120,11 +128,11 @@ Perceptagon operates through four cooperating parts.
 
 ### 4.2 Second-order feedback structure
 
-Figure 3 shows Perceptagon as a second-order feedback loop for an interactive installation. In the first-order loop, sensors record observations, the shared model stores each observation as an event, the rules and compositional systems read the model and choose a response, actuators produce sound, light, and movement, and participants perceive the change and act again. In the second-order loop, the artist or designer inspects registry and performance views and edits the rules. In the third-order loop, local municipal government sets goals, permits, and public space; community groups bring residents' needs and local knowledge; and scientists and engineers introduce sensing and environmental systems and measure impact. An error signal formed from observed engagement and environmental outcomes returns to the rules. These three loops are the nested loops of Section 3.1, and the shared model of Figure 3 is the point at which Perceptagon events enter the Dynamic Knowledge Repository of Stage 2.
+Figure 5 shows Perceptagon as a second-order feedback loop for an interactive installation. In the first-order loop, sensors record observations, the shared model stores each observation as an event, the rules and compositional systems read the model and choose a response, actuators produce sound, light, and movement, and participants perceive the change and act again. In the second-order loop, the artist or designer inspects registry and performance views and edits the rules. In the third-order loop, local municipal government sets goals, permits, and public space; community groups bring residents' needs and local knowledge; and scientists and engineers introduce sensing and environmental systems and measure impact. An error signal formed from observed engagement and environmental outcomes returns to the rules. These three loops are the nested loops of Section 3.1, and the shared model of Figure 5 is the point at which Perceptagon events enter the Dynamic Knowledge Repository of Stage 2.
 
-![Figure 3](figures/figure-3-perceptagon-feedback-loop.jpg)
+![Figure 5](figures/figure-3-perceptagon-feedback-loop.jpg)
 
-**Figure 3.** Perceptagon as a second-order feedback loop for interactive installations. Solid lines mark first-order control, dashed lines mark second-order observation and adjustment by the designer, and dotted lines mark third-order civic and environmental governance. The adaptive behavior follows the Musicolour installation described in Conversation Theory [16].
+**Figure 5.** Perceptagon as a second-order feedback loop for interactive installations. Solid lines mark first-order control, dashed lines mark second-order observation and adjustment by the designer, and dotted lines mark third-order civic and environmental governance. The adaptive behavior follows the Musicolour installation described in Conversation Theory [16].
 
 ### 4.3 Established practice
 
@@ -155,6 +163,10 @@ Each Perceptagon operation has a counterpart in programs that citizen scientists
 
 A Perceptagon reading leaves the node as a published event, becomes a SOSA/SSN observation in the Dynamic Knowledge Repository, passes the schema checks and task layers of Stage 3, and reaches confirmed memory only through the human gate of Stage 4. The station identifier on each event resolves by spatial join to a CLEAR local basin (layer L2 of Figure 1), which attaches the basin condition prior of Section 5 to every station reading. Calibration records travel the same path, so the provenance of a published value includes the sensor, the calibration, the reference, and the reviewers.
 
+![Figure 6](figures/ground-truth-stack-perceptagon-totem.png)
+
+**Figure 6.** The ground truth stack. Perceptagon, the physical hardware layer, sends upward data flow from Arduino nodes, Raspberry Pi integration, and watershed hardware, anchored to physical reality by open calibration against reference instruments. Totem, the provenance layer, is the append-only knowledge layer that records every statement, who confirmed it, and under what authority inside a user's Dynamic Knowledge Repository (DKR).
+
 ## 5. Geospatial layer: ARIES semantic modeling and UConn CLEAR basin assessment
 
 The geospatial layer extends the closed loop from station readings to the basins that contain the stations. Two bodies of academic and applied work ground this extension.
@@ -167,7 +179,15 @@ ARIES (Artificial Intelligence for Ecosystem Services) and its k.LAB modeling la
 
 CLEAR scores Connecticut local watersheds from 1 m NOAA C-CAP land cover (2016 imagery), simplified to Natural, Impervious, and Ag-like classes [10]. The live basin layer contains 4,363 Connecticut local basins that average about 786 acres (the 2022 webinar reports 4,362). Each local basin is divided into an upland watershed, which carries the pressures from watershed land use, and a 100-foot riparian buffer, which carries the mitigative effects of the buffer. The Watershed Condition Index (WCI) scores the upland, the Buffer Condition Index (BCI) scores the buffer, and the two combine into the Combined Condition Index (CCI), scaled from 0 (poor) to 1 (excellent). CLEAR fitted CCI to the CT DEEP Macroinvertebrate Multi-metric Index (MMI) using 160 samples from 144 sites. The webinar scatter plot reads MMI = 0.6131 × weighted CCI + 0.1972, with $R^2 = 0.4981$. The Nitrogen Enrichment Factor (EF) is the ratio of expected nitrogen load to a theoretical natural load, where 1 denotes the natural condition.
 
+![Figure 7](figures/under-the-canopy-r2-050.png)
+
+**Figure 7.** The hidden half under the canopy. A satellite beam stops at the canopy level. Below it, perched culverts, subsurface strata, old mill dams, alluvial silt, and failing septic fields shape conditions on the stream bed. Land cover scores fitted against macroinvertebrates living on the stream bed explain half of the biological variation (R^2^ = 0.50).
+
 CLEAR assigns each basin a Recovery Category from its CCI and pairs each category with a management strategy (Table 3). The tool has four stages: Story Map, CCI Dashboard, Scenario Builder, and Strategies. Scenario Builder takes a point location, a target Recovery Category, and impervious and ag-like change in the upland and riparian zones, and returns current, managed, and target category, current and managed CCI, deviation from target CCI, and current and managed EF.
+
+![Figure 8](figures/clear-statewide-4363-basins.png)
+
+**Figure 8.** Remote sensing builds the map. The UConn CLEAR public watershed assessment scores 4,363 local basins across Connecticut. The inset marks the southwestern cluster of 79 scored basins.
 
 **Table 3.** CLEAR Recovery Categories, thresholds, and strategies, with basin counts for the 79 local basins of the Norwalk region (Norwalk River, Silvermine River, and Comstock Brook).
 
@@ -191,15 +211,15 @@ The recomputed CCI falls within 0.01 of the stored CCI for 97.4% of basins and y
 
 $$\text{EF} \approx \exp\left(2.7642 - 2.7411\,\text{CCI}\right), \tag{6}$$
 
-within 0.010 of the stored EF. The stored `policy` value matches the published Recovery Category thresholds for all 4,363 basins. Figure 4 shows the same check on the 82 basins distributed with the repository.
+within 0.010 of the stored EF. The stored `policy` value matches the published Recovery Category thresholds for all 4,363 basins. Figure 9 shows the same check on the 82 basins distributed with the repository.
 
-![Figure 4](figures/figure-4-basin-condition-v6.svg)
+![Figure 9](figures/figure-4-basin-condition-v6.svg)
 
-**Figure 4.** Published UConn CLEAR records for the basins in the repository example database. (a) Upland and riparian condition for the 79 Norwalk region basins; most basins sit above the dashed line of equal scores, so the riparian buffer scores higher than the upland. (b) CCI recomputed with Eqs. 4 and 5 from published land-cover acres against the published CCI for all 82 basins (79 Norwalk region, 3 Connecticut Main Stem).
+**Figure 9.** Published UConn CLEAR records for the basins in the repository example database. (a) Upland and riparian condition for the 79 Norwalk region basins; most basins sit above the dashed line of equal scores, so the riparian buffer scores higher than the upland. (b) CCI recomputed with Eqs. 4 and 5 from published land-cover acres against the published CCI for all 82 basins (79 Norwalk region, 3 Connecticut Main Stem).
 
 ### 5.4 Worked example: the Norwalk River Valley Trail
 
-The Norwalk River Valley Trail (NRVT) runs north from Long Island Sound at Norwalk through Wilton, Ridgefield, and Redding to Danbury. The NRVT Watershed Atlas assigns each of 18 trail access points to the CLEAR local basin that contains it. Table 4 and Figure 5 report the published CLEAR record for each access point. All values are public CLEAR records retrieved on 2026-12-24. The 18 access points fall in 14 distinct local basins: 12 access points lie in Mitigation basins and 6 lie in Recovery basins. Condition is lowest at the urban southern end, where the three access points in basin 7300-00-3-R8 share a CCI of 0.05 and an EF of 13.83, and rises through Wilton toward the Saugatuck headwaters at the Ridgefield and Redding border (CCI 0.71).
+The Norwalk River Valley Trail (NRVT) runs north from Long Island Sound at Norwalk through Wilton, Ridgefield, and Redding to Danbury. The NRVT Watershed Atlas assigns each of 18 trail access points to the CLEAR local basin that contains it. Table 4 and Figure 10 report the published CLEAR record for each access point. All values are public CLEAR records retrieved on 2026-12-24. The 18 access points fall in 14 distinct local basins: 12 access points lie in Mitigation basins and 6 lie in Recovery basins. Condition is lowest at the urban southern end, where the three access points in basin 7300-00-3-R8 share a CCI of 0.05 and an EF of 13.83, and rises through Wilton toward the Saugatuck headwaters at the Ridgefield and Redding border (CCI 0.71).
 
 **Table 4.** Published UConn CLEAR basin record at each NRVT access point. WCI, BCI, and EF are listed for basins inside the 79-basin Norwalk region dataset distributed with the repository; five access points lie in adjacent regional basins, for which the atlas reports CCI and category.
 
@@ -224,9 +244,9 @@ The Norwalk River Valley Trail (NRVT) runs north from Long Island Sound at Norwa
 | 17 | Tarrywile Park | Danbury | 6600-04 | Still River |  |  | 0.24 |  | Mitigation |
 | 18 | Rogers Park | Danbury | 6604-02 | Sympaug Brook |  |  | 0.30 |  | Mitigation |
 
-![Figure 5](figures/figure-5-nrvt-cci-profile-v6.svg)
+![Figure 10](figures/figure-5-nrvt-cci-profile-v6.svg)
 
-**Figure 5.** Combined Condition Index of the CLEAR local basin at each of 18 NRVT access points, ordered south to north. Dashed lines mark the Recovery Category thresholds at 0.43 and 0.75. Source: UConn CLEAR basin layer, retrieved 2026-12-24.
+**Figure 10.** Combined Condition Index of the CLEAR local basin at each of 18 NRVT access points, ordered south to north. Dashed lines mark the Recovery Category thresholds at 0.43 and 0.75. Source: UConn CLEAR basin layer, retrieved 2026-12-24.
 
 The trail gives the course a fixed transect. Each access point is a candidate station where a class can log water clarity, temperature, dissolved oxygen, and canopy cover with Perceptagon sensors. The published basin score supplies the prior against which a confirmed reading is interpreted, and the Dynamic Knowledge Repository stores the basin assessment and the station reading as separate claims, each with a provenance record kept by Totem.
 
