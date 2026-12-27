@@ -71,6 +71,7 @@ Comment on any RFC in Discussions and name the RFC and question number, for exam
 | [DISCUSSIONS.md](DISCUSSIONS.md) | The four discussion starter threads |
 | [skills/field-test/](skills/field-test/) | Field Test skill for people and agents: source audit, knowledge graphs, scored verdict, local verification, claim-backed writeup, and handoff, with install notes in its README |
 | [curriculum/research-methods-unit/](curriculum/research-methods-unit/) | Class unit on effective research prompts, methods, skills, and practices, with a worked walkthrough of section 06 of the GIS companion field test |
+| [notebooklm/](notebooklm/) | Nine NotebookLM slide decks, slide catalogs, and the interactive geospatial explainer |
 
 ## Verify the live datasets
 
