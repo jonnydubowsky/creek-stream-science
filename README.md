@@ -47,7 +47,7 @@ Comment on any RFC in Discussions and name the RFC and question number, for exam
 
 ## Research paper
 
-[paper/](paper/) holds the research synthesis *Cybernetic AI through Dual-Ended Graph Governance: Verified Provenance, Stratified Execution, and Closed-Loop Deployment in Totem, DKR, Perceptagon, and ShurIQ*, Version 2, by Jonny Dubowsky, with its abstract, a print-ready PDF, the 2-page research poster ([paper/cybernetic-ai-research-poster.pdf](paper/cybernetic-ai-research-poster.pdf)), four figures, and citation files. The paper explains how Perceptagon sensing, the DKR, schema-checked model output, human review recorded by Totem, and public distribution fit together as one closed loop, with ARIES / k.LAB and UConn CLEAR basin scores as the geospatial layer.
+[paper/](paper/) holds the research synthesis *Cybernetic AI through Dual-Ended Graph Governance: Bounding Language-Model Agents Between Knowledge Graphs and Stratified Task Hierarchies*, Version 7 (CAI-PAPER-07, December 28, 2026), by Jonny Dubowsky, with its abstract, a 30-page print-ready PDF, the 2-page research poster ([paper/cybernetic-ai-research-poster.pdf](paper/cybernetic-ai-research-poster.pdf)), ten figures, and citation files. The paper explains how Perceptagon sensing, the DKR, schema-checked model output, human review recorded by Totem, and public distribution fit together as one closed loop, with ARIES / k.LAB and [UConn CLEAR](https://s.uconn.edu/wshedtool) basin scores as the geospatial layer.
 
 ## Opening RFCs
 
@@ -61,7 +61,7 @@ Comment on any RFC in Discussions and name the RFC and question number, for exam
 
 | Path | Contents |
 | --- | --- |
-| [paper/](paper/) | Cybernetic AI research synthesis, Version 2: thesis, abstract, print PDF, research poster PDF, figures, CITATION.cff and BibTeX |
+| [paper/](paper/) | Cybernetic AI research paper, Version 7 (CAI-PAPER-07, Dec 28, 2026): thesis, abstract, 30-page print PDF, research poster PDF, 10 figures, CITATION.cff and BibTeX |
 | [curriculum/](curriculum/) | Four-unit lesson plan, four data workflows, and a worked JSON-LD and TriG bundle for station MC-01 |
 | [rfcs/](rfcs/) | Opening proposals for namespaces, citations and site records |
 | [schemas/](schemas/) | SQLite table definitions, the `town.dbshare.database` record example, the Totem TriG claim template, and the UConn CLEAR and curriculum ontologies |

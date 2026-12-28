@@ -1,79 +1,45 @@
 # Cybernetic AI through Dual-Ended Graph Governance
 
-Verified Provenance, Stratified Execution, and Closed-Loop Deployment in Totem, DKR, Perceptagon, and ShurIQ. Version 6, dated December 26, 2026 (document CAI-PAPER-06). Author: Jonny Dubowsky, Sense Collective.
+Bounding Language-Model Agents Between Knowledge Graphs and Stratified Task Hierarchies. Version 7, dated December 28, 2026 (document CAI-PAPER-07, revision of CAI-PAPER-06). Author: Jonny Dubowsky, Sense Collective (jonny@sensecollective.org).
 
 ## What the paper covers
 
-A class of students stands at a local stream. They measure water clarity, temperature, dissolved oxygen, and canopy cover with field sensors, and a reviewer confirms each record on school hardware before it is published. An AI system that assists this work needs auditable memory, procedures that cannot be skipped, and a person who approves each result. The paper describes cybernetic AI as a closed loop that keeps a language model inside deterministic controls:
+Language-model agents can state unsupported facts, skip required steps, and change shared records without a trace. This paper describes dual-ended graph governance, a design pattern that bounds a generative model between knowledge graphs on the input side and a stratified task-dependency graph on the output side in a closed loop of five stages:
 
-1. **Sensing.** Perceptagon, the physical sensing and actuation hardware framework, records observations from field sensors.
-2. **Memory.** Each user's Dynamic Knowledge Repository (DKR) holds their Totem Persona data and all of their knowledge graphs outside model weights.
-3. **Bounded model output.** Schema checks and a stratified task hierarchy constrain what a model proposes.
-4. **Human review and provenance.** A reviewer approves, revises, or rejects each proposal. Totem, the software provenance layer, records the confirmed statement as a signed W3C RDF 1.1 TriG nanopublication in the user's DKR.
-5. **Distribution.** Confirmed records move to public or institutional distribution, including ATProto records.
+1. **Sensing.** Perceptagon is the sensing hardware framework: Arduino code libraries for sensor nodes, application integration on Raspberry Pi and other single-board computers, publish and subscribe transport of readings, and calibration, including remote calibration with field researchers and government agencies.
+2. **External memory.** Each user's Dynamic Knowledge Repository (DKR) holds their Totem Persona data and all of their knowledge graphs outside model weights.
+3. **Schema-checked transformation and stratified execution.** Schema checks and a Hierarchical Task Abstraction Mechanism (HTAM) constrain what a model proposes and in what order operations run.
+4. **Human review and signed provenance.** A reviewer approves, revises, or rejects each proposal. Totem records the confirmed statement as a signed W3C RDF 1.1 TriG nanopublication under capability-attenuated authority.
+5. **Release.** Confirmed records move to public or institutional distribution, including ATProto records, with an open watershed-monitoring curriculum and public stream dataset as the educational case and ShurIQ as a commercial deployment in market intelligence.
 
-Section 4 describes the general operation of the Perceptagon sensing platform and pairs each operation with established practice in open environmental sensing, volunteer monitoring, and agency calibration. A geospatial layer (Section 5) adds ARIES / k.LAB semantic ecosystem-services modeling and UConn CLEAR basin condition scores around the station observations.
+Section 4 describes Perceptagon operation and pairs each operation with established practice in open environmental sensing, volunteer monitoring, and agency calibration. Section 5 describes the geospatial layer combining ARIES / k.LAB semantic modeling and the [UConn CLEAR](https://s.uconn.edu/wshedtool) Local Watershed Assessment Tool across 4,363 Connecticut local basins and 18 Norwalk River Valley Trail access points.
 
-## Worked example and data status
+## Reading the paper
 
-The worked example is the Norwalk River Valley Trail (NRVT). The paper reports the published UConn CLEAR basin record for the local basin at each of 18 trail access points: 12 access points lie in Mitigation basins and 6 lie in Recovery basins, across 14 distinct basins. All basin values are real public CLEAR records retrieved on 2026-12-24.
-
-Until classroom readings are available, the station layer uses real published sensor data from the U.S. Geological Survey continuous water-quality monitor at trail access point 02, retrieved on 2026-12-26. Classroom readings of water clarity, temperature, dissolved oxygen, and canopy cover will replace them as the station layer when the course and workshops produce reviewed records. A separate practice file, `synthetic-creek-practice`, supports exercises and is kept apart from published readings.
-
-## Read it
-
-| Edition | Link |
+| Format | File |
 | --- | --- |
-| Full text in this repository | [thesis.md](thesis.md) |
-| Web edition of the full paper (HTML) | [cybernetic-ai-thesis.html](cybernetic-ai-thesis.html) |
-| Abstract | [abstract.md](abstract.md) |
-| Print-ready PDF (Letter size, 19 pages) | [cybernetic-ai-thesis.pdf](cybernetic-ai-thesis.pdf) |
-| Plain-language introduction, "Why a stream reading needs a map" | [why-a-stream-reading-needs-a-map.html](why-a-stream-reading-needs-a-map.html) |
-| Research poster (HTML, companion to CAI-PAPER-06) | [cybernetic-ai-poster-v6.html](cybernetic-ai-poster-v6.html) |
-| Research poster PDF (2 pages, CAI-POSTER-02) | [cybernetic-ai-research-poster.pdf](cybernetic-ai-research-poster.pdf) |
-| Interactive research poster | https://cybernetic-ai-poster.apps.grok.bot |
-| Web reading edition | https://cybernetic-ai-paper-v1.shuriq-concept-space.pages.dev/ |
-| NRVT Watershed Atlas | https://nrvt-watershed-atlas-v1.shuriq-concept-space.pages.dev/ |
+| Web reading edition | [cybernetic-ai-paper-v1.shuriq-concept-space.pages.dev](https://cybernetic-ai-paper-v1.shuriq-concept-space.pages.dev/) |
+| Print PDF (Version 7, 30 pages) | [cybernetic-ai-thesis.pdf](cybernetic-ai-thesis.pdf) |
+| Standalone HTML (Version 7) | [cybernetic-ai-thesis.html](cybernetic-ai-thesis.html) |
+| Full Markdown source (Version 7) | [thesis.md](thesis.md) |
+| Abstract (Version 7) | [abstract.md](abstract.md) |
+| Plain-language introduction | [why-a-stream-reading-needs-a-map.html](why-a-stream-reading-needs-a-map.html) |
+| Interactive research poster | [cybernetic-ai-poster.apps.grok.bot](https://cybernetic-ai-poster.apps.grok.bot) |
+| Research poster PDF (2 pages) | [cybernetic-ai-research-poster.pdf](cybernetic-ai-research-poster.pdf) |
+| Downloadable bundle (Version 7) | [cybernetic-ai-paper-v7.zip](cybernetic-ai-paper-v7.zip) |
+| Source repository (GitHub) | [github.com/jonnydubowsky/creek-stream-science](https://github.com/jonnydubowsky/creek-stream-science) |
 
-## Contents
+## Files in this folder
 
-| File | Contents |
+| File | Description |
 | --- | --- |
-| `thesis.md` | Full paper: introduction, background, five-stage architecture, Perceptagon sensing platform, geospatial layer with the NRVT worked example, implementation evidence, limitations and data status, open research agenda, references |
-| `cybernetic-ai-thesis.html` | The full paper as a self-contained web page, with figures, tables, and equations |
-| `abstract.md` | Abstract and keywords |
-| `cybernetic-ai-thesis.pdf` | The full paper, typeset for print (19 pages) |
-| `why-a-stream-reading-needs-a-map.html` | Plain-language introduction to stream readings and basin condition, for first-time readers |
-| `cybernetic-ai-poster-v6.html` | The research poster as a self-contained HTML page |
-| `cybernetic-ai-research-poster.pdf` | The 2-page research poster (CAI-POSTER-02): the summary plate and the closed-loop plate |
-| `figures/` | Figures as SVG, PNG, and JPEG: task hierarchy, closed loop, orbit to the stream bed, Perceptagon hardware, Perceptagon feedback loop, ground truth stack, canopy cutaway, statewide CLEAR basins, basin condition, NRVT CCI profile |
-| `CITATION.cff` | Citation metadata in Citation File Format |
-| `citation.bib` | BibTeX entry |
-
-## Evidence in this repository
-
-| Paper section | Related files |
-| --- | --- |
-| Section 3.4 and Section 6: signed provenance | [`schemas/totem-claim-template.trig`](../schemas/totem-claim-template.trig) |
-| Section 3.5: ATProto and nanopublication bridge | [`rfcs/002-atproto-nanopub-citations.md`](../rfcs/002-atproto-nanopub-citations.md) |
-| Section 6: curriculum grounding | [`curriculum/lesson-plan.md`](../curriculum/lesson-plan.md), [`curriculum/workflows.md`](../curriculum/workflows.md) |
-| Section 5: UConn CLEAR ontology bridge and basin records | [`schemas/uconn-clear-totem-ontology.ttl`](../schemas/uconn-clear-totem-ontology.ttl), [`examples/creek-clear-classroom.db`](../examples/creek-clear-classroom.db), [`companions/aries-gis-companion/`](../companions/aries-gis-companion/) |
-| Dataset verification | [`examples/verify-pds-blobs.sh`](../examples/verify-pds-blobs.sh) |
-
-## Discuss
-
-Critique, citations, and open questions go in the paper thread in [GitHub Discussions](https://github.com/jonnydubowsky/creek-stream-science/discussions). [DISCUSSIONS.md](../DISCUSSIONS.md), Thread 3, lists starter questions. Errors and missing citations can also be reported with the [Paper comment](../.github/ISSUE_TEMPLATE/paper-comment.md) issue template.
-
-## Acknowledgments
-
-Contributions by David Muller of Sense Collective.
-
-Discover AI is a source that helped bring these ideas together. Part 1 of its series, "AI Dual Manifold Cognitive Architecture (Experts only)" (https://www.youtube.com/watch?v=8GGuKOrooJA, 27 November 2025), covers MirrorMind and PersonaAgent with GraphRAG. The members-only Part 2 covers EarthAgent, HTAM, and the Cybernetic AI synthesis.
-
-## Cite
-
-See [CITATION.cff](CITATION.cff) or [citation.bib](citation.bib).
-
-## License
-
-The repository code is MIT licensed. See [LICENSE](../LICENSE).
+| `thesis.md` | Full Version 7 paper text (`CAI-PAPER-07`, December 28, 2026) |
+| `abstract.md` | Version 7 abstract and keywords |
+| `cybernetic-ai-thesis.pdf` | Print-ready PDF (30 pages) |
+| `cybernetic-ai-thesis.html` | HTML print/web edition with equations and 10 figures |
+| `why-a-stream-reading-needs-a-map.html` | Plain-language watershed introduction |
+| `cybernetic-ai-poster-v6.html` | Self-contained HTML research poster |
+| `cybernetic-ai-research-poster.pdf` | 2-page printable research poster PDF |
+| `figures/` | Figures 1 to 10 (4 SVGs, 4 cropped diagrams, 2 Perceptagon figures) |
+| `CITATION.cff` | Citation File Format metadata (Version 7) |
+| `citation.bib` | BibTeX entry (`CAI-PAPER-07`) |

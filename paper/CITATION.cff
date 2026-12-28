@@ -1,24 +1,26 @@
 cff-version: 1.2.0
-message: "If this synthesis is used, cite it as below."
-title: "Cybernetic AI through Dual-Ended Graph Governance: Verified Provenance, Stratified Execution, and Closed-Loop Deployment in Totem, DKR, Perceptagon, and ShurIQ"
+message: "If this paper is used, cite it as below."
+title: "Cybernetic AI through Dual-Ended Graph Governance: Bounding Language-Model Agents Between Knowledge Graphs and Stratified Task Hierarchies"
 type: report
 authors:
   - family-names: Dubowsky
     given-names: Jonny
     affiliation: "Sense Collective"
-abstract: "A research synthesis of dual-ended graph governance for cybernetic AI across Perceptagon sensing, the Dynamic Knowledge Repository, Totem signed provenance, an open watershed-monitoring curriculum and public stream dataset, and ShurIQ, with ARIES / k.LAB and UConn CLEAR basin records for the Norwalk River Valley Trail. Version 6, document CAI-PAPER-06."
+    email: "jonny@sensecollective.org"
+abstract: "Dual-ended graph governance bounds a generative language model between knowledge graphs on the input side and a stratified task-dependency graph on the output side in a five-stage closed loop spanning Perceptagon sensing, the Dynamic Knowledge Repository, Totem signed provenance, an open watershed-monitoring curriculum with a public stream dataset, and ShurIQ, with ARIES / k.LAB and UConn CLEAR basin records for the Norwalk River Valley Trail. Version 7, document CAI-PAPER-07."
 keywords:
   - cybernetic AI
   - dual-ended graph governance
   - knowledge graphs
+  - retrieval-augmented generation
   - append-only signed provenance
   - nanopublications
   - hierarchical task abstraction
   - second-order cybernetics
-  - geospatial intelligence
+  - citizen science
   - watershed condition assessment
-date-released: 2026-12-26
-version: "6"
+date-released: 2026-12-28
+version: "7"
 url: "https://cybernetic-ai-paper-v1.shuriq-concept-space.pages.dev/"
 repository-code: "https://github.com/jonnydubowsky/creek-stream-science"
-notes: "Contributions by David Muller of Sense Collective."
+notes: "Revision of CAI-PAPER-06. Contributions by David Muller of Sense Collective."
