@@ -8,7 +8,7 @@ Field Test is a portable research skill for people and agents. It takes an outsi
 |---|---|
 | [SKILL.md](SKILL.md) | The Field Test skill, with YAML frontmatter, inputs, the protocol, and guardrails |
 | [curriculum/research-methods-unit/research-methods-class-unit.md](../../curriculum/research-methods-unit/research-methods-class-unit.md) | Teacher and student guide for the class unit on effective research prompts, methods, skills, and practices |
-| [curriculum/research-methods-unit/aries-gis-c06-walkthrough.md](../../curriculum/research-methods-unit/aries-gis-c06-walkthrough.md) | Worked example based on [section 06 of the GIS companion field test](https://aries-gis-companion-v1.shuriq-concept-space.pages.dev/#c06) |
+| [curriculum/research-methods-unit/aries-gis-c06-walkthrough.md](../../curriculum/research-methods-unit/aries-gis-c06-walkthrough.md) | Worked example based on [section 06 of the GIS companion field test](https://aries-gis-companion.watershed-collection.pages.dev/#c06) |
 | [LICENSE](../../LICENSE) | MIT license for the repository |
 
 Repository: [jonnydubowsky/creek-stream-science](https://github.com/jonnydubowsky/creek-stream-science). Class unit page: [Effective research prompts, methods, skills, and practices](https://field-test-class-unit.pages.dev/).
@@ -117,7 +117,7 @@ Then share a link and ask the agent to field test it.
 
 ## Class unit
 
-The class unit teaches research prompts, methods, skills, and practices. It uses [section 06 of the GIS companion field test](https://aries-gis-companion-v1.shuriq-concept-space.pages.dev/#c06), "Synthetic watershed run," as the worked example. That section reports one run of a clean-room GIS companion on a synthetic riparian watershed: 30 cells flagged as proposed canopy loss, 11 cells held for cloud or shadow, reviewer decisions on 3 patches, sediment retention estimates with uncertainty ranges, and 4 of 4 scale alignment checks passed. The unit maps each part of the page onto the Field Test protocol and ends with a lab assignment, a prompt checklist, and a verification rubric.
+The class unit teaches research prompts, methods, skills, and practices. It uses [section 06 of the GIS companion field test](https://aries-gis-companion.watershed-collection.pages.dev/#c06), "Synthetic watershed run," as the worked example. That section reports one run of a clean-room GIS companion on a synthetic riparian watershed: 30 cells flagged as proposed canopy loss, 11 cells held for cloud or shadow, reviewer decisions on 3 patches, sediment retention estimates with uncertainty ranges, and 4 of 4 scale alignment checks passed. The unit maps each part of the page onto the Field Test protocol and ends with a lab assignment, a prompt checklist, and a verification rubric.
 
 ## License
 

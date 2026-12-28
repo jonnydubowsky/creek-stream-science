@@ -2,7 +2,7 @@
 
 A class unit that uses section 06 of the GIS companion field test as its worked example and introduces the Field Test skill.
 
-- Worked example: [Section 06, Synthetic watershed run](https://aries-gis-companion-v1.shuriq-concept-space.pages.dev/#c06)
+- Worked example: [Section 06, Synthetic watershed run](https://aries-gis-companion.watershed-collection.pages.dev/#c06)
 - Skill file: [`skills/field-test/SKILL.md`](../../skills/field-test/SKILL.md)
 - Walkthrough: [`aries-gis-c06-walkthrough.md`](aries-gis-c06-walkthrough.md)
 

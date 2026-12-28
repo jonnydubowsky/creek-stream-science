@@ -1,7 +1,7 @@
 # Worked example: section 06 of the GIS companion field test
 
-Source page: [Ecosystem Services and GIS Companion, Deforestation Scanner Field Test](https://aries-gis-companion-v1.shuriq-concept-space.pages.dev/)
-Section: [Section 06, Synthetic watershed run](https://aries-gis-companion-v1.shuriq-concept-space.pages.dev/#c06)
+Source page: [Ecosystem Services and GIS Companion, Deforestation Scanner Field Test](https://aries-gis-companion.watershed-collection.pages.dev/)
+Section: [Section 06, Synthetic watershed run](https://aries-gis-companion.watershed-collection.pages.dev/#c06)
 
 ## What section 06 reports
 
