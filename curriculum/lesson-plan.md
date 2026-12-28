@@ -1,14 +1,14 @@
-# Creek Stream Science Lesson Plan: UConn CLEAR Watershed Data in the Ontology Design
+# Watershed-Monitoring Lesson Plan: UConn CLEAR Watershed Data in the Ontology Design
 
-Version 1, December 24, 2026. Local curriculum package. Classroom readings cited here come from the synthetic Creek datasets; UConn CLEAR basin values are real records from the public CLEAR basin layer.
+Updated December 28, 2026. Worked water-quality readings come from public Norwalk River records collected by Save the Sound (Water Quality Portal, published in https://dbshare.town/@jonnydubowsky.bsky.social/norwalk-river-valley-trail). [UConn CLEAR](https://s.uconn.edu/wshedtool) basin values are real records from the public Local Watershed Assessment Tool. Classroom fieldwork has not launched yet; review steps and counterfactual scenarios illustrate the workflow students will follow. Web edition: [watershed-lesson-plan.pages.dev](https://watershed-lesson-plan.pages.dev/).
 
 ## Where the lesson starts
 
-In watershed-monitoring fieldwork, students log water clarity, temperature, dissolved oxygen and canopy cover at stations along a local stream, then check the records on school hardware. Creek is the open watershed curriculum and public dataset for that monitoring loop. Perceptagon is the sensor hardware framework that produces the readings. Totem is the separate provenance and knowledge layer: it records what each statement claims and who confirmed it inside a student's Dynamic Knowledge Repository (DKR), which holds their Totem Persona data and knowledge graphs.
+In watershed-monitoring fieldwork, students log water clarity, temperature, dissolved oxygen and canopy cover at stations along a local stream, then check the records on school hardware. The open watershed-monitoring curriculum and public stream dataset support that monitoring loop. Perceptagon is the sensor hardware framework that produces the readings. Totem is the separate provenance and knowledge layer: it records what each statement claims and who confirmed it inside a student's Dynamic Knowledge Repository (DKR), which holds their Totem Persona data and knowledge graphs.
 
-This plan adds one more source to that loop: UConn CLEAR's Local Watershed Assessment Tool (http://s.uconn.edu/wshedtool). CLEAR scores 4,363 Connecticut local basins from 1 m NOAA C-CAP land cover (2016 imagery). Each basin is split into the upland watershed and the 100-foot riparian zone, and each zone's land cover is simplified to Natural, Impervious and Ag-like. The upland gives the Watershed Condition Index (WCI), the buffer gives the Buffer Condition Index (BCI), and the two combine into the weighted Combined Condition Index (CCI). CCI sets a Recovery Category: Conservation at CCI 0.75 or higher, Recovery from 0.43 to below 0.75, Mitigation below 0.43. The Nitrogen Enrichment Factor (EF) compares expected nitrogen load with a fully natural baseline, where 1 means natural. CLEAR calibrated CCI against CT DEEP's Macroinvertebrate Multi-metric Index (MMI), 160 samples from 144 sites.
+This plan adds one more source to that loop: [UConn CLEAR's Local Watershed Assessment Tool](https://s.uconn.edu/wshedtool). CLEAR scores 4,363 Connecticut local basins from 1 m NOAA C-CAP land cover (2016 imagery). Each basin is split into the upland watershed and the 100-foot riparian zone, and each zone's land cover is simplified to Natural, Impervious and Ag-like. The upland gives the Watershed Condition Index (WCI), the buffer gives the Buffer Condition Index (BCI), and the two combine into the weighted Combined Condition Index (CCI). CCI sets a Recovery Category: Conservation at CCI 0.75 or higher, Recovery from 0.43 to below 0.75, Mitigation below 0.43. The Nitrogen Enrichment Factor (EF) compares expected nitrogen load with a fully natural baseline, where 1 means natural. CLEAR calibrated CCI against CT DEEP's Macroinvertebrate Multi-metric Index (MMI), 160 samples from 144 sites.
 
-The ontology design that joins these sources is `data/uconn-clear-totem-ontology.ttl` (202 triples, GeoSPARQL, SOSA/SSN, PROV-O, nanopublications, ARIES source and sink roles). Local terms use the prefix `cw:`.
+The ontology design that joins these sources is `schemas/uconn-clear-totem-ontology.ttl` (202 triples, GeoSPARQL, SOSA/SSN, PROV-O, nanopublications, ARIES source and sink roles). Local terms use the prefix `cw:`. Design notes are in `schemas/uconn-clear-totem-ontology.md`.
 
 ## Four-stage spine
 
@@ -25,7 +25,7 @@ Suggested length: four units of two class periods each (about 90 minutes per per
 
 ## The worked station
 
-The synthetic station `MC-01` ("Norwalk River, lower reach") in the published `creek-reviewed` dataset sits at approximate coordinates 41.1176, -73.4079. A point-in-polygon test on the CLEAR basin polygons places it inside local basin `7300-00-3-R8`, about 0.16 km from the basin boundary. That join is recorded in `creek-clear-classroom.db` (`stations.basin_uid`).
+The worked station is Save the Sound station `STS-NWH-I-01` ("Norwalk Harbor, CT") in the public `norwalk-river-valley-trail` dataset (https://dbshare.town/@jonnydubowsky.bsky.social/norwalk-river-valley-trail), at coordinates 41.11738, -73.41105. A point-in-polygon check against the [UConn CLEAR](https://s.uconn.edu/wshedtool) basin polygons places `STS-NWH-I-01` inside local basin `7300-00-3-R8`, about 0.065 km (65 m) from the basin boundary. That join is recorded in `examples/creek-clear-classroom.db` (`stations.basin_uid`).
 
 | Field | 7300-00-3-R8 |
 |---|---|
@@ -66,11 +66,11 @@ Town layer (CLEAR `basinCCI_byTown`): the town of Norwalk has 42 basins, 41 of t
 
 **Ontology terms:** `geo:Feature`, `geo:Geometry`, `geo:sfWithin`, `cw:MajorBasin`, `cw:RegionalBasin`, `cw:SubregionalBasin`, `cw:LocalBasin`, `cw:UplandWatershed`, `cw:RiparianZone100ft`, `cw:Municipality`, `cw:areaAcre`.
 
-**Data:** CLEAR fields `basin_uid`, `major`, `regional`, `subregion`, `a_ws`, `a_wci`, `a_bci`, `a_wbd`; basin polygons in `data/basins_geom.geojson`; station coordinates from `creek-reviewed`.
+**Data:** CLEAR fields `basin_uid`, `major`, `regional`, `subregion`, `a_ws`, `a_wci`, `a_bci`, `a_wbd`; public station coordinates from Save the Sound station `STS-NWH-I-01` in `norwalk-river-valley-trail`.
 
 **Activities**
 1. Read the CLEAR Story Map idea: land cover, and especially the streamside corridor, drives water quality.
-2. Find the station's basin with a point-in-polygon check (worked result: `MC-01` in `7300-00-3-R8`).
+2. Find the station's basin with a point-in-polygon check (worked result: `STS-NWH-I-01` in `7300-00-3-R8`).
 3. Build the chain: `7300-00-3-R8` `geo:sfWithin` Norwalk River `geo:sfWithin` Norwalk `geo:sfWithin` Southwest Coast.
 4. Check the area rule `a_ws = a_wci + a_bci + a_wbd` for three basins (for `7300-00-3-R8`: 1,264.39 + 57.10 + 38.12 = 1,359.61).
 5. Compare one Norwalk River basin, one Silvermine River basin and one Connecticut River basin by zone areas.
@@ -106,16 +106,16 @@ Town layer (CLEAR `basinCCI_byTown`): the town of Norwalk has 42 basins, 41 of t
 - CCI combines WCI and BCI. The combination rule is unpublished; the inferred piecewise rule matches stored CCI within 0.01 for 97.4% of basins.
 - Recovery Category: Conservation at CCI 0.75 or higher, Recovery from 0.43, Mitigation below 0.43.
 
-**Data:** CLEAR baseline for `7300-00-3-R8` and the comparison basins; `creek-reviewed` readings WS-001 to WS-008 at `MC-01` (turbidity, conductivity, water temperature; 6 confirmed, 2 rejected); dissolved oxygen from the synthetic practice dataset (7.8 to 8.9 mg/L). Canopy cover is logged by the class in the field; the synthetic datasets carry no canopy value, so canopy enters as a field record the class collects.
+**Data:** [UConn CLEAR](https://s.uconn.edu/wshedtool) baseline for `7300-00-3-R8` and the comparison basins; 8 paired surface (0.5 m) public readings at Save the Sound station `STS-NWH-I-01` from 2023-09-15 to 2024-10-11 (turbidity 1.45 to 4.93 NTU, water temperature 13.20 to 26.96 deg C, dissolved oxygen 4.24 to 9.09 mg/L, published in `norwalk-river-valley-trail`). Canopy cover is absent from the public Water Quality Portal records and is a field measurement students will take.
 
 **Activities**
 1. Pull the CLEAR baseline for the station's basin and record it as SOSA observations on the upland, the riparian zone and the basin.
 2. Recompute WCI and BCI for `7300-00-3-R8` and `4000-42`; compare with stored values (within 0.005).
 3. Log field readings with the Perceptagon sensors, with units and method.
-4. Apply the review decisions: WS-003 rejected (probe not fully submerged) and WS-006 rejected (sensor fouled by leaf debris). Confirmed turbidity ranges from 3.1 to 4.2 NTU.
+4. Walk through the Totem review workflow the class will use on student-collected Perceptagon readings, keeping rejected faults in the audit log and out of summaries. In the worked public Save the Sound series at `STS-NWH-I-01` (2023-09-15 to 2024-10-11), surface turbidity ranges from 1.45 to 4.93 NTU.
 5. Compare confirmed readings with the baseline and write a discrepancy flag (Workflow 2).
 
-**Worked discrepancy flag:** DF-01 for `7300-00-3-R8` is `consistent_with_baseline`: confirmed dry-weather turbidity stayed between 3.1 and 4.2 NTU in a basin whose 2016 land cover gives CCI 0.05. A low dry-weather turbidity value leaves the land-cover category in place, because CCI was calibrated to macroinvertebrate condition. Storm-event readings and canopy observations are the checks that can show change since 2016.
+**Instructional discrepancy flag example:** DF-01 for `7300-00-3-R8` illustrates a proposed `consistent_with_baseline` flag. Save the Sound surface turbidity at `STS-NWH-I-01` ranged from 1.45 to 4.93 NTU across 8 sampling dates (2023-09-15 to 2024-10-11) in a basin whose 2016 [UConn CLEAR](https://s.uconn.edu/wshedtool) land cover gives CCI 0.05. Low dry-weather turbidity leaves the land-cover category in place, because CCI was calibrated to macroinvertebrate condition. Storm-event readings and field canopy measurements that students collect will test for change since 2016.
 
 **Deliverable:** a joined station record (CLEAR baseline beside confirmed readings) and one discrepancy flag with evidence.
 
@@ -193,8 +193,8 @@ Town layer (CLEAR `basinCCI_byTown`): the town of Norwalk has 42 basins, 41 of t
 - Mitigation (below 0.43): likely significantly impaired; emphasize restoration in the riparian zone and projects such as those that increase urban tree canopy.
 
 **Activities**
-1. Assemble the classroom bundle: `sample-classroom-bundle.jsonld` and its TriG form, which join `MC-01` to `7300-00-3-R8`, carry 24 classroom observations, four scenario runs, flag DF-01, brief SB-01 and the confirmation nanopublication.
-2. Record the reviewer confirmation as a nanopublication: 6 readings confirmed, 2 rejected.
+1. Assemble the bundle: `curriculum/sample-classroom-bundle.jsonld` and `curriculum/sample-classroom-bundle.trig`, which join `STS-NWH-I-01` to `7300-00-3-R8`, carry 24 public Save the Sound observations (8 dates across turbidity, water temperature and dissolved oxygen), four modeled scenario runs, instructional proposed flag DF-01, proposed brief SB-01 and an unsigned proposed nanopublication.
+2. Walk through how a reviewing scientist will record confirmations and rejections as a signed Totem nanopublication once students collect classroom readings.
 3. Write the strategy brief for the station's basin (SB-01, Mitigation) and compare it with SB-02 (7300-02, Recovery) and SB-03 (4000-44, Conservation).
 4. Prepare the sanitized SQLite export for ATProto and dbshare.town (Workflow 4). Publishing needs a separate go-ahead.
 
@@ -206,29 +206,31 @@ Town layer (CLEAR `basinCCI_byTown`): the town of Norwalk has 42 basins, 41 of t
 |---|---|---|---|
 | Bundle validity | JSON-LD and TriG parse; every basin, station and observation IRI resolves | Parses with minor link gaps | Does not parse |
 | Proposed vs confirmed | Proposed flags and briefs kept separate from the confirmation | Mostly separated | Mixed |
-| Privacy | Roles only, approximate coordinates, synthetic label kept | One privacy item missed | Personal names or exact coordinates |
+| Privacy | Roles only, approximate coordinates, data-status label kept | One privacy item missed | Personal names or exact coordinates |
 | Strategy brief | Category, CLEAR strategy text, scenario evidence and audience stated | Three of four stated | Fewer than three |
 
 ---
 
-## Links to existing Creek materials
+## Links to existing watershed-monitoring materials
 
 | Existing material | Where it fits |
 |---|---|
-| Stream Science Lab, Lab 02 four-stage field pipeline | Unit 2 intake and review |
-| Stream Science Lab, Lab 03 reach forecaster with bank buffers | Unit 3 buffer discussion |
-| Stream Science Lab, Lab 06 publishing sandbox | Unit 4 bundle and dry-run publishing |
+| [Live lesson plan](https://watershed-lesson-plan.pages.dev/) | Web edition of this plan |
+| [Stream Science Lab](https://stream-science-lab.pages.dev/), Lab 02 four-stage field pipeline | Unit 2 intake and review |
+| [Stream Science Lab](https://stream-science-lab.pages.dev/), Lab 03 reach forecaster with bank buffers | Unit 3 buffer discussion |
+| [Stream Science Lab](https://stream-science-lab.pages.dev/), Lab 06 publishing sandbox | Unit 4 bundle and dry-run publishing |
 | `creek-stream-science` schemas and RFC 003 (site records, coordinate privacy) | Workflows 1 and 4 |
-| GIS companion (`aries-gis-app-v1`, `aries-gis-demo-v1`) | Units 1 to 3 basin inspection and scenarios |
+| GIS companion ([ARIES GIS inspector](https://aries-gis-inspector.pages.dev/), [GIS tile viewer](https://gis-tile-viewer.pages.dev/)) | Units 1 to 3 basin inspection and scenarios |
 | Cybernetic AI Portfolio Builder, Modules 2 and 3 | Unit 2 telemetry intake, Unit 4 provenance |
+| [Cybernetic AI research paper](https://cybernetic-ai-paper.pages.dev/) | Closed-loop sensing, review and provenance |
 
-## Files in this package
+## Files in this repository
 
 | File | Contents |
 |---|---|
-| `lesson-plan.md` | This plan |
-| `workflows.md` | Four operational workflows |
-| `sample-classroom-bundle.jsonld`, `sample-classroom-bundle.trig` | Worked bundle for MC-01 and basin 7300-00-3-R8 |
-| `creek-clear-classroom.db`, `schemas/creek-clear-classroom.sql` | Joined SQLite dataset and schema |
-| `build_bundle.py` | Rebuilds the database and bundles from `data/` |
-| `data/` | Copies of the CLEAR basin records, polygons, ontology files and synthetic Creek databases |
+| `curriculum/lesson-plan.md` | This plan |
+| `curriculum/workflows.md` | Four operational workflows |
+| `curriculum/sample-classroom-bundle.jsonld`, `curriculum/sample-classroom-bundle.trig` | Worked bundle for Save the Sound station STS-NWH-I-01 and UConn CLEAR basin 7300-00-3-R8 |
+| `examples/creek-clear-classroom.db`, `schemas/creek-clear-classroom.sql` | Joined SQLite dataset and schema |
+| `schemas/uconn-clear-totem-ontology.ttl` | Machine-readable ontology |
+| `schemas/uconn-clear-totem-ontology.md` | Schema and ontology design notes |

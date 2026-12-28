@@ -1,7 +1,7 @@
--- Creek watershed dataset joined to UConn CLEAR local basins through the
+-- Watershed dataset joined to UConn CLEAR local basins through the
 -- GeoSPARQL / SOSA / PROV-O / ARIES / Totem DKR ontology design.
 -- CLEAR values are real records from the public CLEAR basin layer (1 m, 100 ft), retrieved 2026-12-24.
--- Classroom readings come from the synthetic creek-reviewed dataset.
+-- Worked public stream readings come from Save the Sound station STS-NWH-I-01 in norwalk-river-valley-trail (Water Quality Portal).
 
 CREATE TABLE clear_basins (
   basin_uid TEXT PRIMARY KEY,          -- CLEAR local basin ID, cw:LocalBasin
@@ -31,7 +31,7 @@ CREATE TABLE clear_towns (
   p_conservation REAL, p_recovery REAL, p_mitigation REAL
 );
 
--- Stations keep the creek-reviewed columns and add the CLEAR basin join.
+-- Stations hold public Water Quality Portal coordinates and the verified UConn CLEAR basin join.
 CREATE TABLE stations (
   station_id TEXT PRIMARY KEY,
   station_label TEXT NOT NULL,
@@ -46,7 +46,7 @@ CREATE TABLE stations (
 -- Long-format classroom observations (SOSA). One row per reading per property.
 CREATE TABLE classroom_observations (
   observation_id TEXT PRIMARY KEY,
-  source_reading_id TEXT,              -- field_readings.reading_id in creek-reviewed
+  source_reading_id TEXT,              -- activity_id in wqp_water_quality (norwalk-river-valley-trail)
   station_id TEXT NOT NULL REFERENCES stations(station_id),
   observed_at TEXT NOT NULL,           -- ISO 8601
   observed_property TEXT NOT NULL CHECK (observed_property IN

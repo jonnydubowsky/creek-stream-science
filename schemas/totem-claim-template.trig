@@ -1,6 +1,6 @@
 # Totem claim template (W3C RDF 1.1 TriG)
 #
-# Creek is a classroom stream-science project: students measure water at local
+# Watershed-monitoring template: students measure water at local
 # river stations and a reviewing scientist confirms or rejects each reading.
 # Totem is the provenance and knowledge layer that records what each statement
 # claims and who confirmed it, inside a user's Dynamic Knowledge Repository.

@@ -1,10 +1,10 @@
-# ARIES-inspired geospatial companion for Creek
+# ARIES-inspired geospatial companion for watershed monitoring
 
 The ARIES-inspired geospatial companion turns two summers of creek imagery into a map of canopy change along the banks, sorts that change by whether it falls inside or outside the streamside buffer, and records every result as a claim that a reviewer can confirm or hold. The code lives in [`companions/aries-gis-companion/`](../companions/aries-gis-companion/). It uses only the Python standard library.
 
 ## Context
 
-Creek is a classroom stream-science project. Students visit stations along a local river and measure turbidity (how cloudy the water is), conductivity and water temperature. Classroom lessons then include the trees that line the banks, because canopy cover affects shade, soil stability and the sediment that reaches the water.
+In this watershed-monitoring curriculum, students visit stations along a local river and measure turbidity (how cloudy the water is), conductivity and water temperature. Classroom lessons then include the trees that line the banks, because canopy cover affects shade, soil stability and the sediment that reaches the water.
 
 - **Totem** is the software provenance and knowledge layer. It records what each statement claims and who confirmed it, inside a user's Dynamic Knowledge Repository (DKR), which holds their Totem Persona data and all their knowledge graphs.
 - **Perceptagon** is the separate hardware framework: the physical field sensors and monitoring stations.
@@ -19,7 +19,7 @@ In the United States, canopy loss is mostly steady suburban, urban and streamsid
 
 For a creek, where the trees were lost decides how much the loss affects the water. [EPA EnviroAtlas](https://enviroatlas.epa.gov/enviroatlas/DataFactSheets/pdf/ESN/Percenttreecanopyinstreambuffers.pdf) reports that forested riparian buffers trap 60% to 90% of sediment and remove 61% to 78% of groundwater nitrate, and that they shade the stream. The same fact sheet says narrow buffers of 5 m to 15 m keep banks stable and give some shade, yet do too little to reduce sediment and nutrients.
 
-In Connecticut, [UConn CLEAR’s 2025 analysis for the state’s Riparian Buffers Working Group](https://www.cga.ct.gov/ENV/tfs/20250624_Vegetated%20Riparian%20Buffers%20Working%20Group/Riparian%20Buffer%20Resources/UConn%20CLEAR%20Data%20and%20Tools%20for%20Riparian%20Working%20Group%20Presentation.pdf) measured a loss of 14,422 acres (2.4%) of forest inside the state’s 300-foot riparian zones between 1985 and 2023. CLEAR’s [Local Watershed Assessment Tool](https://clear.uconn.edu/clearscapes-tools-technology/) uses 1 m land cover and compares land cover in the streamside corridor with land cover in the upland of each basin. Coarser 30 m satellite pixels blur narrow streamside clearings, which is one reason the tool separates the two zones.
+In Connecticut, [UConn CLEAR’s 2025 analysis for the state’s Riparian Buffers Working Group](https://www.cga.ct.gov/ENV/tfs/20250624_Vegetated%20Riparian%20Buffers%20Working%20Group/Riparian%20Buffer%20Resources/UConn%20CLEAR%20Data%20and%20Tools%20for%20Riparian%20Working%20Group%20Presentation.pdf) measured a loss of 14,422 acres (2.4%) of forest inside the state’s 300-foot riparian zones between 1985 and 2023. CLEAR's [Local Watershed Assessment Tool](https://s.uconn.edu/wshedtool) uses 1 m land cover and compares land cover in the streamside corridor with land cover in the upland of each basin. Coarser 30 m satellite pixels blur narrow streamside clearings, which is one reason the tool separates the two zones.
 
 The synthetic creek in this companion has three sub-basins, and each one holds a different kind of canopy loss:
 

@@ -1,22 +1,22 @@
-# Creek Stream Science
+# Watershed stream science
 
-In watershed-monitoring fieldwork, students log water clarity, temperature, dissolved oxygen and canopy cover at stations along local streams with Perceptagon sensors, then check the records on school hardware. Creek is the open watershed curriculum and public dataset for that monitoring loop.
+In watershed-monitoring fieldwork, students log water clarity, temperature, dissolved oxygen and canopy cover at stations along local streams with Perceptagon sensors, then check the records on school hardware. This repository holds the open watershed-monitoring curriculum, schemas, proposals (RFCs), verification scripts and the Cybernetic AI research paper behind that monitoring loop.
 
 Two project names appear throughout this repository:
 
 - **Perceptagon** is the hardware framework: the physical field sensors and monitoring stations.
 - **Totem** is the software provenance and knowledge layer. It records what each statement claims and who confirmed it, inside a user's Dynamic Knowledge Repository (DKR), which holds their Totem Persona data and all their knowledge graphs.
 
-This repository is the public home for the schemas, proposals (RFCs), curriculum files, verification scripts and the Cybernetic AI research paper behind that loop. Classes can share reviewed creek data as SQLite files on ATProto (the protocol behind Bluesky), list them on [dbshare.town](https://dbshare.town), open them in Datasette Lite, and cite them from signed Nanopublications (small signed claims with provenance). [GitHub Discussions](https://github.com/jonnydubowsky/creek-stream-science/discussions) is the place for longer questions, replications and critiques.
+Classes can share reviewed stream data as SQLite files on ATProto (the protocol behind Bluesky), list them on [dbshare.town](https://dbshare.town), open them in Datasette Lite, and cite them from signed Nanopublications (small signed claims with provenance). [GitHub Discussions](https://github.com/jonnydubowsky/creek-stream-science/discussions) is the place for longer questions, replications and critiques. Classroom fieldwork has not launched in schools yet.
 
 ## Start here
 
 | If you want to... | Open first | Then |
 | --- | --- | --- |
-| 1. Explore the live data in 30 seconds | [Norwalk River Valley Trail database on dbshare.town](https://dbshare.town/@jonnydubowsky.bsky.social/norwalk-river-valley-trail) (real public data) | [Datasette Lite view of the same file](https://lite.datasette.io/?url=https%3A%2F%2Fconocybe.us-west.host.bsky.network%2Fxrpc%2Fcom.atproto.sync.getBlob%3Fdid%3Ddid%3Aplc%3A2mlywtegte2pnyhk6bz4j643%26cid%3Dbafkreihlozidi2t6aiq7odosyswklrkf74rreb4zyt4cc3ze627v2mxorq&name=%2Fnorwalk-river-valley-trail.db), [NRVT watershed atlas](https://nrvt-watershed-atlas-v1.shuriq-concept-space.pages.dev/) |
-| 2. Try the curriculum and lab | [Four-unit Creek lesson plan](curriculum/lesson-plan.md) | [Stream Science Lab](https://stream-science-lab-v1.shuriq-concept-space.pages.dev/), [lesson plan web edition](https://creek-lesson-plan-v1.shuriq-concept-space.pages.dev/), [ARIES geospatial companion](companions/aries-gis-companion/) |
-| 3. Read the research paper and interactive poster | [paper/thesis.md](paper/thesis.md) | [Web reading edition](https://cybernetic-ai-paper-v1.shuriq-concept-space.pages.dev/), [interactive poster](https://cybernetic-ai-poster.apps.grok.bot), [poster PDF](paper/cybernetic-ai-research-poster.pdf), [print PDF](paper/cybernetic-ai-thesis.pdf) |
-| 4. Dig into the architecture and tools | [Totem and Perceptagon introduction](https://totem-perceptagon-intro-v1.shuriq-concept-space.pages.dev/) | [RFC 002: citing ATProto records](rfcs/002-atproto-nanopub-citations.md), [SQLite extensions demo](https://sqlite-ecosystem-creek-v1.shuriq-concept-space.pages.dev/), [open-weights models for schools](https://school-open-weights-v1.shuriq-concept-space.pages.dev/) |
+| 1. Explore the live data in 30 seconds | [Norwalk River Valley Trail database on dbshare.town](https://dbshare.town/@jonnydubowsky.bsky.social/norwalk-river-valley-trail) (real public measurements) | [Datasette Lite view of the same file](https://lite.datasette.io/?url=https%3A%2F%2Fconocybe.us-west.host.bsky.network%2Fxrpc%2Fcom.atproto.sync.getBlob%3Fdid%3Ddid%3Aplc%3A2mlywtegte2pnyhk6bz4j643%26cid%3Dbafkreihlozidi2t6aiq7odosyswklrkf74rreb4zyt4cc3ze627v2mxorq&name=%2Fnorwalk-river-valley-trail.db), [NRVT watershed atlas](https://nrvt-watershed-atlas.pages.dev/) |
+| 2. Try the curriculum and lab | [Four-unit watershed lesson plan](curriculum/lesson-plan.md) | [Stream Science Lab](https://stream-science-lab.pages.dev/), [lesson plan web edition](https://watershed-lesson-plan.pages.dev/), [ARIES geospatial companion](companions/aries-gis-companion/) |
+| 3. Read the research paper and interactive poster | [paper/thesis.md](paper/thesis.md) | [Web reading edition](https://cybernetic-ai-paper.pages.dev/), [interactive poster](https://cybernetic-ai-poster.apps.grok.bot), [poster PDF](paper/cybernetic-ai-research-poster.pdf), [print PDF](paper/cybernetic-ai-thesis.pdf) |
+| 4. Dig into the architecture and tools | [Totem and Perceptagon introduction](https://totem-perceptagon-intro.watershed-collection.pages.dev/) | [RFC 002: citing ATProto records](rfcs/002-atproto-nanopub-citations.md), [SQLite extensions demo](https://sqlite-ecosystem-watershed.watershed-collection.pages.dev/), [open-weights models for schools](https://school-open-weights.pages.dev/) |
 
 ## Real public data and synthetic example readings
 
@@ -24,13 +24,13 @@ The datasets in this project come from two kinds of source. Keep them apart when
 
 | Dataset | Where | Data kind | Contents |
 | --- | --- | --- | --- |
-| `norwalk-river-valley-trail` | [dbshare.town](https://dbshare.town/@jonnydubowsky.bsky.social/norwalk-river-valley-trail) | Real public data | 79 UConn CLEAR local basins, CLEAR town summaries, 18 trail access points and 30 OpenStreetMap trail segments, USGS 01209700 daily discharge, Water Quality Portal results |
-| `creek-sqlite-extensions` | [dbshare.town](https://dbshare.town/@jonnydubowsky.bsky.social/creek-sqlite-extensions) | Mixed | 79 real UConn CLEAR basins in the Norwalk regional basin, plus 104 synthetic classroom stream observations |
-| `creek-reviewed` | [dbshare.town](https://dbshare.town/@jonnydubowsky.bsky.social/creek-reviewed) | Synthetic examples | Station MC-01, 8 readings, 8 review decisions (6 confirmed, 2 rejected), 8 SHA-256 receipts |
+| `norwalk-river-valley-trail` | [dbshare.town](https://dbshare.town/@jonnydubowsky.bsky.social/norwalk-river-valley-trail) | Real public data | 79 [UConn CLEAR](https://s.uconn.edu/wshedtool) local basins, CLEAR town summaries, 18 trail access points and 30 OpenStreetMap trail segments, USGS 01209700 daily discharge, Water Quality Portal results including 8 paired 0.5 m readings at Save the Sound station STS-NWH-I-01 (Norwalk Harbor, CT, 41.11738, -73.41105) from 2023-09-15 to 2024-10-11 |
+| `creek-sqlite-extensions` | [dbshare.town](https://dbshare.town/@jonnydubowsky.bsky.social/creek-sqlite-extensions) | Mixed | 79 real [UConn CLEAR](https://s.uconn.edu/wshedtool) basins in the Norwalk regional basin, plus 104 synthetic classroom stream observations |
+| `creek-reviewed` | [dbshare.town](https://dbshare.town/@jonnydubowsky.bsky.social/creek-reviewed) | Synthetic example dataset | Station MC-01, 8 readings, 8 review decisions (6 confirmed, 2 rejected), 8 SHA-256 receipts |
 | `synthetic-creek-practice` | [dbshare.town](https://dbshare.town/@jonnydubowsky.bsky.social/synthetic-creek-practice) | Synthetic examples | 3 sites, 6 sample runs, 24 sensor readings, 7 practice queries |
-| `examples/creek-clear-classroom.db` | This repository | Mixed | 82 real CLEAR basins and 6 towns, joined with synthetic classroom readings at MC-01 |
+| `examples/creek-clear-classroom.db` | This repository | Mixed | 82 real [UConn CLEAR](https://s.uconn.edu/wshedtool) basins and 6 towns, joined with 8 paired public Save the Sound readings at STS-NWH-I-01 (basin 7300-00-3-R8). Canopy cover is a field measurement students will take |
 
-All five published and bundled datasets are CC0 1.0.
+All five published and bundled datasets are CC0 1.0. For real public measurements, start with [norwalk-river-valley-trail](https://dbshare.town/@jonnydubowsky.bsky.social/norwalk-river-valley-trail).
 
 ## Discussions
 
@@ -47,7 +47,7 @@ Comment on any RFC in Discussions and name the RFC and question number, for exam
 
 ## Research paper
 
-[paper/](paper/) holds the research synthesis *Cybernetic AI through Dual-Ended Graph Governance: Bounding Language-Model Agents Between Knowledge Graphs and Stratified Task Hierarchies*, Version 7 (CAI-PAPER-07, December 28, 2026), by Jonny Dubowsky, with its abstract, a 30-page print-ready PDF, the 2-page research poster ([paper/cybernetic-ai-research-poster.pdf](paper/cybernetic-ai-research-poster.pdf)), ten figures, and citation files. The paper explains how Perceptagon sensing, the DKR, schema-checked model output, human review recorded by Totem, and public distribution fit together as one closed loop, with ARIES / k.LAB and [UConn CLEAR](https://s.uconn.edu/wshedtool) basin scores as the geospatial layer.
+[paper/](paper/) holds the research synthesis *Cybernetic AI through Dual-Ended Graph Governance: Bounding Language-Model Agents Between Knowledge Graphs and Stratified Task Hierarchies*, Version 7 (CAI-PAPER-07, December 28, 2026), by Jonny Dubowsky, with its abstract, a 30-page print-ready PDF, the 2-page research poster ([paper/cybernetic-ai-research-poster.pdf](paper/cybernetic-ai-research-poster.pdf)), ten figures, and citation files. The paper explains how Perceptagon sensing, the DKR, schema-checked model output, human review recorded by Totem, and public distribution fit together as one closed loop, with ARIES / k.LAB and [UConn CLEAR](https://s.uconn.edu/wshedtool) basin scores as the geospatial layer. The main paper link is [cybernetic-ai-paper.pages.dev](https://cybernetic-ai-paper.pages.dev/).
 
 ## Opening RFCs
 
@@ -62,7 +62,7 @@ Comment on any RFC in Discussions and name the RFC and question number, for exam
 | Path | Contents |
 | --- | --- |
 | [paper/](paper/) | Cybernetic AI research paper, Version 7 (CAI-PAPER-07, Dec 28, 2026): thesis, abstract, 30-page print PDF, research poster PDF, 10 figures, CITATION.cff and BibTeX |
-| [curriculum/](curriculum/) | Four-unit lesson plan, four data workflows, and a worked JSON-LD and TriG bundle for station MC-01 |
+| [curriculum/](curriculum/) | Four-unit lesson plan, four data workflows, and a worked JSON-LD and TriG bundle for Save the Sound station STS-NWH-I-01 |
 | [rfcs/](rfcs/) | Opening proposals for namespaces, citations and site records |
 | [schemas/](schemas/) | SQLite table definitions, the `town.dbshare.database` record example, the Totem TriG claim template, and the UConn CLEAR and curriculum ontologies |
 | [examples/](examples/) | `verify-pds-blobs.sh` and the joined `creek-clear-classroom.db` |
