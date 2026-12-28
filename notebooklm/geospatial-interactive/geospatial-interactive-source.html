@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geospatial layer explainer</title>
+<meta name="claude:search" content="An interactive explainer for the geospatial layer of a cybernetic AI research paper. A two-layer diagram shows a semantic graph above a watershed terrain, with sixteen numbered markers. Selecting a marker or a row in the list opens a card that explains that part in plain language with figures from UConn CLEAR basin records and published USGS sensor data. Light paper background, forest green accents, a clickable diagram followed by a sectioned index.">
+<meta name="author" content="Jonny Dubowsky">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<style>
+/* Plan: single light theme by choice (field manual on paper). One column, diagram first, index below; hairlines, square controls. */
+:root{--paper:#FAF8F5;--ink:#191816;--green:#1B4332;--plate:#161817;--rule:#C9C4BA;--grey:#5E5A54;--tint:#EEF2EE;
+  --serif:'Newsreader',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.55 var(--serif)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--sans);text-wrap:balance;margin:0}
+a{color:var(--green)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-top:28px;padding-bottom:22px}
+.kick{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;border-bottom:1px solid var(--ink);padding-bottom:10px;font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.kick span:last-child{font:400 12px/1.4 var(--mono);letter-spacing:0;text-transform:none;color:var(--grey)}
+.top h1{font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.05;font-weight:600;letter-spacing:-.015em;margin-top:22px}
+.lede{max-width:66ch;margin:14px 0 0;font-size:1.1rem}
+.by{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 24px;margin-top:20px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:10px 0;font:400 14px/1.45 var(--sans)}
+.by b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);font-weight:600}
+</style>
+<header class="wrap top">
+  <div class="kick"><span>Interactive explainer</span><span>Companion to CAI-PAPER-05 / 2026-12-26</span></div>
+  <h1>The geospatial layer</h1>
+  <p class="lede">A class measures a stream. The geospatial layer places that station inside the land that drains to it, so every reading is interpreted against the condition of its basin. Select a numbered marker on the diagram, or a row in the index, to open a card for that part.</p>
+  <div class="by">
+    <div><b>Author</b>Jonny Dubowsky, Sense Collective</div>
+    <div><b>Grounding</b>ARIES / k.LAB and the UConn CLEAR Local Watershed Assessment Tool</div>
+    <div><b>Worked example</b>Norwalk River Valley Trail, Connecticut</div>
+  </div>
+</header>
+
+<style>
+.fig{margin:0}
+.scroller{overflow-x:auto;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);background:#F4F2EC}
+.stage{position:relative;width:100%;min-width:780px;max-width:1500px;margin:0 auto;aspect-ratio:1932/1030}
+.stage img{display:block;width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;padding:0;border:1px solid var(--paper);border-radius:0;background:var(--green);color:#fff;font:500 11px/1 var(--mono);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 1px var(--ink)}
+.pin::after{content:"";position:absolute;inset:-11px}
+.pin.land{background:var(--plate)}
+.pin.layer{background:var(--paper);color:var(--ink);border-color:var(--ink);box-shadow:none}
+.pin:hover,.pin[aria-current="true"]{background:#fff;color:var(--ink);border-color:var(--ink);box-shadow:0 0 0 3px var(--green)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 26px;padding:12px 0 0;font:400 14px/1.4 var(--sans);color:var(--grey)}
+.legend i{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border:1px solid var(--ink)}
+.hint{display:none;font:400 13px/1.4 var(--sans);color:var(--grey);margin:8px 0 0}
+@media (max-width:820px){.hint{display:block}}
+</style>
+<figure class="fig" aria-label="Diagram of the geospatial layer with sixteen selectable markers">
+  <div class="scroller">
+    <div class="stage" id="stage">
+      <img src="geospatial-layer-basin-assessment.jpg" width="1932" height="1030" alt="Two stacked layers. The upper layer, labeled Stratum 02: ARIES semantic graph, is a network of nodes. The lower layer, labeled Stratum 01: terrain and basin hydrology, is a block of land with forest, streams, roads, and a river outlet.">
+      <button class="pin layer" style="left:78.7%;top:37.7%" data-id="s02" aria-label="1. Stratum 02, the semantic graph">1</button>
+      <button class="pin" style="left:49.1%;top:20.9%" data-id="clear" aria-label="2. UConn CLEAR engine">2</button>
+      <button class="pin" style="left:45.0%;top:29.6%" data-id="aries" aria-label="3. ARIES semantic modeling core">3</button>
+      <button class="pin" style="left:56.8%;top:28.5%" data-id="onto" aria-label="4. Ontology mapping">4</button>
+      <button class="pin" style="left:49.1%;top:36.6%" data-id="graph" aria-label="5. Hydrological knowledge graph">5</button>
+      <button class="pin" style="left:65.9%;top:37.8%" data-id="policy" aria-label="6. Policy governance interface">6</button>
+      <button class="pin" style="left:43.8%;top:45.6%" data-id="sensing" aria-label="7. Runoff sensing node">7</button>
+      <button class="pin" style="left:58.1%;top:44.8%" data-id="telemetry" aria-label="8. Basin flow telemetry">8</button>
+      <button class="pin" style="left:52.7%;top:54.7%" data-id="flow" aria-label="9. Ecosystem service flow">9</button>
+      <button class="pin layer" style="left:78.7%;top:62.7%" data-id="s01" aria-label="10. Stratum 01, terrain and basin hydrology">10</button>
+      <button class="pin land" style="left:36.2%;top:80.8%" data-id="outlet" aria-label="11. Basin runoff outlet">11</button>
+      <button class="pin land" style="left:48.2%;top:78.3%" data-id="buffer" aria-label="12. Riparian buffer zone">12</button>
+      <button class="pin land" style="left:56.9%;top:85.2%" data-id="impervious" aria-label="13. Impervious surface runoff">13</button>
+      <button class="pin land" style="left:63.8%;top:77.2%" data-id="headwater" aria-label="14. Headwater catchment">14</button>
+      <button class="pin land" style="left:68.6%;top:73.3%" data-id="overlay" aria-label="15. Data-viz overlay">15</button>
+      <button class="pin land" style="left:73.1%;top:66.8%" data-id="base" aria-label="16. Ecological base">16</button>
+    </div>
+  </div>
+  <figcaption class="wrap">
+    <p class="hint">Scroll the diagram sideways to see all of it.</p>
+    <div class="legend"><span><i style="background:var(--paper)"></i>Layer</span><span><i style="background:var(--green)"></i>Part of the semantic graph</span><span><i style="background:var(--plate)"></i>Feature of the land</span></div>
+  </figcaption>
+</figure>
+
+<style>
+.index{padding-top:34px;padding-bottom:10px}
+.index h2{font-size:1.5rem;font-weight:600;padding-top:12px;border-top:1px solid var(--ink)}
+.index>p{max-width:66ch;margin:8px 0 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px 48px;margin-top:18px}
+.cols h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);font-weight:600;padding:14px 0 8px;border-bottom:1px solid var(--ink)}
+.rows{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:34px minmax(0,1fr) 18px;gap:12px;align-items:center;width:100%;min-height:60px;padding:11px 0;border:0;border-bottom:1px solid var(--rule);background:none;text-align:left;cursor:pointer;border-radius:0}
+.row:hover,.row[aria-current="true"]{background:var(--tint)}
+.row .n{font:400 14px/1 var(--mono);color:var(--grey);padding-left:4px}
+.row b{display:block;font:600 16px/1.3 var(--sans)}
+.row span.s{display:block;font:400 14px/1.4 var(--sans);color:var(--grey)}
+.row svg{justify-self:end}
+</style>
+<section class="wrap index" aria-labelledby="ix">
+  <h2 id="ix">Index of parts</h2>
+  <p>The same sixteen cards, listed by layer.</p>
+  <div class="cols">
+    <div>
+      <h3>Stratum 02: semantic graph</h3>
+      <ul class="rows">
+        <li><button class="row" data-id="s02"><span class="n">01</span><span><b>The semantic graph</b><span class="s">Where basins, stations, and readings become linked records</span></span><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></li>
+        <li><button class="row" data-id="clear"><span class="n">02</span><span><b>UConn CLEAR engine</b><span class="s">Scores the condition of 4,363 Connecticut basins</span></span><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></li>
+        <li><button class="row" data-id="aries"><span class="n">03</span><span><b>ARIES semantic modeling core</b><span class="s">Observe a concept in its place and time</span></span><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></li>
+        <li><button class="row" data-id="onto"><span class="n">04</span><span><b>Ontology mapping</b><span class="s">Translates database columns into shared vocabularies</span></span><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></li>
+        <li><button class="row" data-id="graph"><span class="n">05</span><span><b>Hydrological knowledge graph</b><span class="s">Joins each station to the basin that contains it</span></span><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></li>
+        <li><button class="row" data-id="policy"><span class="n">06</span><span><b>Policy governance interface</b><span class="s">Recovery Categories, strategies, and human review</span></span><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></li>
+        <li><button class="row" data-id="sensing"><span class="n">07</span><span><b>Runoff sensing node</b><span class="s">A station on the water, with published sensor data</span></span><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></li>
+        <li><button class="row" data-id="telemetry"><span class="n">08</span><span><b>Basin flow telemetry</b><span class="s">Readings published as events that partners subscribe to</span></span><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></li>
+        <li><button class="row" data-id="flow"><span class="n">09</span><span><b>Ecosystem service flow</b><span class="s">Pressure from the upland, absorbed by the buffer</span></span><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Stratum 01: terrain and basin hydrology</h3>
+      <ul class="rows">
+        <li><button class="row" data-id="s01"><span class="n">10</span><span><b>Terrain and basin hydrology</b><span class="s">The land, divided into local basins and two zones</span></span><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></li>
+        <li><button class="row" data-id="outlet"><span class="n">11</span><span><b>Basin runoff outlet</b><span class="s">Where a basin's water leaves</span></span><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></li>
+        <li><button class="row" data-id="buffer"><span class="n">12</span><span><b>Riparian buffer zone</b><span class="s">The 100-foot strip along the stream</span></span><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></li>
+        <li><button class="row" data-id="impervious"><span class="n">13</span><span><b>Impervious surface runoff</b><span class="s">Pavement and roofs, weighted seven times in the index</span></span><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></li>
+        <li><button class="row" data-id="headwater"><span class="n">14</span><span><b>Headwater catchment</b><span class="s">The upper streams, highest condition on the trail</span></span><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></li>
+        <li><button class="row" data-id="overlay"><span class="n">15</span><span><b>Data-viz overlay</b><span class="s">Maps and charts that show scores on the land</span></span><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></li>
+        <li><button class="row" data-id="base"><span class="n">16</span><span><b>Ecological base</b><span class="s">Natural land cover that the indices reward</span></span><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{padding-top:26px;padding-bottom:60px}
+.foot .in{border-top:1px solid var(--ink);padding-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 48px;font:400 14px/1.5 var(--sans);color:var(--grey)}
+.foot b{color:var(--ink);font-weight:600}
+.foot a{word-break:break-word}
+</style>
+<footer class="wrap foot">
+  <div class="in">
+    <p style="margin:0"><b>About the diagram.</b> The diagram is a conceptual illustration. Each card states what its label corresponds to in the paper and gives the published figures behind it. Basin values are UConn CLEAR records retrieved on 2026-12-24. Sensor values are provisional U.S. Geological Survey readings retrieved on 2026-12-26.</p>
+    <p style="margin:0"><b>Read more.</b> <a href="https://cybernetic-ai-paper-v1.shuriq-concept-space.pages.dev/">Paper web edition</a>, <a href="https://nrvt-watershed-atlas-v1.shuriq-concept-space.pages.dev/">NRVT Watershed Atlas</a>, <a href="https://github.com/jonnydubowsky/creek-stream-science">repository</a>. Contributions by David Muller of Sense Collective.</p>
+  </div>
+</footer>
+
+<style>
+dialog.card{position:fixed;inset:auto 24px 24px auto;margin:0;width:min(440px,calc(100% - 32px));max-height:calc(100% - 48px);padding:0;border:1px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink);overflow:auto;box-shadow:0 12px 40px rgba(25,24,22,.22)}
+dialog.card::backdrop{background:rgba(25,24,22,.18)}
+.c-head{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:start;gap:8px;padding:16px 8px 12px 20px;border-bottom:1px solid var(--ink)}
+.c-eye{font:600 11px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.c-title{font:600 1.45rem/1.15 var(--sans);margin-top:4px;display:flex;gap:12px;align-items:baseline}
+.c-title .mono{font-size:.95rem;color:var(--grey);font-weight:400}
+.x{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;border-radius:0}
+.x:hover{background:var(--tint)}
+.c-body{padding:16px 20px 6px}
+.c-body p{margin:0 0 14px;font-size:1.02rem}
+.c-sub{font:600 11px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--grey);padding-top:12px;border-top:1px solid var(--ink)}
+dl.facts{margin:0;font:400 14.5px/1.45 var(--sans)}
+dl.facts div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--rule)}
+dl.facts dt{color:var(--grey)}
+dl.facts dd{margin:0}
+dl.facts .mono{font-size:13.5px}
+.c-links{padding:12px 0 4px;font:400 14px/1.5 var(--sans)}
+.c-nav{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--ink);position:sticky;bottom:0;background:var(--paper)}
+.c-nav button{min-height:48px;border:0;border-radius:0;background:none;font:500 14px/1.2 var(--sans);cursor:pointer;padding:8px 16px;text-align:left}
+.c-nav button+button{border-left:1px solid var(--ink);text-align:right}
+.c-nav button:hover{background:var(--tint)}
+@media (max-width:600px){dialog.card{inset:auto 0 0 0;width:100%;max-width:100%;max-height:78%;border-left:0;border-right:0;border-bottom:0}dl.facts div{grid-template-columns:96px minmax(0,1fr)}}
+</style>
+<dialog class="card" id="card" aria-labelledby="c-title">
+  <div class="c-head">
+    <div><div class="c-eye" id="c-eye"></div><h2 class="c-title"><span class="mono" id="c-num"></span><span id="c-title"></span></h2></div>
+    <button class="x" id="c-close" aria-label="Close card"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button>
+  </div>
+  <div class="c-body">
+    <p id="c-what"></p>
+    <div class="c-sub">In the paper</div>
+    <dl class="facts" id="c-facts"></dl>
+    <div class="c-links" id="c-links"></div>
+  </div>
+  <div class="c-nav"><button id="c-prev"></button><button id="c-next"></button></div>
+</dialog>
+
+<script>
+const L2 = 'Stratum 02: semantic graph', L1 = 'Stratum 01: terrain and basin hydrology';
+const USGS = ['USGS station 410606073245700', 'https://waterdata.usgs.gov/monitoring-location/USGS-410606073245700'];
+const CARDS = [
+ {id:'s02', layer:L2, title:'The semantic graph',
+  what:'The upper plane is the knowledge layer. Every basin, station, and reading on the land below becomes a typed record here, linked to the records around it. The paper builds this layer from two bodies of work: ARIES / k.LAB semantic modeling and the UConn CLEAR Local Watershed Assessment Tool.',
+  facts:[['Vocabularies','OGC GeoSPARQL for places, W3C SOSA/SSN for observations, W3C PROV-O for provenance'],['Stored in','Each user\'s Dynamic Knowledge Repository, as RDF 1.1 TriG named graphs'],['Label','"Stratum" is this diagram\'s word for a layer']]},
+ {id:'clear', layer:L2, title:'UConn CLEAR engine',
+  what:'CLEAR is the University of Connecticut Center for Land Use Education and Research. Its Local Watershed Assessment Tool scores the condition of every local basin in Connecticut from land cover.',
+  facts:[['Basins scored','4,363 local basins, about 786 acres each on average'],['Land cover','1 m NOAA C-CAP from 2016 imagery, in three classes: Natural, Impervious, Ag-like'],['Indices','WCI for the upland, BCI for the riparian buffer, CCI combined, from 0 (poor) to 1 (excellent)'],['Tool stages','Story Map, CCI Dashboard, Scenario Builder, Strategies']],
+  links:[['UConn CLEAR assessment tool','https://s.uconn.edu/wshedtool']]},
+ {id:'aries', layer:L2, title:'ARIES semantic modeling core',
+  what:'ARIES (Artificial Intelligence for Ecosystem Services) and its k.LAB language state a question as "observe concept in context". A concept carries its units, its place, and its time, and the system assembles a model that fits that context.',
+  facts:[['Roles','Each ecosystem service has a source, a sink, and a flow'],['Checks','Coordinate reference system, resolution, season, and units are aligned before layers combine'],['Companion software','Semantic GIS layer registry, canopy change detection, a riparian retention model slot, and a TriG provenance bundle with five named graphs']]},
+ {id:'onto', layer:L2, title:'Ontology mapping',
+  what:'Ontology mapping translates the columns of the CLEAR basin layer into shared vocabularies, so other tools can read the records without custom code.',
+  facts:[['Containment','major, regional, subregion, and basin_uid form a geo:sfWithin chain'],['Observations','Land-cover shares, WCI, BCI, CCI, and EF are sosa:Observation records'],['Provenance','Basin assessments are prov:Entity records attributed to UConn CLEAR; Scenario Builder runs are prov:Activity records'],['Source layer','119 fields in the public CLEAR basin layer']]},
+ {id:'graph', layer:L2, title:'Hydrological knowledge graph',
+  what:'The graph holds basins, stations, and readings as linked records. A station resolves by spatial join to the local basin that contains it, so each reading carries the condition score of its basin. The label appears twice in the diagram; both nodes are this graph.',
+  facts:[['Norwalk region','79 local basins across the Norwalk River, Silvermine River, and Comstock Brook'],['On the trail','18 access points in 14 distinct local basins'],['Example database','82 basins in the project repository']]},
+ {id:'policy', layer:L2, title:'Policy governance interface',
+  what:'CLEAR turns each condition score into a Recovery Category with a matching management strategy. In the wider architecture, a human reviewer approves each record and Totem signs it before it enters confirmed memory.',
+  facts:[['Conservation','CCI 0.75 and above. Land conservation and riparian protection. 1 Norwalk region basin'],['Recovery','CCI 0.43 to 0.75. Reforesting key areas and riparian restoration. 37 basins'],['Mitigation','CCI below 0.43. Riparian restoration and urban tree canopy. 41 basins'],['Scenario Builder','Tests a change in impervious and ag-like land against a target category']]},
+ {id:'sensing', layer:L2, title:'Runoff sensing node',
+  what:'A sensing node is a station on the water. Perceptagon is the hardware framework for these stations. Until classroom readings are available, the station layer uses real published sensor data from the U.S. Geological Survey monitor at the Maritime Aquarium, which is trail access point 02.',
+  facts:[['Read at','2026-12-26, 10:06 EST, near the surface'],['Water temperature','7.4 degrees Celsius'],['Dissolved oxygen','11.7 mg/L'],['Turbidity','6.0 FNU'],['Salinity','0.5 PSU near the surface, 24 PSU near the bottom'],['Status','Provisional']],
+  links:[USGS]},
+ {id:'telemetry', layer:L2, title:'Basin flow telemetry',
+  what:'Telemetry is the stream of readings that stations publish. Each reading travels as an event on a named topic. The knowledge graph, the review queue, and partner agencies subscribe to the topics they need.',
+  facts:[['Upstream gauge','USGS 01209700, Norwalk River at South Wilton'],['Discharge','28.3 cubic feet per second on 2026-10-19 at 12:30 EDT'],['Gage height','1.37 feet at the same time'],['Record','Discharge record begins 1990-10-01'],['Standard','OGC SensorThings API with MQTT publish and subscribe']],
+  links:[['USGS station 01209700','https://waterdata.usgs.gov/monitoring-location/USGS-01209700']]},
+ {id:'flow', layer:L2, title:'Ecosystem service flow',
+  what:'ARIES describes a service as a flow from a source to a sink. In a basin, the upland watershed is the source of pressure, the riparian buffer is the sink that absorbs it, and the stream receives what remains.',
+  facts:[['Summaries','CCI and the Nitrogen Enrichment Factor (EF)'],['EF','Ratio of expected nitrogen load to a theoretical natural load; 1 is the natural condition'],['Recovered form','EF \u2248 exp(2.7642 \u2212 2.7411 \u00d7 CCI), within 0.010 of stored values'],['Example','Basin 7300-00-3-R8: CCI 0.05, EF 13.83']]},
+ {id:'s01', layer:L1, title:'Terrain and basin hydrology',
+  what:'The lower block is the land: forest, pavement, streams, and the slopes that send rain toward them. CLEAR divides this land into local basins and splits each basin into two zones.',
+  facts:[['Zones','An upland watershed and a 100-foot riparian buffer'],['Upland','Carries the pressures from land use'],['Buffer','Carries the mitigating effect of streamside land'],['Worked example','The Norwalk River Valley Trail, from Long Island Sound at Norwalk north to Danbury']]},
+ {id:'outlet', layer:L1, title:'Basin runoff outlet',
+  what:'The outlet is the point where a basin\'s water leaves. What happens upstream shows up here.',
+  facts:[['On the trail','The Norwalk River reaches Long Island Sound at Norwalk'],['Lowest condition','Maritime Aquarium, Mathews Park, and Union Park share basin 7300-00-3-R8 with CCI 0.05'],['Enrichment','EF 13.83 in that basin'],['Sensor','The USGS monitor at the aquarium reports from this reach']],
+  links:[USGS]},
+ {id:'buffer', layer:L1, title:'Riparian buffer zone',
+  what:'The riparian buffer is the strip of land along a stream. Trees and plants there shade the water, hold the banks, and filter runoff before it reaches the channel.',
+  facts:[['Width in CLEAR','100 feet'],['Index','BCI = N / (N + 2A + 7I), on riparian acres'],['Effect on CCI','Where BCI is at least WCI, CCI = WCI \u00d7 (1 \u2212 WCI + BCI)'],['Strategy','Riparian restoration appears in both the Recovery and Mitigation strategies']]},
+ {id:'impervious', layer:L1, title:'Impervious surface runoff',
+  what:'Pavement and roofs stop rain from soaking into soil. Water runs off quickly and carries heat, sediment, and nutrients to the stream.',
+  facts:[['Weight','Impervious acres count seven times in the index, ag-like acres twice, natural acres once'],['Scenario input','Impervious change in the upland and in the riparian zone'],['On the trail','The six Norwalk access points sit in basins with CCI from 0.05 to 0.21']]},
+ {id:'headwater', layer:L1, title:'Headwater catchment',
+  what:'Headwaters are the small upper streams where a river begins. On the trail, condition rises from the urban south toward the forested headwaters.',
+  facts:[['Highest on the trail','Fire Hill Road, Ridgefield, basin 7200-03, CCI 0.71 (Recovery)'],['Next','Picketts Ridge Road, Redding, basin 7200-04, CCI 0.57'],['Subregion','Both lie in the Saugatuck River subregion']]},
+ {id:'overlay', layer:L1, title:'Data-viz overlay',
+  what:'The overlay is the set of maps and charts that show scores on top of the land, so a class can see its station in context.',
+  facts:[['CLEAR','The CCI Dashboard maps every basin by Recovery Category'],['GIS Inspector','82 verified basins and a browser scenario builder'],['Trail atlas','18 access points with their basins and scores']],
+  links:[['NRVT Watershed Atlas','https://nrvt-watershed-atlas-v1.shuriq-concept-space.pages.dev/'],['GIS Inspector','https://aries-gis-demo-v1.shuriq-concept-space.pages.dev/']]},
+ {id:'base', layer:L1, title:'Ecological base',
+  what:'The ecological base is the natural land cover that the indices reward: forest, wetland, and other land that is neither paved nor farmed.',
+  facts:[['Index','WCI = N / (N + 2A + 7I), on upland acres'],['Calibration','CLEAR fitted CCI to the CT DEEP macroinvertebrate index with 160 samples at 144 sites; R squared 0.4981'],['Strategy','Land conservation and riparian protection in Conservation basins']]}
+];
+
+const dlg = document.getElementById('card'), $ = id => document.getElementById(id);
+let cur = -1, opener = null;
+
+function mark(id) {
+  document.querySelectorAll('[data-id]').forEach(b => b.setAttribute('aria-current', b.dataset.id === id ? 'true' : 'false'));
+}
+function show(i) {
+  cur = (i + CARDS.length) % CARDS.length;
+  const c = CARDS[cur];
+  $('c-eye').textContent = c.layer;
+  $('c-num').textContent = String(cur + 1).padStart(2, '0');
+  $('c-title').textContent = c.title;
+  $('c-what').textContent = c.what;
+  const dl = $('c-facts'); dl.textContent = '';
+  c.facts.forEach(([k, v]) => {
+    const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = k; dd.textContent = v; d.append(dt, dd); dl.append(d);
+  });
+  const lk = $('c-links'); lk.textContent = '';
+  (c.links || []).forEach(([t, u], n) => {
+    if (n) lk.append(', ');
+    const a = document.createElement('a'); a.href = u; a.textContent = t; lk.append(a);
+  });
+  const p = CARDS[(cur - 1 + CARDS.length) % CARDS.length], n = CARDS[(cur + 1) % CARDS.length];
+  $('c-prev').textContent = 'Previous: ' + p.title;
+  $('c-next').textContent = 'Next: ' + n.title;
+  mark(c.id);
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+}
+document.querySelectorAll('[data-id]').forEach(b => b.addEventListener('click', () => {
+  opener = b; show(CARDS.findIndex(c => c.id === b.dataset.id));
+}));
+$('c-prev').addEventListener('click', () => show(cur - 1));
+$('c-next').addEventListener('click', () => show(cur + 1));
+$('c-close').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') show(cur + 1);
+  if (e.key === 'ArrowLeft') show(cur - 1);
+});
+dlg.addEventListener('close', () => { mark(null); if (opener) opener.focus(); });
+</script>
+</body>
+</html>
