@@ -2,13 +2,13 @@
 
 [GitHub Discussions](https://github.com/jonnydubowsky/creek-stream-science/discussions) is the long-form place to ask questions, share replications and critique the research behind this repository. Bluesky threads carry short announcements and quick replies. Discussions keep each topic in one thread that later readers can find and search.
 
-In watershed-monitoring fieldwork, students log water clarity, temperature, dissolved oxygen and canopy cover at stations along local streams with Perceptagon sensors, and reviewers confirm the records in Totem, the provenance layer inside each user's Dynamic Knowledge Repository (DKR). Creek is the open watershed curriculum and public dataset for that loop. The four threads below cover the main ways readers arrive from Bluesky and the concept-space posts.
+In watershed-monitoring fieldwork, students log water clarity, temperature, dissolved oxygen and canopy cover at stations along local streams with Perceptagon sensors, and reviewers confirm the records in Totem, the provenance layer inside each user's Dynamic Knowledge Repository (DKR). This repository holds the open watershed-monitoring curriculum and public stream dataset for that loop. The four threads below cover the main ways readers arrive from Bluesky and the concept-space posts.
 
 ## How to take part
 
 1. Pick the thread that matches the question, or start a new thread in the category named below.
 2. Say what was tried, with the dataset name, file path or link.
-3. Say whether each number comes from real public data (UConn CLEAR, USGS, Water Quality Portal, OpenStreetMap) or from synthetic example readings (the Creek practice databases and lesson station readings).
+3. Say whether each number comes from real public data ([UConn CLEAR](https://s.uconn.edu/wshedtool), USGS, Water Quality Portal, OpenStreetMap) or from synthetic example readings (the `creek-reviewed` and `synthetic-creek-practice` databases).
 4. Leave out student names, emails, photos and other personal information. Round or omit coordinates for sensitive sites (see [RFC 003](rfcs/003-site-records-and-privacy-masking.md)).
 
 ## Thread 1. Watershed data and local replication
@@ -17,7 +17,7 @@ In watershed-monitoring fieldwork, students log water clarity, temperature, diss
 
 **Title:** Watershed data and local replication: bring another river into the SQLite and Datasette Lite format
 
-The [Norwalk River Valley Trail database](https://dbshare.town/@jonnydubowsky.bsky.social/norwalk-river-valley-trail) holds real public data: 79 UConn CLEAR local basins, CLEAR town summaries, 18 trail access points and 30 OpenStreetMap trail segments, USGS 01209700 daily discharge, and Water Quality Portal results. It is published as a `town.dbshare.database` record on ATProto and opens in Datasette Lite in the browser. The [NRVT watershed atlas](https://nrvt-watershed-atlas-v1.shuriq-concept-space.pages.dev/) charts the same records.
+The [Norwalk River Valley Trail database](https://dbshare.town/@jonnydubowsky.bsky.social/norwalk-river-valley-trail) holds real public data: 79 [UConn CLEAR](https://s.uconn.edu/wshedtool) local basins, CLEAR town summaries, 18 trail access points and 30 OpenStreetMap trail segments, USGS 01209700 daily discharge, and Water Quality Portal results including 8 paired 0.5 m readings at Save the Sound station STS-NWH-I-01. It is published as a `town.dbshare.database` record on ATProto and opens in Datasette Lite in the browser. The [NRVT watershed atlas](https://nrvt-watershed-atlas.pages.dev/) charts the same records.
 
 This thread is for anyone who wants to build the same kind of database for another river or watershed.
 
@@ -34,7 +34,7 @@ Questions to start:
 
 **Title:** ATProto and Nanopublications provenance: citing a dbshare.town SQLite file by its blob CID
 
-A SQLite file published on ATProto has a record URI and a blob CID (a content hash of the exact file). A signed Nanopublication can cite that exact file, so a later reader can check that the claim refers to the bytes that were reviewed. Standard `at://` addresses break in some RDF tools, because the colon in `did:plc:` reads as a port number. [RFC 002](rfcs/002-atproto-nanopub-citations.md) proposes an RFC 3986 safe citation profile, and [Citing ATProto Records in Signed Nanopublications](https://atproto-nanopub-interop.shuriq-concept-space.pages.dev/) explains the bridge, with 18 of 18 tests passing.
+A SQLite file published on ATProto has a record URI and a blob CID (a content hash of the exact file). A signed Nanopublication can cite that exact file, so a later reader can check that the claim refers to the bytes that were reviewed. Standard `at://` addresses break in some RDF tools, because the colon in `did:plc:` reads as a port number. [RFC 002](rfcs/002-atproto-nanopub-citations.md) proposes an RFC 3986 safe citation profile, and [Citing ATProto Records in Signed Nanopublications](https://atproto-nanopub-interop.pages.dev/) explains the bridge, with 18 of 18 tests passing.
 
 Questions to start:
 
@@ -49,7 +49,7 @@ Questions to start:
 
 **Title:** Cybernetic AI paper and closed-loop review: critique, citations and open questions
 
-The research synthesis [*Cybernetic AI through Dual-Ended Graph Governance*](paper/thesis.md) describes a closed loop: Perceptagon sensing, external memory in the DKR, schema-checked model output, human review recorded by Totem as signed provenance, and public distribution. ARIES / k.LAB semantic modeling and UConn CLEAR basin scores add the geospatial layer. Other editions: the [web reading edition](https://cybernetic-ai-paper-v1.shuriq-concept-space.pages.dev/), the [interactive poster](https://cybernetic-ai-poster.apps.grok.bot) and the [print PDF](paper/cybernetic-ai-thesis.pdf).
+The research synthesis [*Cybernetic AI through Dual-Ended Graph Governance*](paper/thesis.md) describes a closed loop: Perceptagon sensing, external memory in the DKR, schema-checked model output, human review recorded by Totem as signed provenance, and public distribution. ARIES / k.LAB semantic modeling and [UConn CLEAR](https://s.uconn.edu/wshedtool) basin scores add the geospatial layer. Other editions: the [web reading edition](https://cybernetic-ai-paper.pages.dev/), the [interactive poster](https://cybernetic-ai-poster.apps.grok.bot) and the [print PDF](paper/cybernetic-ai-thesis.pdf).
 
 Questions to start:
 
@@ -66,7 +66,7 @@ Quote the section number when commenting, for example "Section 3, Stage 4".
 
 **Title:** Curriculum, fieldwork and open-weights school hardware: teachers, students and local models
 
-The [four-unit Creek lesson plan](curriculum/lesson-plan.md) joins stream readings with UConn CLEAR basin scores. Lesson station readings are synthetic examples, and the CLEAR values are real records. The [Stream Science Lab](https://stream-science-lab-v1.shuriq-concept-space.pages.dev/) turns peer-reviewed stream science into interactive classroom labs. [Open-weights models and educational harnesses for schools](https://school-open-weights-v1.shuriq-concept-space.pages.dev/) covers running local models on school hardware.
+The [four-unit watershed lesson plan](curriculum/lesson-plan.md) joins public Save the Sound Water Quality Portal readings at STS-NWH-I-01 with [UConn CLEAR](https://s.uconn.edu/wshedtool) basin scores. Canopy cover is a field measurement students will take. The [Stream Science Lab](https://stream-science-lab.pages.dev/) turns peer-reviewed stream science into interactive classroom labs. [Open-weights models and educational harnesses for schools](https://school-open-weights.pages.dev/) covers running local models on school hardware.
 
 Questions to start:
 

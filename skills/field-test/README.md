@@ -11,7 +11,7 @@ Field Test is a portable research skill for people and agents. It takes an outsi
 | [curriculum/research-methods-unit/aries-gis-c06-walkthrough.md](../../curriculum/research-methods-unit/aries-gis-c06-walkthrough.md) | Worked example based on [section 06 of the GIS companion field test](https://aries-gis-companion-v1.shuriq-concept-space.pages.dev/#c06) |
 | [LICENSE](../../LICENSE) | MIT license for the repository |
 
-Repository: [jonnydubowsky/creek-stream-science](https://github.com/jonnydubowsky/creek-stream-science). Class unit page: [Effective research prompts, methods, skills, and practices](https://field-test-unit-v1.shuriq-concept-space.pages.dev/).
+Repository: [jonnydubowsky/creek-stream-science](https://github.com/jonnydubowsky/creek-stream-science). Class unit page: [Effective research prompts, methods, skills, and practices](https://field-test-class-unit.pages.dev/).
 
 ## Quick install
 

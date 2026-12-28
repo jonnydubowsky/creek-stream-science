@@ -18,7 +18,7 @@ Section 4 describes Perceptagon operation and pairs each operation with establis
 
 | Format | File |
 | --- | --- |
-| Web reading edition | [cybernetic-ai-paper-v1.shuriq-concept-space.pages.dev](https://cybernetic-ai-paper-v1.shuriq-concept-space.pages.dev/) |
+| Web reading edition | [cybernetic-ai-paper.pages.dev](https://cybernetic-ai-paper.pages.dev/) |
 | Print PDF (Version 7, 30 pages) | [cybernetic-ai-thesis.pdf](cybernetic-ai-thesis.pdf) |
 | Standalone HTML (Version 7) | [cybernetic-ai-thesis.html](cybernetic-ai-thesis.html) |
 | Full Markdown source (Version 7) | [thesis.md](thesis.md) |

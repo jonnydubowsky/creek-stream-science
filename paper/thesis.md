@@ -450,13 +450,13 @@ Dual-ended graph governance bounds a generative model with graph structure on bo
 |  |  |
 | --- | --- |
 | Source, schemas, curriculum | [github.com/jonnydubowsky/creek-stream-science (main)](https://github.com/jonnydubowsky/creek-stream-science) |
-| Web reading edition | [cybernetic-ai-paper-v1.shuriq-concept-space.pages.dev](https://cybernetic-ai-paper-v1.shuriq-concept-space.pages.dev) |
-| NRVT Watershed Atlas | [nrvt-watershed-atlas-v1.shuriq-concept-space.pages.dev](https://nrvt-watershed-atlas-v1.shuriq-concept-space.pages.dev) |
+| Web reading edition | [cybernetic-ai-paper.pages.dev](https://cybernetic-ai-paper.pages.dev) |
+| NRVT Watershed Atlas | [nrvt-watershed-atlas.pages.dev](https://nrvt-watershed-atlas.pages.dev) |
 | NRVT SQLite dataset | [dbshare.town/@jonnydubowsky.bsky.social/norwalk-river-valley-trail](https://dbshare.town/@jonnydubowsky.bsky.social/norwalk-river-valley-trail) |
-| GIS Inspector | [aries-gis-demo-v1.shuriq-concept-space.pages.dev](https://aries-gis-demo-v1.shuriq-concept-space.pages.dev) |
+| GIS Inspector | [gis-tile-viewer.pages.dev](https://gis-tile-viewer.pages.dev) |
 | USGS sensor data | [waterdata.usgs.gov/monitoring-location/USGS-410606073245700](https://waterdata.usgs.gov/monitoring-location/USGS-410606073245700) |
 | CLEAR assessment tool | [s.uconn.edu/wshedtool](https://s.uconn.edu/wshedtool) |
-| Research poster (PDF) | [cybernetic-ai-paper-v1.shuriq-concept-space.pages.dev/cybernetic-ai-research-poster.pdf](https://cybernetic-ai-paper-v1.shuriq-concept-space.pages.dev/cybernetic-ai-research-poster.pdf) |
+| Research poster (PDF) | [cybernetic-ai-paper.pages.dev/cybernetic-ai-research-poster.pdf](https://cybernetic-ai-paper.pages.dev/cybernetic-ai-research-poster.pdf) |
 | Interactive research poster | [cybernetic-ai-poster.apps.grok.bot](https://cybernetic-ai-poster.apps.grok.bot) |
 | Discussion | [github.com/jonnydubowsky/creek-stream-science/discussions](https://github.com/jonnydubowsky/creek-stream-science/discussions) |
 
